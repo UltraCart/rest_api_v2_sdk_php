@@ -2061,7 +2061,7 @@ class FraudApi
      *
      * @param  \ultracart\v2\models\FraudRuleSearchRequest $fraud_rule_search_request Fraud rule search request (required)
      * @param  int $_limit The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)
-     * @param  int $_offset Pagination of the record set.  Offset is a zero based index. (optional, default to 0)
+     * @param  int $_offset Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)
      * @param  string $_sort The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
@@ -2081,7 +2081,7 @@ class FraudApi
      *
      * @param  \ultracart\v2\models\FraudRuleSearchRequest $fraud_rule_search_request Fraud rule search request (required)
      * @param  int $_limit The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)
-     * @param  int $_offset Pagination of the record set.  Offset is a zero based index. (optional, default to 0)
+     * @param  int $_offset Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)
      * @param  string $_sort The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
@@ -2103,7 +2103,7 @@ class FraudApi
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  \ultracart\v2\models\FraudRuleSearchRequest $fraud_rule_search_request Fraud rule search request (required)
      * @param  int $_limit The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)
-     * @param  int $_offset Pagination of the record set.  Offset is a zero based index. (optional, default to 0)
+     * @param  int $_offset Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)
      * @param  string $_sort The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
@@ -2341,7 +2341,7 @@ class FraudApi
      *
      * @param  \ultracart\v2\models\FraudRuleSearchRequest $fraud_rule_search_request Fraud rule search request (required)
      * @param  int $_limit The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)
-     * @param  int $_offset Pagination of the record set.  Offset is a zero based index. (optional, default to 0)
+     * @param  int $_offset Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)
      * @param  string $_sort The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)
      *
      * @throws \InvalidArgumentException
@@ -2364,7 +2364,7 @@ class FraudApi
      *
      * @param  \ultracart\v2\models\FraudRuleSearchRequest $fraud_rule_search_request Fraud rule search request (required)
      * @param  int $_limit The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)
-     * @param  int $_offset Pagination of the record set.  Offset is a zero based index. (optional, default to 0)
+     * @param  int $_offset Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)
      * @param  string $_sort The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)
      *
      * @throws \InvalidArgumentException
@@ -2416,7 +2416,7 @@ class FraudApi
      *
      * @param  \ultracart\v2\models\FraudRuleSearchRequest $fraud_rule_search_request Fraud rule search request (required)
      * @param  int $_limit The maximum number of records to return on this one API call. (Maximum 200) (optional, default to 100)
-     * @param  int $_offset Pagination of the record set.  Offset is a zero based index. (optional, default to 0)
+     * @param  int $_offset Pagination of the record set.  Offset is a zero based index.  Must be less than 10,000. (optional, default to 0)
      * @param  string $_sort The sort order of the fraud rules.  See Sorting documentation for examples of using multiple values and sorting by ascending and descending. (optional)
      *
      * @throws \InvalidArgumentException

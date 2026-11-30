@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **item_preorder** | [**\ultracart\v2\models\SfvbItemPreorderRequest**](SfvbItemPreorderRequest.md) |  | [optional]
 **item_preorder_children** | [**\ultracart\v2\models\SfvbItemPreorderChildrenRequest**](SfvbItemPreorderChildrenRequest.md) |  | [optional]
 **item_pricing** | [**\ultracart\v2\models\SfvbItemPricingRequest**](SfvbItemPricingRequest.md) |  | [optional]
+**item_translation_rows** | [**\ultracart\v2\models\SfvbItemTranslationBatchRow[]**](SfvbItemTranslationBatchRow.md) | For item.translation_batch, exactly the rows the batch will send - the dry run&#39;s change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash. | [optional]
 **item_variations** | [**\ultracart\v2\models\SfvbItemVariationsRequest**](SfvbItemVariationsRequest.md) |  | [optional]
 **params** | [**\ultracart\v2\models\SfvbApprovalParams**](SfvbApprovalParams.md) |  | [optional]
 **postcard_test_mail** | [**\ultracart\v2\models\SfvbCommsTestPostcardRequest**](SfvbCommsTestPostcardRequest.md) |  | [optional]

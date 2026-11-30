@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.260"
+    "ultracart/rest_api_v2_sdk_php": "4.1.261"
   }
 }
 ```
@@ -541,6 +541,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**downloadSfvbFile**](docs/Api/SfvbApi.md#downloadsfvbfile) | **GET** /sfvb/storefronts/{storefront_oid}/files/download | Read a storefront file&#39;s raw bytes
 *SfvbApi* | [**dryRunSfvbItemAttributeBatch**](docs/Api/SfvbApi.md#dryrunsfvbitemattributebatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/attributes/batch/dry_run | Check attribute changes across many items without writing them
 *SfvbApi* | [**dryRunSfvbItemDefaultPage**](docs/Api/SfvbApi.md#dryrunsfvbitemdefaultpage) | **POST** /sfvb/storefronts/{storefront_oid}/items/default_page/dry_run | Check moving items&#39; default (canonical) pages
+*SfvbApi* | [**dryRunSfvbItemTranslationBatch**](docs/Api/SfvbApi.md#dryrunsfvbitemtranslationbatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run | Check hand translations across many items without storing them
 *SfvbApi* | [**dryRunSfvbRedirectDelete**](docs/Api/SfvbApi.md#dryrunsfvbredirectdelete) | **POST** /sfvb/storefronts/{storefront_oid}/redirects/delete/dry_run | Check a batch delete of redirect rules without writing it
 *SfvbApi* | [**dryRunSfvbRedirectImport**](docs/Api/SfvbApi.md#dryrunsfvbredirectimport) | **POST** /sfvb/storefronts/{storefront_oid}/redirects/import/dry_run | Check a redirect import without writing it
 *SfvbApi* | [**duplicateSfvbLibraryEntry**](docs/Api/SfvbApi.md#duplicatesfvblibraryentry) | **POST** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/duplicate | Copy a library entry into a new private entry
@@ -612,6 +613,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**getSfvbItemPreorderChildren**](docs/Api/SfvbApi.md#getsfvbitempreorderchildren) | **GET** /sfvb/storefronts/{storefront_oid}/items/preorder/children | Read the pre-order flag and ETA of a parent item&#39;s variations
 *SfvbApi* | [**getSfvbItemPricing**](docs/Api/SfvbApi.md#getsfvbitempricing) | **GET** /sfvb/storefronts/{storefront_oid}/items/pricing | Read what an item charges
 *SfvbApi* | [**getSfvbItemRelated**](docs/Api/SfvbApi.md#getsfvbitemrelated) | **GET** /sfvb/storefronts/{storefront_oid}/items/related | Read an item&#39;s related items
+*SfvbApi* | [**getSfvbItemTranslations**](docs/Api/SfvbApi.md#getsfvbitemtranslations) | **GET** /sfvb/storefronts/{storefront_oid}/items/translations | Read an item&#39;s title and extended description translations
 *SfvbApi* | [**getSfvbItemVariations**](docs/Api/SfvbApi.md#getsfvbitemvariations) | **GET** /sfvb/storefronts/{storefront_oid}/items/variations | Read an item&#39;s variations
 *SfvbApi* | [**getSfvbLibraryEntry**](docs/Api/SfvbApi.md#getsfvblibraryentry) | **GET** /sfvb/storefronts/{storefront_oid}/library/{library_oid} | Read one library entry including its CJSON
 *SfvbApi* | [**getSfvbLibraryHistory**](docs/Api/SfvbApi.md#getsfvblibraryhistory) | **GET** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/history | List a library entry&#39;s published revisions
@@ -730,6 +732,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**putSfvbItemPricing**](docs/Api/SfvbApi.md#putsfvbitempricing) | **PUT** /sfvb/storefronts/{storefront_oid}/items/pricing | Change what an item charges
 *SfvbApi* | [**putSfvbItemRelated**](docs/Api/SfvbApi.md#putsfvbitemrelated) | **PUT** /sfvb/storefronts/{storefront_oid}/items/related | Replace an item&#39;s related items
 *SfvbApi* | [**putSfvbItemSeo**](docs/Api/SfvbApi.md#putsfvbitemseo) | **PUT** /sfvb/storefronts/{storefront_oid}/items/seo | Change an item&#39;s search metadata
+*SfvbApi* | [**putSfvbItemTranslation**](docs/Api/SfvbApi.md#putsfvbitemtranslation) | **PUT** /sfvb/storefronts/{storefront_oid}/items/translations | Set or remove one hand translation of an item&#39;s title or extended description
 *SfvbApi* | [**putSfvbItemVariations**](docs/Api/SfvbApi.md#putsfvbitemvariations) | **PUT** /sfvb/storefronts/{storefront_oid}/items/variations | Change an item&#39;s variations
 *SfvbApi* | [**putSfvbMenu**](docs/Api/SfvbApi.md#putsfvbmenu) | **PUT** /sfvb/storefronts/{storefront_oid}/menus/{code} | Replace a store menu&#39;s entries
 *SfvbApi* | [**putSfvbPageAttributes**](docs/Api/SfvbApi.md#putsfvbpageattributes) | **PUT** /sfvb/storefronts/{storefront_oid}/pages/attributes | Change a page&#39;s attributes
@@ -787,6 +790,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**updateSfvbFlowStatus**](docs/Api/SfvbApi.md#updatesfvbflowstatus) | **PUT** /sfvb/storefronts/{storefront_oid}/flows/{flow_uuid}/status | Turn a flow on or off
 *SfvbApi* | [**updateSfvbItemAttributeBatch**](docs/Api/SfvbApi.md#updatesfvbitemattributebatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/attributes/batch | Change attributes across many items in one call
 *SfvbApi* | [**updateSfvbItemDefaultPage**](docs/Api/SfvbApi.md#updatesfvbitemdefaultpage) | **POST** /sfvb/storefronts/{storefront_oid}/items/default_page | Move items&#39; default (canonical) pages
+*SfvbApi* | [**updateSfvbItemTranslationBatch**](docs/Api/SfvbApi.md#updatesfvbitemtranslationbatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/translations/batch | Store hand translations across many items in one call
 *SfvbApi* | [**updateSfvbLibraryEntry**](docs/Api/SfvbApi.md#updatesfvblibraryentry) | **PUT** /sfvb/storefronts/{storefront_oid}/library/{library_oid} | Update a library entry&#39;s draft
 *SfvbApi* | [**updateSfvbRedirect**](docs/Api/SfvbApi.md#updatesfvbredirect) | **PUT** /sfvb/storefronts/{storefront_oid}/redirects/{redirect_id} | Change a redirect rule
 *SfvbApi* | [**updateSfvbSearchFacets**](docs/Api/SfvbApi.md#updatesfvbsearchfacets) | **PUT** /sfvb/storefronts/{storefront_oid}/search/facets | Change the storefront&#39;s faceted search configuration
@@ -2227,6 +2231,14 @@ Class | Method | HTTP request | Description
 - [SfvbItemSeo](docs/Model/SfvbItemSeo.md)
 - [SfvbItemSeoRequest](docs/Model/SfvbItemSeoRequest.md)
 - [SfvbItemTags](docs/Model/SfvbItemTags.md)
+- [SfvbItemTranslation](docs/Model/SfvbItemTranslation.md)
+- [SfvbItemTranslationBatchRequest](docs/Model/SfvbItemTranslationBatchRequest.md)
+- [SfvbItemTranslationBatchResponse](docs/Model/SfvbItemTranslationBatchResponse.md)
+- [SfvbItemTranslationBatchRow](docs/Model/SfvbItemTranslationBatchRow.md)
+- [SfvbItemTranslationBatchRowResult](docs/Model/SfvbItemTranslationBatchRowResult.md)
+- [SfvbItemTranslationField](docs/Model/SfvbItemTranslationField.md)
+- [SfvbItemTranslationWriteRequest](docs/Model/SfvbItemTranslationWriteRequest.md)
+- [SfvbItemTranslationsResponse](docs/Model/SfvbItemTranslationsResponse.md)
 - [SfvbItemVariationAxis](docs/Model/SfvbItemVariationAxis.md)
 - [SfvbItemVariationChange](docs/Model/SfvbItemVariationChange.md)
 - [SfvbItemVariationChangeResult](docs/Model/SfvbItemVariationChangeResult.md)
@@ -2644,6 +2656,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.261 | 11/30/2026 | sfvb internal testing |
 | 4.1.260 | 11/24/2026 | order api - add sendUpdateBillingEmail and cancelOrderWithOptions, add rotating_transaction_gateway to processPayment request |
 | 4.1.259 | 11/24/2026 | sfvb internal testing |
 | 4.1.258 | 11/23/2026 | communications - expose the campaign hourly divisor on the settings |

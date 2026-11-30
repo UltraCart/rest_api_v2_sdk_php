@@ -71,6 +71,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'item_preorder' => '\ultracart\v2\models\SfvbItemPreorderRequest',
         'item_preorder_children' => '\ultracart\v2\models\SfvbItemPreorderChildrenRequest',
         'item_pricing' => '\ultracart\v2\models\SfvbItemPricingRequest',
+        'item_translation_rows' => '\ultracart\v2\models\SfvbItemTranslationBatchRow[]',
         'item_variations' => '\ultracart\v2\models\SfvbItemVariationsRequest',
         'params' => '\ultracart\v2\models\SfvbApprovalParams',
         'postcard_test_mail' => '\ultracart\v2\models\SfvbCommsTestPostcardRequest',
@@ -104,6 +105,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'item_preorder' => null,
         'item_preorder_children' => null,
         'item_pricing' => null,
+        'item_translation_rows' => null,
         'item_variations' => null,
         'params' => null,
         'postcard_test_mail' => null,
@@ -156,6 +158,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'item_preorder' => 'item_preorder',
         'item_preorder_children' => 'item_preorder_children',
         'item_pricing' => 'item_pricing',
+        'item_translation_rows' => 'item_translation_rows',
         'item_variations' => 'item_variations',
         'params' => 'params',
         'postcard_test_mail' => 'postcard_test_mail',
@@ -187,6 +190,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'item_preorder' => 'setItemPreorder',
         'item_preorder_children' => 'setItemPreorderChildren',
         'item_pricing' => 'setItemPricing',
+        'item_translation_rows' => 'setItemTranslationRows',
         'item_variations' => 'setItemVariations',
         'params' => 'setParams',
         'postcard_test_mail' => 'setPostcardTestMail',
@@ -218,6 +222,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'item_preorder' => 'getItemPreorder',
         'item_preorder_children' => 'getItemPreorderChildren',
         'item_pricing' => 'getItemPricing',
+        'item_translation_rows' => 'getItemTranslationRows',
         'item_variations' => 'getItemVariations',
         'params' => 'getParams',
         'postcard_test_mail' => 'getPostcardTestMail',
@@ -284,6 +289,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public const ACTION_ITEM_PREORDER = 'item.preorder';
     public const ACTION_ITEM_VARIATIONS = 'item.variations';
     public const ACTION_ITEM_DEFAULT_PAGE = 'item.default_page';
+    public const ACTION_ITEM_TRANSLATION_BATCH = 'item.translation_batch';
     public const ACTION_TWILIO_ACCOUNT_DELETE = 'twilio_account.delete';
     public const ACTION_SENDING_DOMAIN_DELETE = 'sending_domain.delete';
     public const ACTION_SEQUENCE_STEP_DELETE = 'sequence_step.delete';
@@ -328,6 +334,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
             self::ACTION_ITEM_PREORDER,
             self::ACTION_ITEM_VARIATIONS,
             self::ACTION_ITEM_DEFAULT_PAGE,
+            self::ACTION_ITEM_TRANSLATION_BATCH,
             self::ACTION_TWILIO_ACCOUNT_DELETE,
             self::ACTION_SENDING_DOMAIN_DELETE,
             self::ACTION_SEQUENCE_STEP_DELETE,
@@ -381,6 +388,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         $this->container['item_preorder'] = $data['item_preorder'] ?? null;
         $this->container['item_preorder_children'] = $data['item_preorder_children'] ?? null;
         $this->container['item_pricing'] = $data['item_pricing'] ?? null;
+        $this->container['item_translation_rows'] = $data['item_translation_rows'] ?? null;
         $this->container['item_variations'] = $data['item_variations'] ?? null;
         $this->container['params'] = $data['params'] ?? null;
         $this->container['postcard_test_mail'] = $data['postcard_test_mail'] ?? null;
@@ -744,6 +752,30 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public function setItemPricing($item_pricing)
     {
         $this->container['item_pricing'] = $item_pricing;
+
+        return $this;
+    }
+
+    /**
+     * Gets item_translation_rows
+     *
+     * @return \ultracart\v2\models\SfvbItemTranslationBatchRow[]|null
+     */
+    public function getItemTranslationRows()
+    {
+        return $this->container['item_translation_rows'];
+    }
+
+    /**
+     * Sets item_translation_rows
+     *
+     * @param \ultracart\v2\models\SfvbItemTranslationBatchRow[]|null $item_translation_rows For item.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with merchant_item_oid, field, language, text and current_sha256.  UltraCart keeps only their hash.
+     *
+     * @return self
+     */
+    public function setItemTranslationRows($item_translation_rows)
+    {
+        $this->container['item_translation_rows'] = $item_translation_rows;
 
         return $this;
     }
