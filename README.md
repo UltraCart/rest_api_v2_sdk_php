@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.261"
+    "ultracart/rest_api_v2_sdk_php": "4.1.262"
   }
 }
 ```
@@ -2656,6 +2656,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.262 | 11/30/2026 | sfvb internal testing |
 | 4.1.261 | 11/30/2026 | sfvb internal testing |
 | 4.1.260 | 11/24/2026 | order api - add sendUpdateBillingEmail and cancelOrderWithOptions, add rotating_transaction_gateway to processPayment request |
 | 4.1.259 | 11/24/2026 | sfvb internal testing |

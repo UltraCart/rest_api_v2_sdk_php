@@ -265,7 +265,7 @@ class SfvbItemTranslationsResponse implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets hash_sha256
      *
-     * @param string|null $hash_sha256 Over the English and every reported language of both fields.  Send it as If-Match to change a translation.
+     * @param string|null $hash_sha256 Over the English and every enabled language of both fields, even when one language was asked for.  Send it as If-Match to change a translation.
      *
      * @return self
      */
