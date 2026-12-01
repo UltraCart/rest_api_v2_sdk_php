@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.262"
+    "ultracart/rest_api_v2_sdk_php": "4.1.263"
   }
 }
 ```
@@ -121,6 +121,7 @@ Class | Method | HTTP request | Description
 *AutoOrderApi* | [**pauseAutoOrder**](docs/Api/AutoOrderApi.md#pauseautoorder) | **PUT** /auto_order/auto_orders/{auto_order_oid}/pause | Pause auto order
 *AutoOrderApi* | [**updateAutoOrder**](docs/Api/AutoOrderApi.md#updateautoorder) | **PUT** /auto_order/auto_orders/{auto_order_oid} | Update an auto order
 *AutoOrderApi* | [**updateAutoOrderItemAddOns**](docs/Api/AutoOrderApi.md#updateautoorderitemaddons) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/add_ons | Update an auto order item add ons
+*AutoOrderApi* | [**updateAutoOrderItemFrequency**](docs/Api/AutoOrderApi.md#updateautoorderitemfrequency) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency | Update an auto order item frequency
 *AutoOrderApi* | [**updateAutoOrderItemProperties**](docs/Api/AutoOrderApi.md#updateautoorderitemproperties) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/properties | Update an auto order item properties
 *AutoOrderApi* | [**updateAutoOrderPayment**](docs/Api/AutoOrderApi.md#updateautoorderpayment) | **PUT** /auto_order/auto_orders/{auto_order_oid}/payment | Update the payment information on an auto order
 *AutoOrderApi* | [**updateAutoOrderProperties**](docs/Api/AutoOrderApi.md#updateautoorderproperties) | **PUT** /auto_order/auto_orders/{auto_order_oid}/properties | Update an auto order properties
@@ -1112,6 +1113,7 @@ Class | Method | HTTP request | Description
 - [AutoOrderEmailsResponse](docs/Model/AutoOrderEmailsResponse.md)
 - [AutoOrderItem](docs/Model/AutoOrderItem.md)
 - [AutoOrderItemCancelRequest](docs/Model/AutoOrderItemCancelRequest.md)
+- [AutoOrderItemFrequencyUpdateRequest](docs/Model/AutoOrderItemFrequencyUpdateRequest.md)
 - [AutoOrderItemFutureSchedule](docs/Model/AutoOrderItemFutureSchedule.md)
 - [AutoOrderItemOption](docs/Model/AutoOrderItemOption.md)
 - [AutoOrderItemSimpleSchedule](docs/Model/AutoOrderItemSimpleSchedule.md)
@@ -1939,6 +1941,7 @@ Class | Method | HTTP request | Description
 - [OrderUtm](docs/Model/OrderUtm.md)
 - [OrderValidationRequest](docs/Model/OrderValidationRequest.md)
 - [OrderValidationResponse](docs/Model/OrderValidationResponse.md)
+- [OrderWorkflowTags](docs/Model/OrderWorkflowTags.md)
 - [OrdersResponse](docs/Model/OrdersResponse.md)
 - [Permission](docs/Model/Permission.md)
 - [PointOfSaleLocation](docs/Model/PointOfSaleLocation.md)
@@ -2656,6 +2659,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.263 | 12/01/2026 | auto order update frequency method and order.workflow tags |
 | 4.1.262 | 11/30/2026 | sfvb internal testing |
 | 4.1.261 | 11/30/2026 | sfvb internal testing |
 | 4.1.260 | 11/24/2026 | order api - add sendUpdateBillingEmail and cancelOrderWithOptions, add rotating_transaction_gateway to processPayment request |

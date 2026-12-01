@@ -71,6 +71,7 @@ docs/Model/AutoOrderEmail.md
 docs/Model/AutoOrderEmailsResponse.md
 docs/Model/AutoOrderItem.md
 docs/Model/AutoOrderItemCancelRequest.md
+docs/Model/AutoOrderItemFrequencyUpdateRequest.md
 docs/Model/AutoOrderItemFutureSchedule.md
 docs/Model/AutoOrderItemOption.md
 docs/Model/AutoOrderItemSimpleSchedule.md
@@ -898,6 +899,7 @@ docs/Model/OrderUpsellCartRequest.md
 docs/Model/OrderUtm.md
 docs/Model/OrderValidationRequest.md
 docs/Model/OrderValidationResponse.md
+docs/Model/OrderWorkflowTags.md
 docs/Model/OrdersResponse.md
 docs/Model/Permission.md
 docs/Model/PointOfSaleLocation.md
@@ -1593,6 +1595,7 @@ lib/models/AutoOrderEmail.php
 lib/models/AutoOrderEmailsResponse.php
 lib/models/AutoOrderItem.php
 lib/models/AutoOrderItemCancelRequest.php
+lib/models/AutoOrderItemFrequencyUpdateRequest.php
 lib/models/AutoOrderItemFutureSchedule.php
 lib/models/AutoOrderItemOption.php
 lib/models/AutoOrderItemSimpleSchedule.php
@@ -2421,6 +2424,7 @@ lib/models/OrderUpsellCartRequest.php
 lib/models/OrderUtm.php
 lib/models/OrderValidationRequest.php
 lib/models/OrderValidationResponse.php
+lib/models/OrderWorkflowTags.php
 lib/models/OrdersResponse.php
 lib/models/Permission.php
 lib/models/PointOfSaleLocation.php

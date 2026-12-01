@@ -20,6 +20,7 @@ Method | HTTP request | Description
 [**pauseAutoOrder()**](AutoOrderApi.md#pauseAutoOrder) | **PUT** /auto_order/auto_orders/{auto_order_oid}/pause | Pause auto order
 [**updateAutoOrder()**](AutoOrderApi.md#updateAutoOrder) | **PUT** /auto_order/auto_orders/{auto_order_oid} | Update an auto order
 [**updateAutoOrderItemAddOns()**](AutoOrderApi.md#updateAutoOrderItemAddOns) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/add_ons | Update an auto order item add ons
+[**updateAutoOrderItemFrequency()**](AutoOrderApi.md#updateAutoOrderItemFrequency) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency | Update an auto order item frequency
 [**updateAutoOrderItemProperties()**](AutoOrderApi.md#updateAutoOrderItemProperties) | **PUT** /auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/properties | Update an auto order item properties
 [**updateAutoOrderPayment()**](AutoOrderApi.md#updateAutoOrderPayment) | **PUT** /auto_order/auto_orders/{auto_order_oid}/payment | Update the payment information on an auto order
 [**updateAutoOrderProperties()**](AutoOrderApi.md#updateAutoOrderProperties) | **PUT** /auto_order/auto_orders/{auto_order_oid}/properties | Update an auto order properties
@@ -1467,6 +1468,49 @@ Name | Type | Description  | Notes
  **auto_order_oid** | **int**| The auto order oid to update. |
  **auto_order_item_oid** | **int**| The auto order item oid to update. |
  **auto_order_add_ons_update_request** | [**\ultracart\v2\models\AutoOrderAddonItemsUpdateRequest**](../Model/AutoOrderAddonItemsUpdateRequest.md)| Auto order add ons update request |
+ **_expand** | **string**| The object expansion to perform on the result.  See documentation for examples | [optional]
+
+### Return type
+
+[**\ultracart\v2\models\AutoOrderResponse**](../Model/AutoOrderResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateAutoOrderItemFrequency()`
+
+```php
+updateAutoOrderItemFrequency($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand): \ultracart\v2\models\AutoOrderResponse
+```
+
+Update an auto order item frequency
+
+Update the frequency of an existing auto order item.  Set fire_flow_trigger to true to fire the auto order frequency change flow trigger.  The item's last auto order step must repeat forever.  Returns the auto order based upon expansion
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **auto_order_oid** | **int**| The auto order oid to update. |
+ **auto_order_item_oid** | **int**| The auto order item oid to update. |
+ **auto_order_item_frequency_update_request** | [**\ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest**](../Model/AutoOrderItemFrequencyUpdateRequest.md)| Auto order item frequency update request |
  **_expand** | **string**| The object expansion to perform on the result.  See documentation for examples | [optional]
 
 ### Return type

@@ -7911,6 +7911,503 @@ class AutoOrderApi
     }
 
     /**
+     * Operation updateAutoOrderItemFrequency
+     *
+     * Update an auto order item frequency
+     *
+     * @param  int $auto_order_oid The auto order oid to update. (required)
+     * @param  int $auto_order_item_oid The auto order item oid to update. (required)
+     * @param  \ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest $auto_order_item_frequency_update_request Auto order item frequency update request (required)
+     * @param  string $_expand The object expansion to perform on the result.  See documentation for examples (optional)
+     *
+     * @throws \ultracart\v2\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \ultracart\v2\models\AutoOrderResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse
+     */
+    public function updateAutoOrderItemFrequency($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand = null)
+    {
+        list($response) = $this->updateAutoOrderItemFrequencyWithHttpInfo($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand);
+        return $response;
+    }
+
+    /**
+     * Operation updateAutoOrderItemFrequencyWithHttpInfo
+     *
+     * Update an auto order item frequency
+     *
+     * @param  int $auto_order_oid The auto order oid to update. (required)
+     * @param  int $auto_order_item_oid The auto order item oid to update. (required)
+     * @param  \ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest $auto_order_item_frequency_update_request Auto order item frequency update request (required)
+     * @param  string $_expand The object expansion to perform on the result.  See documentation for examples (optional)
+     *
+     * @throws \ultracart\v2\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \ultracart\v2\models\AutoOrderResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAutoOrderItemFrequencyWithHttpInfo($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand = null)
+    {
+        return $this->updateAutoOrderItemFrequencyWithHttpInfoRetry(true ,   $auto_order_oid,   $auto_order_item_oid,   $auto_order_item_frequency_update_request,   $_expand);
+    }
+
+
+
+    /**
+     * Operation updateAutoOrderItemFrequencyWithHttpInfoRetry
+     *
+     * Update an auto order item frequency
+     *
+     * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
+     * @param  int $auto_order_oid The auto order oid to update. (required)
+     * @param  int $auto_order_item_oid The auto order item oid to update. (required)
+     * @param  \ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest $auto_order_item_frequency_update_request Auto order item frequency update request (required)
+     * @param  string $_expand The object expansion to perform on the result.  See documentation for examples (optional)
+     *
+     * @throws \ultracart\v2\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \ultracart\v2\models\AutoOrderResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function updateAutoOrderItemFrequencyWithHttpInfoRetry($retry , $auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand = null)
+    {
+        $returnType = '\ultracart\v2\models\AutoOrderResponse';
+        $request = $this->updateAutoOrderItemFrequencyRequest($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+
+                if($e->getResponse()) {
+                    $response = $e->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    $retryAfter = 0;
+                    $headers = $response->getHeaders();
+                    if (array_key_exists('Retry-After', $headers)) {
+                        $retryAfter = intval($headers['Retry-After'][0]);
+                    }
+
+                    if ($statusCode == 429 && $retry && $retryAfter > 0 && $retryAfter <= $this->config->getMaxRetrySeconds()) {
+                        sleep($retryAfter);
+                        return $this->updateAutoOrderItemFrequencyWithHttpInfoRetry(false ,   $auto_order_oid,   $auto_order_item_oid,   $auto_order_item_frequency_update_request,   $_expand);
+                    }
+                }
+
+
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? (string) $e->getResponse()->getBody() : null
+                );
+            } catch (ConnectException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            switch($statusCode) {
+                case 200:
+                    if ('\ultracart\v2\models\AutoOrderResponse' === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ultracart\v2\models\AutoOrderResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ultracart\v2\models\AutoOrderResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 400:
+                    if ('\ultracart\v2\models\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ultracart\v2\models\ErrorResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ultracart\v2\models\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 401:
+                    if ('\ultracart\v2\models\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ultracart\v2\models\ErrorResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ultracart\v2\models\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 410:
+                    if ('\ultracart\v2\models\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ultracart\v2\models\ErrorResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ultracart\v2\models\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 429:
+                    if ('\ultracart\v2\models\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ultracart\v2\models\ErrorResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ultracart\v2\models\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                case 500:
+                    if ('\ultracart\v2\models\ErrorResponse' === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ('\ultracart\v2\models\ErrorResponse' !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, '\ultracart\v2\models\ErrorResponse', []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+            }
+
+            $returnType = '\ultracart\v2\models\AutoOrderResponse';
+            if ($returnType === '\SplFileObject') {
+                $content = $response->getBody()->getContents()(); //stream goes to serializer
+            } else {
+                $content = (string) $response->getBody();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ultracart\v2\models\AutoOrderResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ultracart\v2\models\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ultracart\v2\models\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 410:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ultracart\v2\models\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ultracart\v2\models\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\ultracart\v2\models\ErrorResponse',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+
+
+
+    /**
+     * Operation updateAutoOrderItemFrequencyAsync
+     *
+     * Update an auto order item frequency
+     *
+     * @param  int $auto_order_oid The auto order oid to update. (required)
+     * @param  int $auto_order_item_oid The auto order item oid to update. (required)
+     * @param  \ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest $auto_order_item_frequency_update_request Auto order item frequency update request (required)
+     * @param  string $_expand The object expansion to perform on the result.  See documentation for examples (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAutoOrderItemFrequencyAsync($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand = null)
+    {
+        return $this->updateAutoOrderItemFrequencyAsyncWithHttpInfo($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation updateAutoOrderItemFrequencyAsyncWithHttpInfo
+     *
+     * Update an auto order item frequency
+     *
+     * @param  int $auto_order_oid The auto order oid to update. (required)
+     * @param  int $auto_order_item_oid The auto order item oid to update. (required)
+     * @param  \ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest $auto_order_item_frequency_update_request Auto order item frequency update request (required)
+     * @param  string $_expand The object expansion to perform on the result.  See documentation for examples (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function updateAutoOrderItemFrequencyAsyncWithHttpInfo($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand = null)
+    {
+        $returnType = '\ultracart\v2\models\AutoOrderResponse';
+        $request = $this->updateAutoOrderItemFrequencyRequest($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if ($returnType === '\SplFileObject') {
+                        $content = $response->getBody()->getContents(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'updateAutoOrderItemFrequency'
+     *
+     * @param  int $auto_order_oid The auto order oid to update. (required)
+     * @param  int $auto_order_item_oid The auto order item oid to update. (required)
+     * @param  \ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest $auto_order_item_frequency_update_request Auto order item frequency update request (required)
+     * @param  string $_expand The object expansion to perform on the result.  See documentation for examples (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function updateAutoOrderItemFrequencyRequest($auto_order_oid, $auto_order_item_oid, $auto_order_item_frequency_update_request, $_expand = null)
+    {
+        // verify the required parameter 'auto_order_oid' is set
+        if ($auto_order_oid === null || (is_array($auto_order_oid) && count($auto_order_oid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $auto_order_oid when calling updateAutoOrderItemFrequency'
+            );
+        }
+        // verify the required parameter 'auto_order_item_oid' is set
+        if ($auto_order_item_oid === null || (is_array($auto_order_item_oid) && count($auto_order_item_oid) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $auto_order_item_oid when calling updateAutoOrderItemFrequency'
+            );
+        }
+        // verify the required parameter 'auto_order_item_frequency_update_request' is set
+        if ($auto_order_item_frequency_update_request === null || (is_array($auto_order_item_frequency_update_request) && count($auto_order_item_frequency_update_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $auto_order_item_frequency_update_request when calling updateAutoOrderItemFrequency'
+            );
+        }
+
+        $resourcePath = '/auto_order/auto_orders/{auto_order_oid}/items/{auto_order_item_oid}/frequency';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $_expand,
+            '_expand', // param base name
+            'string', // openApiType
+            '', // style
+            false, // explode
+            false // required
+        ) ?? []);
+
+
+        // path params
+        if ($auto_order_oid !== null) {
+            $resourcePath = str_replace(
+                '{' . 'auto_order_oid' . '}',
+                ObjectSerializer::toPathValue($auto_order_oid),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($auto_order_item_oid !== null) {
+            $resourcePath = str_replace(
+                '{' . 'auto_order_item_oid' . '}',
+                ObjectSerializer::toPathValue($auto_order_item_oid),
+                $resourcePath
+            );
+        }
+
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json; charset=UTF-8']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($auto_order_item_frequency_update_request)) {
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($auto_order_item_frequency_update_request));
+            } else {
+                $httpBody = $auto_order_item_frequency_update_request;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('x-ultracart-simple-key');
+        if ($apiKey !== null) {
+            $headers['x-ultracart-simple-key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'PUT',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation updateAutoOrderItemProperties
      *
      * Update an auto order item properties

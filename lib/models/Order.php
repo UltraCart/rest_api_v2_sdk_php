@@ -97,7 +97,8 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'summary' => '\ultracart\v2\models\OrderSummary',
         'tags' => '\ultracart\v2\models\OrderTag[]',
         'taxes' => '\ultracart\v2\models\OrderTaxes',
-        'utms' => '\ultracart\v2\models\OrderUtm[]'
+        'utms' => '\ultracart\v2\models\OrderUtm[]',
+        'workflow_tags' => '\ultracart\v2\models\OrderWorkflowTags'
     ];
 
     /**
@@ -147,7 +148,8 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'summary' => null,
         'tags' => null,
         'taxes' => null,
-        'utms' => null
+        'utms' => null,
+        'workflow_tags' => null
     ];
 
     /**
@@ -216,7 +218,8 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'summary' => 'summary',
         'tags' => 'Tags',
         'taxes' => 'taxes',
-        'utms' => 'utms'
+        'utms' => 'utms',
+        'workflow_tags' => 'workflow_tags'
     ];
 
     /**
@@ -264,7 +267,8 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'summary' => 'setSummary',
         'tags' => 'setTags',
         'taxes' => 'setTaxes',
-        'utms' => 'setUtms'
+        'utms' => 'setUtms',
+        'workflow_tags' => 'setWorkflowTags'
     ];
 
     /**
@@ -312,7 +316,8 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         'summary' => 'getSummary',
         'tags' => 'getTags',
         'taxes' => 'getTaxes',
-        'utms' => 'getUtms'
+        'utms' => 'getUtms',
+        'workflow_tags' => 'getWorkflowTags'
     ];
 
     /**
@@ -449,6 +454,7 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['tags'] = $data['tags'] ?? null;
         $this->container['taxes'] = $data['taxes'] ?? null;
         $this->container['utms'] = $data['utms'] ?? null;
+        $this->container['workflow_tags'] = $data['workflow_tags'] ?? null;
     }
 
     /**
@@ -1466,6 +1472,30 @@ class Order implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setUtms($utms)
     {
         $this->container['utms'] = $utms;
+
+        return $this;
+    }
+
+    /**
+     * Gets workflow_tags
+     *
+     * @return \ultracart\v2\models\OrderWorkflowTags|null
+     */
+    public function getWorkflowTags()
+    {
+        return $this->container['workflow_tags'];
+    }
+
+    /**
+     * Sets workflow_tags
+     *
+     * @param \ultracart\v2\models\OrderWorkflowTags|null $workflow_tags workflow_tags
+     *
+     * @return self
+     */
+    public function setWorkflowTags($workflow_tags)
+    {
+        $this->container['workflow_tags'] = $workflow_tags;
 
         return $this;
     }
