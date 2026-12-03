@@ -44,8 +44,9 @@ Delete a coupon on the UltraCart account.
 use ultracart\v2\api\CouponApi;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 123456789;
 
 $coupon_api->deleteCoupon($coupon_oid);
@@ -95,8 +96,9 @@ use ultracart\v2\api\CouponApi;
 use ultracart\v2\models\CouponDeletesRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $merchant_code = '10OFF';
 $deleteRequest = new CouponDeletesRequest();
 $deleteRequest->setCouponCodes([$merchant_code]);
@@ -148,11 +150,12 @@ use ultracart\v2\api\CouponApi;
 use ultracart\v2\models\CouponDeletesRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
 // This method is useful if you have the coupons stored in your own system along with their coupon_oids.  If not,
 // just use deleteCouponsByCode()
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $deleteRequest = new CouponDeletesRequest();
 $deleteRequest->setCouponOids([1234567, 2345678, 3456789]);
 
@@ -202,8 +205,9 @@ Determines if a coupon merchant code already exists.
 use ultracart\v2\api\CouponApi;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $merchant_code = '10OFF';
 
 $api_response = $coupon_api->doesCouponCodeExist($merchant_code);
@@ -260,8 +264,9 @@ use ultracart\v2\api\CouponApi;
 use ultracart\v2\models\CouponCodesRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 12345678;  // if you don't know your coupon_oid, use generateOneTimeCodesByMerchantCode.  same results
 
 $codesRequest = new CouponCodesRequest();
@@ -319,8 +324,9 @@ use ultracart\v2\api\CouponApi;
 use ultracart\v2\models\CouponCodesRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $merchant_code = '10OFF';
 
 $codesRequest = new CouponCodesRequest();
@@ -384,8 +390,9 @@ Retrieve auto apply rules and conditions
 use ultracart\v2\api\CouponApi;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $api_response =  $coupon_api->getAutoApply();
 echo 'These are the subtotal levels:<br>';
 foreach ($api_response->getSubtotalLevels() as $subtotalLevel) {
@@ -442,8 +449,9 @@ Retrieves a single coupon using the specified coupon profile oid.
 use ultracart\v2\api\CouponApi;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 123456789;
 
 $_expand = null; // coupons do not have expansions
@@ -500,8 +508,9 @@ Retrieves a single coupon using the specified merchant code.
 use ultracart\v2\api\CouponApi;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $api_response = $coupon_api->getCouponByMerchantCode('10OFF');
 
 echo '<html lang="en"><body><pre>';
@@ -563,7 +572,8 @@ use ultracart\v2\ApiException;
 use ultracart\v2\models\Coupon;
 
 require_once '../vendor/autoload.php';
-$coupon_api = ultracart\v2\api\CouponApi::usingApiKey(Constants::API_KEY);
+require_once '../constants.php';
+$coupon_api = ultracart\v2\api\CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 ?>
 
 <?php
@@ -759,7 +769,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 function getCouponChunk(CouponApi $coupon_api, int $offset, int $limit): array
@@ -901,8 +911,9 @@ use ultracart\v2\models\Coupon;
 use ultracart\v2\models\CouponAmountOffSubtotal;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $coupon = new Coupon();
 $coupon->setMerchantCode('11OFF');
@@ -1024,8 +1035,9 @@ use ultracart\v2\models\Coupon;
 use ultracart\v2\models\CouponsRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $couponsRequest = new CouponsRequest();
 $coupons = [];
@@ -1140,8 +1152,9 @@ use ultracart\v2\models\CouponAutoApplyCondition;
 use ultracart\v2\models\CouponAutoApplyConditions;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 $autoApply = new CouponAutoApplyConditions();
@@ -1207,8 +1220,9 @@ Update a coupon on the UltraCart account.
 use ultracart\v2\api\CouponApi;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 123456789;
 
 $_expand = null; // coupons do not have expansions
@@ -1272,8 +1286,9 @@ use ultracart\v2\api\CouponApi;
 use ultracart\v2\models\CouponsRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 123456789;
 
 $_expand = null; // coupons do not have expansions
@@ -1354,8 +1369,9 @@ use ultracart\v2\models\UploadCouponCodesRequest;
 
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$coupon_api = CouponApi::usingApiKey(Constants::API_KEY);
+$coupon_api = CouponApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $coupon_oid = 12345678;  // if you don't know your coupon_oid, use generateOneTimeCodesByMerchantCode.  same results
 
 $codesRequest = new UploadCouponCodesRequest();

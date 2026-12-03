@@ -48,7 +48,7 @@ use ultracart\v2\api\WebhookApi;
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $webhook_oid = 123456789; // call getWebhooks if you don't know this.
 $webhook_api->deleteWebhook($webhook_oid);
 ```
@@ -118,7 +118,7 @@ use ultracart\v2\models\Webhook;
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook_url = "https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php";
 $webhook = new Webhook();
@@ -164,8 +164,38 @@ Retrieves the available webhook event categories and events with backend-owned m
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * getWebhookEventCategories returns the catalog of webhook event categories and the events in each
+ * category, with their OIDs, names, descriptions, available expansions and flags.  The catalog is
+ * returned even if the merchant has no webhooks saved, so it is useful for building a "new webhook"
+ * screen or for finding the event names to use with insertWebhook.
+ *
+ * This call takes no parameters and is read-only.
+ */
+
+use ultracart\v2\api\WebhookApi;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
+
+$api_response = $webhook_api->getWebhookEventCategories();
+
+// $api_response is a WebhookEventCategoriesResponse object.
+foreach ($api_response->getEventCategories() as $event_category) {
+    echo 'Category: ' . $event_category->getEventCategory() . "\n";
+    echo '  available expansions: ' . implode(', ', $event_category->getAvailableExpansions() ?? []) . "\n";
+    foreach ($event_category->getEvents() ?? [] as $event) {
+        echo '  ' . $event->getEventName() . ': ' . $event->getEventDescription() . "\n";
+    }
+}
+```
 
 
 ### Parameters
@@ -223,7 +253,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook_oid = 123456789; // call getWebhooks if you don't know this.
 $request_id = '987654321';  // call getWebhookLogSummaries if you don't know this.
@@ -298,7 +328,7 @@ require_once '../vendor/autoload.php';
 require_once '../samples.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 /**
@@ -413,7 +443,7 @@ require_once '../vendor/autoload.php';
 require_once '../samples.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 /**
@@ -590,7 +620,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook = new Webhook();
 $webhook->setWebhookUrl("https://www.mywebiste.com/page/to/call/when/this/webhook/fires.php");  // Must be HTTPS if customer related information is being delivered.
@@ -709,7 +739,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $webhook_oid = 123456789; // call getWebhooks if you don't know this.
 $event_name = "item_update"; // or "order_create", but for this sample, we want all items.
@@ -786,7 +816,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY);
+$webhook_api = WebhookApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // you should have stored this when you created the webhook.  If you don't know it, call getWebhooks and iterate through
 // them to find you target webhook (add useful comments to each webhook really helps in this endeavor) and get the

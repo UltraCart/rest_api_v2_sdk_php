@@ -89,7 +89,7 @@ use ultracart\v2\ApiException;
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $channel_partner_order_id = 'BLAH-BLAH-123';
 try {
@@ -199,7 +199,7 @@ use ultracart\v2\ApiException;
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $ultracart_order_id = 'DEMO-12345678980';
 try {
@@ -267,7 +267,7 @@ ini_set('display_errors', 1);
 
  Possible Errors:
  Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  Supply a bad preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
 
  */
@@ -279,9 +279,9 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $channel_partner_shipto_preference_oid = 67890; // you will usually get this by calling getChannelPartnerShipToPreferences()
-$channel_partner_oid = 12345;
+$channel_partner_oid = 18413;
 
 $channel_partner_api->deleteChannelPartnerShipToPreference($channel_partner_oid, $channel_partner_shipto_preference_oid);
 ```
@@ -357,7 +357,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $order = new ChannelPartnerOrder();
 $order->setChannelPartnerOrderId("widget-1245-abc-1");
@@ -482,7 +482,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $order = new ChannelPartnerOrder();
 $order->setChannelPartnerOrderId("widget-1245-abc-1");
@@ -591,7 +591,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 // The expansion variable instructs UltraCart how much information to return.  The order object is large and
@@ -691,7 +691,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 
 // The expansion variable instructs UltraCart how much information to return.  The order object is large and
@@ -787,7 +787,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $api_response = $channel_partner_api->getChannelPartnerReasonCodes(18413);
 
 
@@ -851,7 +851,7 @@ ini_set('display_errors', 1);
 
  Possible Errors:
  Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
  Supplying a bad channel partner shipto preference oid: "Invalid channel_partner_ship_to_preference_oid specified."
 
@@ -864,8 +864,8 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
-$channel_partner_oid = 12345;
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
+$channel_partner_oid = 18413;
 $channel_partner_shipto_preference_oid = 67890;
 $api_response = $channel_partner_api->getChannelPartnerShipToPreference($channel_partner_oid, $channel_partner_shipto_preference_oid);
 
@@ -933,7 +933,7 @@ ini_set('display_errors', 1);
 
  Possible Errors:
  Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
  */
@@ -945,8 +945,8 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
-$channel_partner_oid = 12345;
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
+$channel_partner_oid = 18413;
 $api_response = $channel_partner_api->getChannelPartnerShipToPreferences($channel_partner_oid);
 
 
@@ -1019,7 +1019,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $api_response = $channel_partner_api->getChannelPartners();
 
 
@@ -1100,7 +1100,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // NOTICE:
 // The real difficulty with using this API is the hosted fields requirement for credit card information.
@@ -1449,7 +1449,7 @@ ini_set('display_errors', 1);
 
  Possible Errors:
  Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
  */
@@ -1462,8 +1462,8 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
-$channel_partner_oid = 12345;
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
+$channel_partner_oid = 18413;
 
 $preference = new ChannelPartnerShipToPreference();
 $preference->setChannelPartnerOid($channel_partner_oid);
@@ -1551,7 +1551,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 // for a comment on this expansion, see getChannelPartnerOrder sample.
 $expansion = "item,summary,shipping";
 
@@ -1667,7 +1667,7 @@ ini_set('display_errors', 1);
 
  Possible Errors:
  Attempting to interact with a channel partner other than the one tied to your API Key:
-    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 12345"
+    "Invalid channel_partner_oid specified.  Your REST API key may only interact with channel_partner_oid: 18413"
  Supplying a bad channel partner oid: "Invalid channel_partner_oid specified."
 
  */
@@ -1680,8 +1680,8 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY);
-$channel_partner_oid = 12345;
+$channel_partner_api = ChannelPartnerApi::usingApiKey(Constants::CHANNEL_PARTNER_API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
+$channel_partner_oid = 18413;
 $channel_partner_ship_to_preference_oid = 67890;
 
 $api_response = $channel_partner_api->getChannelPartnerShipToPreference($channel_partner_oid, $channel_partner_ship_to_preference_oid);

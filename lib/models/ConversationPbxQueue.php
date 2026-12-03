@@ -89,6 +89,7 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
         'no_agent_available_say_voice' => 'string',
         'play_audio_uuid' => 'string',
         'record_call' => 'bool',
+        'ring_all_available_agents' => 'bool',
         'say' => 'string',
         'say_voice' => 'string',
         'twilio_taskrouter_workflow_sid' => 'string',
@@ -140,6 +141,7 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
         'no_agent_available_say_voice' => null,
         'play_audio_uuid' => null,
         'record_call' => null,
+        'ring_all_available_agents' => null,
         'say' => null,
         'say_voice' => null,
         'twilio_taskrouter_workflow_sid' => null,
@@ -210,6 +212,7 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
         'no_agent_available_say_voice' => 'no_agent_available_say_voice',
         'play_audio_uuid' => 'play_audio_uuid',
         'record_call' => 'record_call',
+        'ring_all_available_agents' => 'ring_all_available_agents',
         'say' => 'say',
         'say_voice' => 'say_voice',
         'twilio_taskrouter_workflow_sid' => 'twilio_taskrouter_workflow_sid',
@@ -259,6 +262,7 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
         'no_agent_available_say_voice' => 'setNoAgentAvailableSayVoice',
         'play_audio_uuid' => 'setPlayAudioUuid',
         'record_call' => 'setRecordCall',
+        'ring_all_available_agents' => 'setRingAllAvailableAgents',
         'say' => 'setSay',
         'say_voice' => 'setSayVoice',
         'twilio_taskrouter_workflow_sid' => 'setTwilioTaskrouterWorkflowSid',
@@ -308,6 +312,7 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
         'no_agent_available_say_voice' => 'getNoAgentAvailableSayVoice',
         'play_audio_uuid' => 'getPlayAudioUuid',
         'record_call' => 'getRecordCall',
+        'ring_all_available_agents' => 'getRingAllAvailableAgents',
         'say' => 'getSay',
         'say_voice' => 'getSayVoice',
         'twilio_taskrouter_workflow_sid' => 'getTwilioTaskrouterWorkflowSid',
@@ -455,6 +460,7 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->container['no_agent_available_say_voice'] = $data['no_agent_available_say_voice'] ?? null;
         $this->container['play_audio_uuid'] = $data['play_audio_uuid'] ?? null;
         $this->container['record_call'] = $data['record_call'] ?? null;
+        $this->container['ring_all_available_agents'] = $data['ring_all_available_agents'] ?? null;
         $this->container['say'] = $data['say'] ?? null;
         $this->container['say_voice'] = $data['say_voice'] ?? null;
         $this->container['twilio_taskrouter_workflow_sid'] = $data['twilio_taskrouter_workflow_sid'] ?? null;
@@ -1382,6 +1388,30 @@ class ConversationPbxQueue implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setRecordCall($record_call)
     {
         $this->container['record_call'] = $record_call;
+
+        return $this;
+    }
+
+    /**
+     * Gets ring_all_available_agents
+     *
+     * @return bool|null
+     */
+    public function getRingAllAvailableAgents()
+    {
+        return $this->container['ring_all_available_agents'];
+    }
+
+    /**
+     * Sets ring_all_available_agents
+     *
+     * @param bool|null $ring_all_available_agents If true, a call to this queue rings every available agent at the same time and the first to answer gets it. If false, agents are offered the call one at a time, longest idle first. Not allowed on a queue with an AI agent.
+     *
+     * @return self
+     */
+    public function setRingAllAvailableAgents($ring_all_available_agents)
+    {
+        $this->container['ring_all_available_agents'] = $ring_all_available_agents;
 
         return $this;
     }

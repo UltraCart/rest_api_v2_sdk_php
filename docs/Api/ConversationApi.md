@@ -246,7 +246,7 @@ Sets active=false on the row and the DDB sync record. The Twilio Activity is pre
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -410,7 +410,7 @@ Delete a pbx address
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -533,7 +533,7 @@ Delete a class of service
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -574,7 +574,7 @@ Delete a pbx hardware phone
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -903,7 +903,7 @@ Delete a pbx audio file owned by the authenticated user
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1222,7 +1222,7 @@ Returns all custom statuses (active and soft-deactivated) for the merchant.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1261,7 +1261,7 @@ Returns ECharts-shaped agent x hour grid for the requested metric (availability,
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1302,7 +1302,7 @@ Top-line summary: total_agents, avg_available_pct, status_breakdown, per-agent r
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1346,7 +1346,7 @@ Returns merged status events + PBX calls + chat conversations for the agent on t
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1710,7 +1710,7 @@ Retrieve an item with sparse variations populated
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2201,7 +2201,7 @@ Retrieve a pbx address
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2242,7 +2242,7 @@ Retrieve pbx addresses
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2562,7 +2562,7 @@ Retrieve a single PBX call record with full details
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2603,7 +2603,7 @@ Retrieve a single class of service
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2644,7 +2644,7 @@ Retrieve all classes of service for the merchant
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2683,7 +2683,7 @@ Retrieve audit log entries for class of service enforcement
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2727,7 +2727,7 @@ Returns the merchant's stored default timezone (IANA name). Falls back to Americ
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2766,7 +2766,7 @@ Retrieve a pbx hardware phone
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2807,7 +2807,7 @@ Retrieve pbx hardware phone manufacturers and models for auto-provisioning
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -2846,7 +2846,7 @@ Retrieve pbx hardware phones
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3406,7 +3406,7 @@ Retrieve voicemail notification capabilities including available channels
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3525,7 +3525,7 @@ Retrieve a pbx audio file owned by the authenticated user
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3566,7 +3566,7 @@ Retrieve pbx audio files owned by the authenticated user
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3605,7 +3605,7 @@ Retrieve virtual agent budget
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3644,7 +3644,7 @@ Retrieve virtual agent capabilities
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3765,7 +3765,7 @@ Create a custom status. Enforces a 20-active-status-per-merchant cap and the 50-
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -3929,7 +3929,7 @@ Insert a pbx address
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4011,7 +4011,7 @@ Create a new class of service
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4052,7 +4052,7 @@ Insert a pbx hardware phone
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4298,7 +4298,7 @@ Insert a pbx audio file for the authenticated user
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4588,7 +4588,7 @@ Protect a pbx phoneNumber from deletion. This is a one-way operation and cannot 
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4629,7 +4629,7 @@ Purchase a phone number from Twilio. The phone_number must be from the available
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4670,7 +4670,7 @@ Update a pbx hardware phone
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4753,7 +4753,7 @@ Paginated search over conversation_agent_status_events_all. Filters: agent_user_
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4796,7 +4796,7 @@ Aggregated over conversation_agent_status_events_all via date_histogram + terms.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4878,7 +4878,7 @@ Search for available phone numbers from Twilio that can be purchased
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -4925,7 +4925,7 @@ Search and list PBX call records with filtering, sorting, and pagination
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5175,7 +5175,7 @@ Update a custom status. Renaming flows through to the Twilio Activity.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5385,7 +5385,7 @@ Update a pbx address
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5552,7 +5552,7 @@ Update an existing class of service
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5594,7 +5594,7 @@ Persists the IANA timezone on the Config#<merchant_id>/default DDB record (creat
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5635,7 +5635,7 @@ Update a pbx hardware phone
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5929,7 +5929,7 @@ Update a pbx audio file owned by the authenticated user
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -5971,7 +5971,7 @@ Update virtual agent budget
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -6012,7 +6012,7 @@ Update virtual agent capabilities
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 

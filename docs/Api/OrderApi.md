@@ -154,9 +154,10 @@ use ultracart\v2\models\OrderAssignRmaRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104390';
 
@@ -226,8 +227,61 @@ Assigns an order to an affiliate.
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.assignToAffiliate() will assign an affiliate and (optionally) affiliate sub_id to an order.
+ * You may do this manually in the backend here:
+ * At https://secure.ultracart.com/merchant/orderprocessing/util/reviewOrdersLoad.do
+ * click on a single order, then from the left menu, choose Tools -> Assign to Affiliate
+ *
+ * This will only work if you have affiliates turned on for your merchant account.  Affiliates are not
+ * active by default because they require setup and configuration.
+ *
+ * This call changes the order.  The affiliate may be identified by affiliate_id (the affiliate oid)
+ * or by affiliate_email.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\OrderAssignToAffiliateRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+$order_id = 'DEMO-0009105981';
+$expand = 'affiliate';
+
+$req = new OrderAssignToAffiliateRequest();
+$req->setAffiliateId(94822);
+$req->setAffiliateSubId('bobby');
+
+try {
+    $api_response = $order_api->assignToAffiliate($order_id, $req, $expand);
+    var_dump($api_response);
+
+    // Check for errors
+    if ($api_response->getError() != null) {
+        error_log($api_response->getError()->getDeveloperMessage());
+        error_log($api_response->getError()->getUserMessage());
+        echo "Assignment could not be made.  See error log.\n";
+        exit();
+    }
+
+    // Check success
+    if ($api_response->getSuccess()) {
+        echo "Order was assigned successfully.\n";
+    }
+
+} catch (ApiException $e) {
+    error_log('API Exception: ' . $e->getMessage());
+    echo "Order could not be assigned due to an API error.\n";
+}
+```
 
 
 ### Parameters
@@ -277,13 +331,14 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /**
  * blockRefundOnOrder sets an order property that is considered when a refund request is made.
  * If the property is present, the refund is denied.  Being an order property allows for querying
  * upon it within BigQuery for audit purposes.
  */
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009105222';
@@ -439,9 +494,10 @@ use ultracart\v2\models\OrderCancelRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104436';
 
@@ -708,9 +764,10 @@ use ultracart\v2\models\OrderFormat;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 
 $format_options = new OrderFormat();
@@ -799,13 +856,14 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     generateInvoice returns back a base64 encoded byte array of the given order's Invoice in PDF format.
 
  */
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';
@@ -881,10 +939,11 @@ Retrieves a single order token for a given order id.  The token can be used with
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 use ultracart\v2\api\OrderApi;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104436';
 $order_token_response = $order_api->generateOrderToken($order_id);
@@ -954,8 +1013,9 @@ use ultracart\v2\models\OrderFormat;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104390';
 
@@ -1034,8 +1094,9 @@ use ultracart\v2\models\OrderFormat;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104390';
 $dc = 'DFLT';
@@ -1097,8 +1158,49 @@ For the calling merchant's Accounts Receivable orders, returns a value -> docume
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.getAccountsReceivableDetailValueHistogram() looks at the merchant's orders in the Accounts Receivable
+ * stage and counts how many times each value of one payment transaction detail appears.  For example, the detail
+ * "ucTransactionType" might produce {"Sale": 12, "Auth": 3}.
+ *
+ * This is primarily an internal API call.  It drives the autocomplete on the detail value input of the
+ * Accounts Receivable filter screen.  It is doubtful you would ever need to use it.
+ *
+ * Parameters:
+ *   detail   (required) the name of a payment transaction detail, as found in order.payment.transactions[].details[].name
+ *   gateway  (optional) limit the histogram to transactions on this gateway.  Valid gateway and detail names are
+ *            returned by getAccountsReceivableGatewayDetailNames().
+ *
+ * Caveats:
+ *   - Read only.  Requires the order_read scope.
+ *   - The SDK does not define a response model for this call, so the method returns nothing.  A successful call
+ *     (no ApiException) is all the SDK reports back.
+ */
+
+use ultracart\v2\ApiException;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+$detail = 'ucTransactionType';
+$gateway = null; // optional, set to a gateway name to limit the histogram to that gateway
+
+try {
+    $order_api->getAccountsReceivableDetailValueHistogram($detail, $gateway);
+    echo "Histogram for transaction detail '" . $detail . "' retrieved successfully." . PHP_EOL;
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:' . PHP_EOL;
+    echo $e->getMessage() . PHP_EOL;
+    die(1);
+}
+```
 
 
 ### Parameters
@@ -1138,8 +1240,42 @@ For the calling merchant's Accounts Receivable orders, returns the distinct paym
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.getAccountsReceivableGatewayDetailNames() looks at the merchant's orders in the Accounts Receivable
+ * stage and returns each payment gateway name found on their transactions, paired with the transaction detail
+ * names seen on that gateway.
+ *
+ * This is primarily an internal API call.  It drives the cascading gateway / detail name pickers on the
+ * Accounts Receivable filter screen.  The names it returns are the valid inputs for
+ * getAccountsReceivableDetailValueHistogram().  It is doubtful you would ever need to use it.
+ *
+ * Caveats:
+ *   - Read only.  No parameters.  Requires the order_read scope.
+ *   - The SDK does not define a response model for this call, so the method returns nothing.  A successful call
+ *     (no ApiException) is all the SDK reports back.
+ */
+
+use ultracart\v2\ApiException;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+try {
+    $order_api->getAccountsReceivableGatewayDetailNames();
+    echo 'Accounts receivable gateway / detail names retrieved successfully.' . PHP_EOL;
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:' . PHP_EOL;
+    echo $e->getMessage() . PHP_EOL;
+    die(1);
+}
+```
 
 
 ### Parameters
@@ -1272,9 +1408,10 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 // The expansion variable instructs UltraCart how much information to return.  The order object is large and
 // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -1365,11 +1502,12 @@ Retrieves a single order using the specified order token.
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 use ultracart\v2\api\OrderApi;
 use \ultracart\v2\models\OrderByTokenQuery;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 // The expansion variable instructs UltraCart how much information to return.  The order object is large and
 // while it's easily manageable for a single order, when querying thousands of orders, is useful to reduce
@@ -1457,6 +1595,7 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     getOrderCustomerActivity returns the customer activity associated with the email address on an order.
@@ -1478,7 +1617,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';
@@ -1544,6 +1683,7 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     getOrderEdiDocuments returns back all EDI documents associated with an order.
@@ -1554,7 +1694,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';
@@ -1611,6 +1751,7 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     getOrderEmails returns the delivery records for every email UltraCart sent regarding an order, oldest
@@ -1631,7 +1772,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';
@@ -1699,6 +1840,7 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     getOrderPageViewHistory returns the page views captured during the session that placed an order,
@@ -1721,7 +1863,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';
@@ -1784,7 +1926,63 @@ Creates a new cart using cloned information from the order, but with a specific 
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.getOrderUpsellCart() creates a new shopping cart using cloned information from an existing order, but
+ * with the items and coupons you specify.  Use it to build a post-purchase upsell offer for a customer.
+ *
+ * Parameters:
+ *   order_id             (required) the order to clone the cart information from
+ *   upsell_cart_request  (required) the cart contents:
+ *       items          the items (item_id and quantity) to put in the new cart
+ *       coupon_codes   coupons to apply to the new cart
+ *       checkout_url   (optional) a checkout URL to return the customer to
+ *   _expand              (optional) the expansion to apply to the returned object.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - Despite the "get" in the name, this is a PUT that creates a new cart every time it is called.
+ *   - Requires the order_read scope.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\CartItem;
+use ultracart\v2\models\OrderUpsellCartRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+$order_id = 'DEMO-0009106442';
+
+$cart_item = new CartItem();
+$cart_item->setItemId('SHIRT');
+$cart_item->setQuantity(1);
+
+$upsell_cart_request = new OrderUpsellCartRequest();
+$upsell_cart_request->setItems([$cart_item]);
+$upsell_cart_request->setCouponCodes(['10POFF']);
+
+try {
+    $api_response = $order_api->getOrderUpsellCart($order_id, $upsell_cart_request);
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e); // <-- change_me: handle gracefully
+    die(1);
+}
+
+if ($api_response->getError() != null) {
+    error_log($api_response->getError()->getDeveloperMessage());
+    error_log($api_response->getError()->getUserMessage());
+    exit();
+}
+
+echo '<html lang="en"><body><pre>';
+var_dump($api_response);
+echo '</pre></body></html>';
 ```
 
 
@@ -1846,9 +2044,10 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = ultracart\v2\api\OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = ultracart\v2\api\Samples::getOrderApi();
 
 
 function getOrderChunk(OrderApi $order_api, int $offset, int $limit): array
@@ -2017,9 +2216,10 @@ use ultracart\v2\models\OrderQueryBatch;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 
 $expansion = "item,summary,billing,shipping,shipping.tracking_number_details";
@@ -2161,9 +2361,10 @@ use ultracart\v2\models\OrderQuery;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = ultracart\v2\api\OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = ultracart\v2\api\Samples::getOrderApi();
 
 
 function getOrderChunk(OrderApi $order_api, int $offset, int $limit): array
@@ -2290,9 +2491,10 @@ use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $rma = 'RMA-12345';
 
@@ -2385,9 +2587,10 @@ use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104390'; // must be an order that belongs to an auto order
 
@@ -2451,7 +2654,63 @@ This method adds items to an order in the hold stage and releases it
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.heldOrderAddItemsAndRelease() adds items to an order that is in the Hold stage and then releases the
+ * order from Hold so it continues on (normally to the Shipping Department).
+ *
+ * Parameters:
+ *   order_id                       (required) an order currently in the Hold stage
+ *   add_items_and_release_request  (required) items to add.  Each needs at least merchant_item_id and quantity.
+ *   _expand                        (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - This changes the order.  The added items are FREE items, because payment has already been taken.
+ *   - The order must be in the Hold stage.  Once released it is no longer held, so this only works once per order.
+ *   - Requires the order_write scope.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\OrderAddItemsAndReleaseRequest;
+use ultracart\v2\models\OrderItem;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+$order_id = 'DEMO-0009105942'; // an order in the Hold stage
+$expansion = 'item';
+
+$item = new OrderItem();
+$item->setMerchantItemId('PDF');
+$item->setQuantity(1);
+
+$add_items_and_release_request = new OrderAddItemsAndReleaseRequest();
+$add_items_and_release_request->setItems([$item]);
+
+try {
+    $api_response = $order_api->heldOrderAddItemsAndRelease($order_id, $add_items_and_release_request, $expansion);
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e); // <-- change_me: handle gracefully
+    die(1);
+}
+
+if ($api_response->getError() != null) {
+    error_log($api_response->getError()->getDeveloperMessage());
+    error_log($api_response->getError()->getUserMessage());
+    exit();
+}
+
+$order = $api_response->getOrder();
+echo $order->getOrderId() . ' is now in stage: ' . $order->getCurrentStage() . PHP_EOL;
+foreach ($order->getItems() as $order_item) {
+    echo '  ' . $order_item->getItemIndex() . ': ' . $order_item->getMerchantItemId() . ' x ' . $order_item->getQuantity() . PHP_EOL;
+}
 ```
 
 
@@ -2494,7 +2753,49 @@ This method releases an order from the hold stage
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.heldOrderRelease() releases an order from the Hold stage so it continues on (normally to the
+ * Shipping Department).  To add free items to the order at the same time, see heldOrderAddItemsAndRelease.php.
+ *
+ * Parameters:
+ *   order_id  (required) an order currently in the Hold stage
+ *   _expand   (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - This changes the order stage.  Once released the order is no longer held, so this only works once per order.
+ *   - Requires the order_write scope.
+ */
+
+use ultracart\v2\ApiException;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+$order_id = 'DEMO-0009105942'; // an order in the Hold stage
+$expansion = 'summary';
+
+try {
+    $api_response = $order_api->heldOrderRelease($order_id, $expansion);
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e); // <-- change_me: handle gracefully
+    die(1);
+}
+
+if ($api_response->getError() != null) {
+    error_log($api_response->getError()->getDeveloperMessage());
+    error_log($api_response->getError()->getUserMessage());
+    exit();
+}
+
+$order = $api_response->getOrder();
+echo $order->getOrderId() . ' is now in stage: ' . $order->getCurrentStage() . PHP_EOL;
 ```
 
 
@@ -2609,6 +2910,7 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     isRefundable queries the UltraCart system whether an order is refundable or not.
@@ -2620,7 +2922,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009104976';
@@ -2673,6 +2975,7 @@ Process payment on order
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * OrderApi.processPayment() was designed to charge a customer for an order.  It was created to work in tandem with
@@ -2695,7 +2998,7 @@ use ultracart\v2\models\Currency;
 use ultracart\v2\models\Weight;
 use ultracart\v2\models\OrderProcessPaymentRequest;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $expansion = "items";   // for this example, we're going to change the items after we duplicate the order, so
 // the only expansion properties we need are the items.
@@ -2797,6 +3100,7 @@ Perform a refund operation on an order and then update the order if successful. 
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * refundOrder() allows for both partial and complete refunds.  Both are accomplished with the same steps.
@@ -2813,7 +3117,7 @@ use ultracart\v2\api\OrderApi;
 use ultracart\v2\models\Order;
 use ultracart\v2\models\OrderItem;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, 0, false);
+$order_api = Samples::getOrderApi();
 
 // for the refund, I only need the items expanded to adjust their quantities.
 // See: https://www.ultracart.com/api/  for a list of all expansions.
@@ -2892,8 +3196,66 @@ Replaces a single order item id with another merchant_item_id, leaving all other
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * OrderApi.replaceOrderItemMerchantItemId() swaps the item id on one order item for another merchant_item_id,
+ * leaving every other attribute and property of that item unchanged.
+ * It is a custom method created for a merchant who needed to correct item ids after shipping errors.
+ * It is doubtful you will ever need this method.
+ *
+ * Parameters:
+ *   order_id                       (required) the order to change
+ *   replace_order_item_id_request  (required):
+ *       order_id                       the same order id
+ *       item_index                     which order item to change.  Must match order.items[].item_index
+ *       merchant_item_id               the item id currently on that order item
+ *       replacement_merchant_item_id   the item id to put in its place
+ *   _expand                        (optional) the expansion to apply to the returned order.  See https://www.ultracart.com/api/
+ *
+ * Caveats:
+ *   - This changes the order.
+ *   - Requires the order_write scope.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\ReplaceOrderItemIdRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$order_api = Samples::getOrderApi();
+
+$order_id = 'DEMO-0009106442';
+$expansion = 'item';
+
+$replace_request = new ReplaceOrderItemIdRequest();
+$replace_request->setOrderId($order_id);
+$replace_request->setItemIndex(1);
+$replace_request->setMerchantItemId('BONE');
+$replace_request->setReplacementMerchantItemId('SHIRT');
+
+try {
+    $api_response = $order_api->replaceOrderItemMerchantItemId($order_id, $replace_request, $expansion);
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e); // <-- change_me: handle gracefully
+    die(1);
+}
+
+if ($api_response->getError() != null) {
+    error_log($api_response->getError()->getDeveloperMessage());
+    error_log($api_response->getError()->getUserMessage());
+    exit();
+}
+
+foreach ($api_response->getOrder()->getItems() as $item) {
+    echo $item->getItemIndex() . ': ' . $item->getMerchantItemId() . PHP_EOL;
+}
+```
 
 
 ### Parameters
@@ -2939,6 +3301,7 @@ Create a replacement order based upon a previous order
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * The use-case for replacement() is to create another order for a customer to replace the items of the existing
@@ -2954,7 +3317,7 @@ use ultracart\v2\api\OrderApi;
 use ultracart\v2\models\OrderReplacement;
 use ultracart\v2\models\OrderReplacementItem;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 // Step 1. Replace the order
 $order_id_to_replace = 'DEMO-0009104436';
@@ -3037,6 +3400,7 @@ Resend the receipt for an order on the UltraCart account.
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
  * OrderApi.resendReceipt() will resend (email) a receipt to a customer.
@@ -3045,7 +3409,7 @@ require_once '../constants.php';
 
 use ultracart\v2\api\OrderApi;
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104436';
 
@@ -3109,6 +3473,7 @@ Resend shipment confirmation for an order on the UltraCart account.
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 use ultracart\v2\api\OrderApi;
 
@@ -3117,7 +3482,7 @@ use ultracart\v2\api\OrderApi;
  *
  */
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104436';
 
@@ -3203,9 +3568,10 @@ use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY);
+$order_api = Samples::getOrderApi();
 
 $order_id = 'DEMO-0009104436';
 
@@ -3280,13 +3646,14 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /**
  * unblockRefundOnOrder removes an order property that is considered when a refund request is made.
  * If the property is present, the refund is denied.  Being an order property allows for querying
  * upon it within BigQuery for audit purposes.
  */
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 
 $order_id = 'DEMO-0009105222';
@@ -3385,9 +3752,10 @@ use ultracart\v2\api\OrderApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 $expansion = "checkout"; // see the getOrder sample for expansion discussion
 
@@ -3463,6 +3831,7 @@ use ultracart\v2\models\OrderValidationRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 /*
     validateOrder may be used to check for any and all validation errors that may result from an insertOrder
@@ -3496,7 +3865,7 @@ require_once '../constants.php';
  */
 
 
-$order_api = OrderApi::usingApiKey(Constants::API_KEY, false, false);
+$order_api = Samples::getOrderApi();
 
 $expansion = "checkout"; // see the getOrder sample for expansion discussion
 

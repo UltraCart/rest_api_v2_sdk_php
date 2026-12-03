@@ -172,7 +172,7 @@ Delete a custom report on the UltraCart account.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -295,7 +295,7 @@ Execute a custom report on the UltraCart account.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -536,7 +536,7 @@ Retrieve a custom report
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -577,7 +577,7 @@ Retrieve a custom report account configuration
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -656,7 +656,7 @@ Retrieve a custom reports
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -978,7 +978,7 @@ Create a new custom report on the UltraCart account.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1143,7 +1143,7 @@ Update a custom report on the UltraCart account.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 
@@ -1185,7 +1185,7 @@ Update custom report account config.
 ### Example
 
 ```php
-
+<?php // Please see the README.md in this directory for an explanation on why there are no samples here.
 ```
 
 

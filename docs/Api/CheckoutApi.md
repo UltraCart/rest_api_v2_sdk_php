@@ -51,7 +51,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $cartId = '123456789123456789123456789123456789';  // you should have the cart id from session or cookie.
 $cart = new Cart();
@@ -117,7 +117,7 @@ require_once '../constants.php';
 // will exclude the customer checkout from a vast and powerful suite of functionality provided free by UltraCart.
 // Still, some merchants need this functionality, so here it is.  If you're unsure, you don't need it.  Use handoff.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -213,7 +213,7 @@ Get a Affirm checkout object for the specified cart_id parameter.
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $cart_id = '123456789123456789123456789123456789'; // this should be retrieved from a session or cookie
 $api_response = $checkout_api->getAffirmCheckout($cart_id);
 if(!is_null($api_response->getErrors()) && count($api_response->getErrors()) > 0){
@@ -272,7 +272,7 @@ Lookup the allowed countries for this merchant id
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $api_response = $checkout_api->getAllowedCountries();
 $allowed_countries = $api_response->getCountries();
@@ -328,7 +328,7 @@ require_once '../constants.php';
 // depending on the presence of an existing cart id or not.  For new carts, getCart() is used.  For existing
 // carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -414,7 +414,7 @@ require_once '../constants.php';
 // depending on the presence of an existing cart id or not.  For new carts, getCart() is used.  For existing
 // carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 
@@ -488,7 +488,7 @@ require_once '../constants.php';
 // and usually emailed to a customer.  The email will provide a link to this script where you may use the
 // return_code to retrieve the customer's cart.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -565,7 +565,7 @@ require_once '../constants.php';
 // and usually emailed to a customer.  The link within the email will (when you configure your storefront communications)
 // provide a link to this script where you may use the token to retrieve the customer's cart.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -640,7 +640,7 @@ Lookup a state/province list for a given country code
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $country_code = 'US';
 
@@ -712,7 +712,7 @@ require_once '../constants.php';
 // depending on the presence of an existing cart id or not.  For new carts, getCart() is used.  For existing
 // carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 
@@ -806,7 +806,7 @@ require_once '../constants.php';
 // This example assumes you already have a shopping cart object created.
 // For new carts, getCart() is used.  For existing carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // Note: customer_profile is a required expansion for login to work properly
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -888,7 +888,7 @@ require_once '../constants.php';
 // see login sdk_sample for logging in help.
 // For new carts, getCart() is used.  For existing carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // Note: customer_profile is a required expansion for login to work properly
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -968,7 +968,7 @@ require_once '../constants.php';
 // Registers a user in your merchant system.  This will create a customer profile.
 // For new carts, getCart() is used.  For existing carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 // Note: customer_profile is a required expansion for login to work properly
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes";
@@ -1050,7 +1050,7 @@ require_once '../vendor/autoload.php';
 require_once '../constants.php';
 
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $clickRequest = new RegisterAffiliateClickRequest();
 $clickRequest->setIpAddress($_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR']);
@@ -1120,7 +1120,7 @@ require_once '../constants.php';
 // Note: The returned items have a fixed expansion (only so many item properties are returned).  The item expansion is:
 // content, content.assignments, content.attributes, content.multimedia, content.multimedia.thumbnails, options, pricing, and pricing.tiers
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -1226,7 +1226,7 @@ require_once '../constants.php';
 // Note: The returned items have a fixed expansion (only so many item properties are returned).  The item expansion is:
 // content, content.assignments, content.attributes, content.multimedia, content.multimedia.thumbnails, options, pricing, and pricing.tiers
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "customer_profile,items,billing,shipping,coupons,checkout,payment,summary,taxes"; //
 // Possible Expansion Variables: (see https://www.ultracart.com/api/#resource_checkout.html
@@ -1330,8 +1330,9 @@ use ultracart\v2\api\CheckoutApi;
 use ultracart\v2\models\CheckoutSetupBrowserKeyRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$checkout_api = CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $keyRequest = new CheckoutSetupBrowserKeyRequest();
 $keyRequest->setAllowedReferrers(["https://www.mywebsite.com"]);
@@ -1393,7 +1394,7 @@ require_once '../constants.php';
 // depending on the presence of an existing cart id or not.  For new carts, getCart() is used.  For existing
 // carts, getCartByCartId($cart_id) is used.
 
-$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = ultracart\v2\api\CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 
 $expansion = "items"; // for this example, we're just getting a cart to insert some items into it.
 
@@ -1502,8 +1503,9 @@ use ultracart\v2\api\CheckoutApi;
 use ultracart\v2\models\CartValidationRequest;
 
 require_once '../vendor/autoload.php';
+require_once '../constants.php';
 
-$checkout_api = CheckoutApi::usingApiKey(Constants::API_KEY);
+$checkout_api = CheckoutApi::usingApiKey(Constants::API_KEY, Constants::MAX_RETRY_SECONDS, Constants::VERIFY_SSL, Constants::DEBUG);
 $cart_id = '123456789123456789123456789123456789'; // usually this would be retrieved from a session variable or cookie.
 
 $expansion = "items,billing,shipping,coupons,checkout,payment,summary,taxes"; //

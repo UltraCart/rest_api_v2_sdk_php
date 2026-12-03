@@ -71,9 +71,10 @@ use ultracart\v2\models\CustomerStoreCreditAddRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+$customer_api = Samples::getCustomerApi();
 
 
 $email = "test@ultracart.com";
@@ -161,9 +162,10 @@ use ultracart\v2\models\AdjustInternalCertificateRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+$customer_api = Samples::getCustomerApi();
 
 
 $email = "test@ultracart.com";
@@ -452,7 +454,7 @@ require_once '../item/item_functions.php'; // <-- needed to create sample items 
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a few items first.
     $first_item_oid = insertSampleItemAndGetOid();
@@ -904,7 +906,7 @@ require_once './customer_functions.php'; // <-- see this file for details
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a customer
     $customer_oid = insertSampleCustomer();
@@ -1011,7 +1013,7 @@ require_once '../item/item_functions.php'; // <-- needed to create sample items 
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a few items first.
     $first_item_oid = insertSampleItemAndGetOid();
@@ -1131,7 +1133,7 @@ require_once '../item/item_functions.php'; // <-- needed to create sample items 
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a few items first.
     $first_item_oid = insertSampleItemAndGetOid();
@@ -1615,9 +1617,10 @@ use ultracart\v2\models\EmailVerifyTokenValidateRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+$customer_api = Samples::getCustomerApi();
 
 
 $email = "test@ultracart.com";
@@ -1696,7 +1699,7 @@ require_once './customer_functions.php'; // <-- see this file for details
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a customer
     $customer_oid = insertSampleCustomer();
@@ -1759,8 +1762,39 @@ Typeahead search of the merchant's QuickBooks Online customers by display name. 
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+    getQuickBooksOnlineCustomers is a typeahead search of your QuickBooks Online customers by display name.
+    UltraCart uses it in the customer profile editor to link a customer profile 1:1 with a QuickBooks Online customer.
+
+    q - text matched against the QuickBooks Online customer display name.  Optional.
+
+    Returns up to 100 matches.  Each match has customer_id (the QuickBooks Online internal id), display_name and email.
+    If your account is not connected to QuickBooks Online, the list is empty.  That is a successful response, not an error.
+    This method is read only.
+ */
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$customer_api = Samples::getCustomerApi();
+
+$api_response = $customer_api->getQuickBooksOnlineCustomers('smith');
+$qbo_customers = $api_response->getQuickbooksOnlineCustomers() ?? [];
+
+echo '<html lang="en"><body><pre>';
+if (count($qbo_customers) == 0) {
+    echo "No QuickBooks Online customers matched.  Is QuickBooks Online connected to this account?\n";
+}
+foreach ($qbo_customers as $qbo_customer) {
+    echo $qbo_customer->getCustomerId() . '  ' . $qbo_customer->getDisplayName() . '  ' . $qbo_customer->getEmail() . "\n";
+}
+echo '</pre></body></html>';
+```
 
 
 ### Parameters
@@ -1891,7 +1925,7 @@ require_once '../item/item_functions.php'; // <-- needed to create sample items 
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a few items first.
     $first_item_oid = insertSampleItemAndGetOid();
@@ -2018,7 +2052,7 @@ try {
     $mergeRequest->setEmail($second_email);
     // $mergeRequest->setCustomerProfileOid($customer_oid);
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
     $customer_api->mergeCustomer($first_customer_oid, $mergeRequest);
 
     // clean up this sample.
@@ -2116,8 +2150,52 @@ Retrieves customers from the account by matching the search value against most c
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+    searchCustomers matches a single search value against most customer fields (email, name, company, phone, etc.).
+
+    search_string     - the value to search for.  The server rejects the call with "search_string is required" if omitted.
+    signup_dts_start  - optional, only return customers that signed up on or after this date
+    signup_dts_end    - optional, only return customers that signed up on or before this date
+    _limit / _offset  - pagination.  _limit defaults to 100 and may not exceed 200.  _offset is zero based.
+    _since, _sort     - optional, see the UltraCart REST API documentation
+    _expand           - optional, object expansion such as "billing,shipping"
+
+    Results come from a cache, so do not update a customer using these objects.  Re-query the customer with
+    getCustomer or getCustomerByEmail before making changes.
+
+    For complex queries on specific fields, use getCustomersByQuery instead.
+    This method is read only.
+ */
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$customer_api = Samples::getCustomerApi();
+
+$search_string = 'smith';
+$limit = 50;
+$offset = 0;
+$more = true;
+
+echo '<html lang="en"><body><pre>';
+while ($more) {
+    $api_response = $customer_api->searchCustomers($search_string, null, null, $limit, $offset, null, null, 'billing');
+
+    foreach ($api_response->getCustomers() ?? [] as $customer) {
+        echo $customer->getCustomerProfileOid() . '  ' . $customer->getEmail() . "\n";
+    }
+
+    $result_set = $api_response->getMetadata()->getResultSet();
+    $more = $result_set->getMore() === true;
+    $offset = $result_set->getNextOffset();
+}
+echo '</pre></body></html>';
+```
 
 
 ### Parameters
@@ -2178,7 +2256,7 @@ try {
 
     $customer_oid = insertSampleCustomer();
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
     // just want address fields.  see https://www.ultracart.com/api/#resource_customer.html for all expansion values
     $_expand = "billing,shipping";
     $customer = $customer_api->getCustomer($customer_oid, $_expand)->getCustomer();
@@ -2287,8 +2365,61 @@ Clears global unsubscribe, spam complaint and/or bounce suppression for a custom
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+    updateCustomerEmailSuppression clears email suppression for a customer so they can receive email again.
+    It is clear only.  It cannot set a suppression flag.
+
+    customer_profile_oid - the customer to change.  Look it up with getCustomerByEmail or getCustomersByQuery.
+    suppression_changes  - a CustomerEmailSuppressionRequest:
+        clear_global_unsubscribe - clear the global unsubscribe flag (no-op if already clear)
+        clear_spam_complaint     - clear the spam complaint flag (no-op if already clear).  Requires a reason.
+        clear_bounce             - clear bounce suppression for the address
+        consent_source           - how the customer gave consent: phone, email, chat, in_person, written, other
+        reason                   - justification, kept on the audit record.  Required when clearing a spam complaint.
+
+    Caveats:
+      This CHANGES DATA on the customer profile.  Only clear a suppression when the customer has asked you to.
+      Clearing does not subscribe the customer to any list.  Their existing list memberships become deliverable again.
+      If the flags were cleared but removing the suppression at the email service provider failed, the call still
+      succeeds and returns a warning.  Check esp_suppression_removed and esp_warning.
+ */
+
+use ultracart\v2\models\CustomerEmailSuppressionRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+$customer_api = Samples::getCustomerApi();
+
+// Replace with a real customer_profile_oid.  Find one with getCustomerByEmail.
+$customer_profile_oid = 123456789;
+
+$suppression_changes = new CustomerEmailSuppressionRequest();
+$suppression_changes->setClearGlobalUnsubscribe(true);
+$suppression_changes->setClearSpamComplaint(true);
+$suppression_changes->setClearBounce(false);
+$suppression_changes->setConsentSource(CustomerEmailSuppressionRequest::CONSENT_SOURCE_EMAIL);
+$suppression_changes->setReason('Customer emailed support and asked to receive our emails again.');
+
+$api_response = $customer_api->updateCustomerEmailSuppression($customer_profile_oid, $suppression_changes);
+$result = $api_response->getEmailSuppression();
+
+echo '<html lang="en"><body><pre>';
+echo 'Email: ' . $result->getEmail() . "\n";
+echo 'Global unsubscribe cleared: ' . var_export($result->getGlobalUnsubscribeCleared(), true) . "\n";
+echo 'Spam complaint cleared: ' . var_export($result->getSpamComplaintCleared(), true) . "\n";
+echo 'Bounce cleared: ' . var_export($result->getBounceCleared(), true) . "\n";
+echo 'ESP suppression removed: ' . var_export($result->getEspSuppressionRemoved(), true) . "\n";
+if ($result->getEspWarning() != null) {
+    echo 'ESP warning: ' . $result->getEspWarning() . "\n";
+}
+echo '</pre></body></html>';
+```
 
 
 ### Parameters
@@ -2359,7 +2490,7 @@ require_once '../item/item_functions.php'; // <-- needed to create sample items 
 
 try {
 
-    $customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+    $customer_api = Samples::getCustomerApi();
 
     // create a few items first.
     $first_item_oid = insertSampleItemAndGetOid();
@@ -2474,9 +2605,10 @@ use ultracart\v2\models\EmailVerifyTokenValidateRequest;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$customer_api = CustomerApi::usingApiKey(Constants::API_KEY);
+$customer_api = Samples::getCustomerApi();
 
 
 $email = "test@ultracart.com";

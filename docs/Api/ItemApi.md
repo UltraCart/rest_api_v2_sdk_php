@@ -49,7 +49,38 @@ Removes every gated access code currently configured for the item.
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * Delete every gated access code configured for an item.
+ *
+ * This call changes data and cannot be undone: all of the item's codes are removed at once.
+ * If you only want to remove some codes, use deleteGatedCode() or replaceGatedCodes() instead.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call ItemApi.getItemByMerchantItemId() and read $item->getMerchantItemOid() from the result.
+ */
+
+use ultracart\v2\ApiException;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+try {
+    $item_api = Samples::getItemApi();
+
+    $merchant_item_oid = 794919; // Baseball1 on the DEMO account
+
+    $api_response = $item_api->deleteAllGatedCodes($merchant_item_oid);
+    var_dump($api_response);
+
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e);
+    die(1);
+}
 ```
 
 
@@ -148,7 +179,41 @@ Delete a specific gated access code by its OID.
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * Delete a single gated access code from an item by its oid.
+ *
+ * This call changes data: the code is removed and customers can no longer use it at checkout.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call ItemApi.getItemByMerchantItemId() and read $item->getMerchantItemOid() from the result.
+ *
+ * merchant_item_gated_code_oid identifies the code.  Call ItemApi.getGatedCodes() to list the codes
+ * for an item and read getMerchantItemGatedCodeOid() from the one you want to remove.
+ */
+
+use ultracart\v2\ApiException;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+try {
+    $item_api = Samples::getItemApi();
+
+    $merchant_item_oid = 794919; // Baseball1 on the DEMO account
+    $merchant_item_gated_code_oid = 6; // from getGatedCodes()
+
+    $api_response = $item_api->deleteGatedCode($merchant_item_oid, $merchant_item_gated_code_oid);
+    var_dump($api_response);
+
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e);
+    die(1);
+}
 ```
 
 
@@ -273,9 +338,10 @@ ini_set('display_errors', 1);
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 $merchant_item_oid = 123456;
 $review_oid = 987654;
 $item_api->deleteReview($review_oid, $merchant_item_oid);
@@ -320,7 +386,54 @@ Returns randomly generated codes using a profanity-safe charset (vowel-free, 0/1
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * Generate a batch of random gated access codes for an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * The codes use a profanity-safe character set (no vowels, no 0 or 1).
+ *
+ * IMPORTANT: the generated codes are NOT saved.  To commit them, pass them to replaceGatedCodes()
+ * (PUT, replaces the full list) or insertGatedCode() (POST, one code at a time).
+ *
+ * ItemGenerateGatedCodesRequest fields:
+ *   count                     number of codes to generate (1-1000)
+ *   length                    length of each code (8-32)
+ *   additional_existing_codes optional list of codes to also dedupe against (for example, an unsaved draft)
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call ItemApi.getItemByMerchantItemId() and read $item->getMerchantItemOid() from the result.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\ItemGenerateGatedCodesRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+try {
+    $item_api = Samples::getItemApi();
+
+    $merchant_item_oid = 794919; // Baseball1 on the DEMO account
+
+    $generate_request = new ItemGenerateGatedCodesRequest();
+    $generate_request->setCount(10);
+    $generate_request->setLength(12);
+
+    $api_response = $item_api->generateGatedCodes($merchant_item_oid, $generate_request);
+
+    foreach ($api_response->getGatedCodes() as $gated_code) {
+        echo $gated_code->getCode() . PHP_EOL;
+    }
+
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e);
+    die(1);
+}
 ```
 
 
@@ -606,7 +719,44 @@ Retrieve all unredeemed gated access codes configured for an item.
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * Retrieve all unredeemed gated access codes configured for an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * This call is read-only.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call ItemApi.getItemByMerchantItemId() and read $item->getMerchantItemOid() from the result.
+ *
+ * Each ItemGatedCode contains: code, created_dts, merchant_item_gated_code_oid, merchant_item_oid
+ */
+
+use ultracart\v2\ApiException;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+try {
+    $item_api = Samples::getItemApi();
+
+    $merchant_item_oid = 794919; // Baseball1 on the DEMO account
+
+    $api_response = $item_api->getGatedCodes($merchant_item_oid);
+    $gated_codes = $api_response->getGatedCodes();
+
+    foreach ($gated_codes as $gated_code) {
+        var_dump($gated_code);
+    }
+
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e);
+    die(1);
+}
 ```
 
 
@@ -655,10 +805,11 @@ use ultracart\v2\api\ItemApi;
 use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
+require_once '../samples.php';
 
 try {
 
-    $item_api = ItemApi::usingApiKey(Constants::API_KEY);
+    $item_api = Samples::getItemApi();
     $api_response = $item_api->getInventorySnapshot();
     $inventories = $api_response->getInventories();
 
@@ -1232,9 +1383,10 @@ ini_set('display_errors', 1);
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 $merchant_item_oid = 123456;
 $review_oid = 987654;
 $api_response = $item_api->getReview($review_oid, $merchant_item_oid);
@@ -1312,9 +1464,10 @@ ini_set('display_errors', 1);
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 $merchant_item_oid = 123456;
 $api_response = $item_api->getReviews($merchant_item_oid);
 
@@ -1527,7 +1680,45 @@ Insert a single gated access code; the server assigns the OID and created_dts.
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * Add a single gated access code to an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * The server assigns merchant_item_gated_code_oid and created_dts, so only the code itself is needed.
+ * This call changes data: the new code is saved on the item immediately.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call ItemApi.getItemByMerchantItemId() and read $item->getMerchantItemOid() from the result.
+ *
+ * Need random codes?  See generateGatedCodes.php.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\ItemGatedCode;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+try {
+    $item_api = Samples::getItemApi();
+
+    $merchant_item_oid = 794919; // Baseball1 on the DEMO account
+
+    $gated_code = new ItemGatedCode();
+    $gated_code->setCode('SAMPLECODE123');
+
+    $api_response = $item_api->insertGatedCode($merchant_item_oid, $gated_code);
+    var_dump($api_response->getGatedCode());
+
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e);
+    die(1);
+}
 ```
 
 
@@ -1665,8 +1856,8 @@ try {
     // We're using a review template from our development system and it will not work for you.
     // Once you have a review template, update your item either via our gui or the rest api.
     // GUI: secure.ultracart.com -> Home -> Items -> <your item> -> Edit -> Review tab
-    // Since we're using a sample item we just created above (line 17), we'll update via the rest api.
-    // The rest api requires the review template oid, which is found on the template screen (url on line 25 above)
+    // Since we're using a sample item we just created above, we'll update via the rest api.
+    // The rest api requires the review template oid, which is found on the template screen (url above)
 
     $review_template_oid = 402;
     $reviews = new ultracart\v2\models\ItemReviews();
@@ -1776,9 +1967,10 @@ use ultracart\v2\api\ItemApi;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$item_api = ItemApi::usingApiKey(Constants::API_KEY);
+$item_api = Samples::getItemApi();
 $merchant_item_oid = 12345;
 
 $attribute = new \ultracart\v2\models\ItemContentAttribute();
@@ -1828,7 +2020,58 @@ Existing codes not present in the request body are deleted. New codes are insert
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * Replace the full list of gated access codes for an item.
+ *
+ * A gated item can only be purchased by a customer who enters a valid access code at checkout.
+ * This call changes data:
+ *   - existing codes that are not in the request are DELETED
+ *   - new codes are inserted
+ *   - unchanged codes keep their merchant_item_gated_code_oid and created_dts
+ *
+ * To add codes without losing the current ones, call getGatedCodes() first and include those codes
+ * in the request.  To create random codes, see generateGatedCodes.php.
+ *
+ * merchant_item_oid is UltraCart's internal identifier for the item.  If you only know your item id,
+ * call ItemApi.getItemByMerchantItemId() and read $item->getMerchantItemOid() from the result.
+ */
+
+use ultracart\v2\ApiException;
+use ultracart\v2\models\ItemGatedCode;
+use ultracart\v2\models\ItemGatedCodesRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+try {
+    $item_api = Samples::getItemApi();
+
+    $merchant_item_oid = 794919; // Baseball1 on the DEMO account
+
+    $code1 = new ItemGatedCode();
+    $code1->setCode('SAMPLECODE123');
+
+    $code2 = new ItemGatedCode();
+    $code2->setCode('SAMPLECODE456');
+
+    $gated_codes_request = new ItemGatedCodesRequest();
+    $gated_codes_request->setGatedCodes([$code1, $code2]);
+
+    $api_response = $item_api->replaceGatedCodes($merchant_item_oid, $gated_codes_request);
+
+    foreach ($api_response->getGatedCodes() as $gated_code) {
+        var_dump($gated_code);
+    }
+
+} catch (ApiException $e) {
+    echo 'An ApiException occurred.  Please review the following error:';
+    var_dump($e);
+    die(1);
+}
 ```
 
 

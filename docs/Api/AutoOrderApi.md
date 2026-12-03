@@ -40,8 +40,47 @@ Attempts to rebill an auto order using the payment information already on the or
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * attemptAutoOrderRebill attempts to rebill an auto order right now, using the payment information already
+ * on the original order.  This is typically used after a rebill failed (for example a declined card) and the
+ * customer has since resolved the problem.
+ *
+ * WARNING: this charges the customer.  It creates a rebill order when the charge succeeds.
+ *
+ * The attempt is refused if the auto order is scheduled to charge within the next five minutes, or if it was
+ * already billed within the last 24 hours.  Both rules guard against double charging.
+ * The call runs synchronously and may take some time while the payment gateway is contacted.
+ * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+ * failure_reason on the response to learn what happened.
+ *
+ * If the card needs to be replaced first, see updateAutoOrderPayment (which can also attempt the rebill).
+ */
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$_expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+$auto_order_oid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+$api_response = $auto_order_api->attemptAutoOrderRebill($auto_order_oid, $_expand);
+
+echo 'Rebill attempted: ' . var_export($api_response->getRebillAttempted(), true) . "\n";
+echo 'Rebill success: ' . var_export($api_response->getRebillSuccess(), true) . "\n";
+if ($api_response->getRebillSuccess()) {
+    echo 'Rebill order id: ' . $api_response->getRebillOrderId() . "\n";
+} else {
+    echo 'Failure reason: ' . $api_response->getFailureReason() . "\n";
+}
+var_dump($api_response->getAutoOrder());
+```
 
 
 ### Parameters
@@ -678,8 +717,36 @@ Retrieves email delivery records associated with the specified auto order.
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * getAutoOrderEmails retrieves the email delivery records associated with an auto order.
+ * Each record describes one email sent for the auto order: the recipient, subject, send date and
+ * delivery details (delivered, opened, clicked, bounced or skipped, with the reason when available).
+ *
+ * This call is read-only.
+ *
+ * auto_order_oid: the unique identifier of the auto order.  Use getAutoOrdersByQuery or getAutoOrder to find it.
+ */
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$auto_order_oid = 8516476; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+$api_response = $auto_order_api->getAutoOrderEmails($auto_order_oid);
+$emails = $api_response->getEmails();
+
+foreach ($emails as $email) {
+    var_dump($email);
+}
+```
 
 
 ### Parameters
@@ -740,9 +807,10 @@ use ultracart\v2\ApiException;
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$auto_order_api = AutoOrderApi::usingApiKey(Constants::API_KEY);
+$auto_order_api = Samples::getAutoOrderApi();
 
 $auto_order_oid = 123456789; // If you don't know the oid, use getAutoOrdersByQuery for retrieving auto orders
 
@@ -826,9 +894,10 @@ getAutoOrdersBatch() to reduce call count.
 
 require_once '../vendor/autoload.php';
 require_once '../constants.php';
+require_once '../samples.php';
 
 
-$auto_order_api = AutoOrderApi::usingApiKey(Constants::API_KEY);
+$auto_order_api = Samples::getAutoOrderApi();
 
 
 function getAutoOrderChunk(AutoOrderApi $auto_order_api, int $_offset, int $_limit): array
@@ -1457,7 +1526,52 @@ Update an auto order item add ons.  Returns the auto order based upon expansion
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * updateAutoOrderItemAddOns updates the add on items attached to a single item of an auto order.
+ * Add ons are additional items that ship along with the auto order item on upcoming rebills.
+ * Returns the updated auto order, populated according to the expansion requested.
+ *
+ * Each add on item (AutoOrderAddonItem) has:
+ *   item_id: the merchant item id of the add on item
+ *   quantity: how many to include
+ *   next_x_orders: how many upcoming rebills the add on is included in
+ *   free_shipping: true to ship the add on for free
+ *   arbitrary_unit_cost: optional unit cost override
+ *   options: optional item options as label/value pairs (AutoOrderAddonItemOption)
+ *
+ * This changes the auto order.  The SDK docs do not say whether add ons left out of the request are kept,
+ * so review the item's current add_ons with getAutoOrder first and send the complete list you want.
+ */
+
+use ultracart\v2\models\AutoOrderAddonItem;
+use ultracart\v2\models\AutoOrderAddonItemsUpdateRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$_expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+$auto_order_oid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+$auto_order_item_oid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+$add_on_item = new AutoOrderAddonItem();
+$add_on_item->setItemId("Bone");
+$add_on_item->setQuantity(1);
+$add_on_item->setNextXOrders(3);
+$add_on_item->setFreeShipping(false);
+
+$add_ons_request = new AutoOrderAddonItemsUpdateRequest();
+$add_ons_request->setAddOnItems([$add_on_item]);
+
+$api_response = $auto_order_api->updateAutoOrderItemAddOns($auto_order_oid, $auto_order_item_oid, $add_ons_request, $_expand);
+$updated_auto_order = $api_response->getAutoOrder();
+var_dump($updated_auto_order);
 ```
 
 
@@ -1500,8 +1614,44 @@ Update the frequency of an existing auto order item.  Set fire_flow_trigger to t
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * updateAutoOrderItemFrequency changes the rebill frequency of a single auto order item.
+ *
+ * frequency: the same values accepted by updateAutoOrder.  Use "Every..." with arbitrary_schedule_days
+ *            for a custom number of days (for example every 60 days).
+ * fire_flow_trigger: true fires the auto order frequency change flow trigger (StoreFront Communications),
+ *            which can send the customer a frequency change email.  It only fires if the frequency changed.
+ *
+ * The item's auto order schedule must repeat forever (the last step is an item step with no repeat count).
+ * Otherwise a 400 is returned.  Sending the current frequency is a no-op and fires nothing.
+ */
+
+use ultracart\v2\models\AutoOrderItemFrequencyUpdateRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$_expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+$auto_order_oid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+$auto_order_item_oid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+$frequency_request = new AutoOrderItemFrequencyUpdateRequest();
+$frequency_request->setFrequency(AutoOrderItemFrequencyUpdateRequest::FREQUENCY_EVERY__);
+$frequency_request->setArbitraryScheduleDays(60);
+$frequency_request->setFireFlowTrigger(true);
+
+$api_response = $auto_order_api->updateAutoOrderItemFrequency($auto_order_oid, $auto_order_item_oid, $frequency_request, $_expand);
+$updated_auto_order = $api_response->getAutoOrder();
+var_dump($updated_auto_order);
+```
 
 
 ### Parameters
@@ -1544,7 +1694,42 @@ Update an auto order item properties.  Returns the auto order based upon expansi
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * updateAutoOrderItemProperties updates the properties (name/value pairs) on a single item of an auto order.
+ * Item properties are custom data kept with the auto order item, for example a reference from an
+ * external system.  Returns the updated auto order, populated according to the expansion requested.
+ *
+ * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+ * so review the item's current properties with getAutoOrder first and send the complete list you want.
+ */
+
+use ultracart\v2\models\AutoOrderPropertiesUpdateRequest;
+use ultracart\v2\models\AutoOrderProperty;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$_expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+$auto_order_oid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+$auto_order_item_oid = 136401110; // the auto_order_item_oid of the item within that auto order
+
+$property = new AutoOrderProperty();
+$property->setName("engraving");
+$property->setValue("Happy Birthday");
+
+$properties_request = new AutoOrderPropertiesUpdateRequest();
+$properties_request->setProperties([$property]);
+
+$api_response = $auto_order_api->updateAutoOrderItemProperties($auto_order_oid, $auto_order_item_oid, $properties_request, $_expand);
+$updated_auto_order = $api_response->getAutoOrder();
+var_dump($updated_auto_order);
 ```
 
 
@@ -1587,8 +1772,61 @@ Updates the credit card on the original order behind an auto order, along with a
 
 ### Example
 
+```php
+<?php
 
-(No example for this operation).
+ini_set('display_errors', 1);
+
+/*
+ * updateAutoOrderPayment updates the credit card on the original order behind an auto order, along with any
+ * rebills sitting in accounts receivable, and reactivates the auto order.
+ *
+ * Card data is accepted as hosted field tokens only.  Raw card numbers and card verification numbers are rejected.
+ * Create the tokens with UltraCart Hosted Fields in the customer's browser.  Tokens are valid for two hours.
+ *
+ *   card_number_token: hosted field token for the credit card number
+ *   card_verification_number_token: hosted field token for the CVV.  Required when the order has a vaulted
+ *                                   card that must be re-vaulted.
+ *   card_expiration_month: 1-12
+ *   card_expiration_year: four digit year
+ *   card_type: optional.  When the hosted field token carries the card type, the token wins.
+ *   attempt_rebill: true to also attempt the rebill immediately.  Defaults to false.
+ *
+ * WARNING: this changes payment data, and with attempt_rebill=true it also charges the customer.
+ * The rebill attempt runs synchronously and may take some time while the gateway is contacted.
+ * A declined card is NOT an API error.  Check rebill_attempted, rebill_success, rebill_order_id and
+ * failure_reason on the response.
+ */
+
+use ultracart\v2\models\AutoOrderPaymentUpdateRequest;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$_expand = "items"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+$auto_order_oid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+$payment_request = new AutoOrderPaymentUpdateRequest();
+$payment_request->setCardNumberToken("replace_with_hosted_fields_card_number_token");
+$payment_request->setCardVerificationNumberToken("replace_with_hosted_fields_cvv_token");
+$payment_request->setCardExpirationMonth(12);
+$payment_request->setCardExpirationYear(2030);
+$payment_request->setCardType(AutoOrderPaymentUpdateRequest::CARD_TYPE_VISA);
+$payment_request->setAttemptRebill(false);
+
+$api_response = $auto_order_api->updateAutoOrderPayment($auto_order_oid, $payment_request, $_expand);
+
+echo 'Rebill attempted: ' . var_export($api_response->getRebillAttempted(), true) . "\n";
+if ($api_response->getRebillAttempted()) {
+    echo 'Rebill success: ' . var_export($api_response->getRebillSuccess(), true) . "\n";
+    echo 'Rebill order id: ' . $api_response->getRebillOrderId() . "\n";
+    echo 'Failure reason: ' . $api_response->getFailureReason() . "\n";
+}
+var_dump($api_response->getAutoOrder());
+```
 
 
 ### Parameters
@@ -1630,7 +1868,41 @@ Update an auto order properties.  Returns the auto order based upon expansion
 ### Example
 
 ```php
+<?php
 
+ini_set('display_errors', 1);
+
+/*
+ * updateAutoOrderProperties updates the properties (name/value pairs) on an auto order.
+ * Auto order properties are custom data kept with the auto order, for example a reference from an
+ * external system.  Returns the updated auto order, populated according to the expansion requested.
+ *
+ * This changes the auto order.  The SDK docs do not say whether properties left out of the request are kept,
+ * so review the current properties with getAutoOrder first and send the complete list you want.
+ */
+
+use ultracart\v2\models\AutoOrderPropertiesUpdateRequest;
+use ultracart\v2\models\AutoOrderProperty;
+
+require_once '../vendor/autoload.php';
+require_once '../samples.php';
+
+
+$auto_order_api = Samples::getAutoOrderApi();
+
+$_expand = "properties"; // see https://www.ultracart.com/api/#resource_auto_order.html for list
+$auto_order_oid = 8864708; // use getAutoOrdersByQuery or getAutoOrder to find the auto_order_oid
+
+$property = new AutoOrderProperty();
+$property->setName("crm_customer_id");
+$property->setValue("CRM-10001");
+
+$properties_request = new AutoOrderPropertiesUpdateRequest();
+$properties_request->setProperties([$property]);
+
+$api_response = $auto_order_api->updateAutoOrderProperties($auto_order_oid, $properties_request, $_expand);
+$updated_auto_order = $api_response->getAutoOrder();
+var_dump($updated_auto_order);
 ```
 
 
