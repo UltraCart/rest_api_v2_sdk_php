@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.264"
+    "ultracart/rest_api_v2_sdk_php": "4.1.265"
   }
 }
 ```
@@ -2659,6 +2659,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.265 | 12/04/2026 | sfvb internal testing |
 | 4.1.264 | 12/03/2026 | conversation - queue ring_all_available_agents attribute |
 | 4.1.263 | 12/01/2026 | auto order update frequency method and order.workflow tags |
 | 4.1.262 | 11/30/2026 | sfvb internal testing |

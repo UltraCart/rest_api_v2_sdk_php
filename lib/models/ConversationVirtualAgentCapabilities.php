@@ -65,6 +65,7 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
         'custom_collections' => '\ultracart\v2\models\ConversationVirtualAgentCapabilityCustomCollection[]',
         'delay_subscription' => 'bool',
         'generate_coupon' => 'bool',
+        'hold_imminent_rebill' => 'bool',
         'lookup_order_information' => 'bool',
         'lookup_subscription_information' => 'bool',
         'open_support_ticket' => 'bool',
@@ -94,6 +95,7 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
         'custom_collections' => null,
         'delay_subscription' => null,
         'generate_coupon' => null,
+        'hold_imminent_rebill' => null,
         'lookup_order_information' => null,
         'lookup_subscription_information' => null,
         'open_support_ticket' => null,
@@ -142,6 +144,7 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
         'custom_collections' => 'custom_collections',
         'delay_subscription' => 'delay_subscription',
         'generate_coupon' => 'generate_coupon',
+        'hold_imminent_rebill' => 'hold_imminent_rebill',
         'lookup_order_information' => 'lookup_order_information',
         'lookup_subscription_information' => 'lookup_subscription_information',
         'open_support_ticket' => 'open_support_ticket',
@@ -169,6 +172,7 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
         'custom_collections' => 'setCustomCollections',
         'delay_subscription' => 'setDelaySubscription',
         'generate_coupon' => 'setGenerateCoupon',
+        'hold_imminent_rebill' => 'setHoldImminentRebill',
         'lookup_order_information' => 'setLookupOrderInformation',
         'lookup_subscription_information' => 'setLookupSubscriptionInformation',
         'open_support_ticket' => 'setOpenSupportTicket',
@@ -196,6 +200,7 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
         'custom_collections' => 'getCustomCollections',
         'delay_subscription' => 'getDelaySubscription',
         'generate_coupon' => 'getGenerateCoupon',
+        'hold_imminent_rebill' => 'getHoldImminentRebill',
         'lookup_order_information' => 'getLookupOrderInformation',
         'lookup_subscription_information' => 'getLookupSubscriptionInformation',
         'open_support_ticket' => 'getOpenSupportTicket',
@@ -293,6 +298,7 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
         $this->container['custom_collections'] = $data['custom_collections'] ?? null;
         $this->container['delay_subscription'] = $data['delay_subscription'] ?? null;
         $this->container['generate_coupon'] = $data['generate_coupon'] ?? null;
+        $this->container['hold_imminent_rebill'] = $data['hold_imminent_rebill'] ?? null;
         $this->container['lookup_order_information'] = $data['lookup_order_information'] ?? null;
         $this->container['lookup_subscription_information'] = $data['lookup_subscription_information'] ?? null;
         $this->container['open_support_ticket'] = $data['open_support_ticket'] ?? null;
@@ -504,6 +510,30 @@ class ConversationVirtualAgentCapabilities implements ModelInterface, ArrayAcces
     public function setGenerateCoupon($generate_coupon)
     {
         $this->container['generate_coupon'] = $generate_coupon;
+
+        return $this;
+    }
+
+    /**
+     * Gets hold_imminent_rebill
+     *
+     * @return bool|null
+     */
+    public function getHoldImminentRebill()
+    {
+        return $this->container['hold_imminent_rebill'];
+    }
+
+    /**
+     * Sets hold_imminent_rebill
+     *
+     * @param bool|null $hold_imminent_rebill Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket.
+     *
+     * @return self
+     */
+    public function setHoldImminentRebill($hold_imminent_rebill)
+    {
+        $this->container['hold_imminent_rebill'] = $hold_imminent_rebill;
 
         return $this;
     }

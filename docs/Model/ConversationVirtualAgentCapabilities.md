@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **custom_collections** | [**\ultracart\v2\models\ConversationVirtualAgentCapabilityCustomCollection[]**](ConversationVirtualAgentCapabilityCustomCollection.md) | Read only.  All of the merchant&#39;s custom collections, to populate the selection list for custom_collection_oids.  Changes here are ignored. | [optional]
 **delay_subscription** | **bool** |  | [optional]
 **generate_coupon** | **bool** | Permission flag to allow this Agent to generate coupons based upon the agent prompt instructions | [optional]
+**hold_imminent_rebill** | **bool** | Permission flag to allow this Agent, when handling a Zoho Desk ticket that asks to cancel or skip, to hold subscription items that would rebill before staff have had one full business day with the ticket. | [optional]
 **lookup_order_information** | **bool** |  | [optional]
 **lookup_subscription_information** | **bool** |  | [optional]
 **open_support_ticket** | **bool** |  | [optional]
