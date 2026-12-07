@@ -72,6 +72,11 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
         'options' => '\ultracart\v2\models\TransactionEmailOption[]',
         'path' => 'string',
         'size' => 'string',
+        'sms_content' => 'string',
+        'sms_enabled' => 'bool',
+        'sms_esp_twilio_uuid' => 'string',
+        'sms_phone_number' => 'string',
+        'sms_supported' => 'bool',
         'store_front_fs_directory_oid' => 'int',
         'store_front_fs_file_oid' => 'int',
         'subject' => 'string',
@@ -102,6 +107,11 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
         'options' => null,
         'path' => null,
         'size' => null,
+        'sms_content' => null,
+        'sms_enabled' => null,
+        'sms_esp_twilio_uuid' => null,
+        'sms_phone_number' => null,
+        'sms_supported' => null,
         'store_front_fs_directory_oid' => 'int32',
         'store_front_fs_file_oid' => 'int32',
         'subject' => null,
@@ -151,6 +161,11 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
         'options' => 'options',
         'path' => 'path',
         'size' => 'size',
+        'sms_content' => 'sms_content',
+        'sms_enabled' => 'sms_enabled',
+        'sms_esp_twilio_uuid' => 'sms_esp_twilio_uuid',
+        'sms_phone_number' => 'sms_phone_number',
+        'sms_supported' => 'sms_supported',
         'store_front_fs_directory_oid' => 'store_front_fs_directory_oid',
         'store_front_fs_file_oid' => 'store_front_fs_file_oid',
         'subject' => 'subject',
@@ -179,6 +194,11 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
         'options' => 'setOptions',
         'path' => 'setPath',
         'size' => 'setSize',
+        'sms_content' => 'setSmsContent',
+        'sms_enabled' => 'setSmsEnabled',
+        'sms_esp_twilio_uuid' => 'setSmsEspTwilioUuid',
+        'sms_phone_number' => 'setSmsPhoneNumber',
+        'sms_supported' => 'setSmsSupported',
         'store_front_fs_directory_oid' => 'setStoreFrontFsDirectoryOid',
         'store_front_fs_file_oid' => 'setStoreFrontFsFileOid',
         'subject' => 'setSubject',
@@ -207,6 +227,11 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
         'options' => 'getOptions',
         'path' => 'getPath',
         'size' => 'getSize',
+        'sms_content' => 'getSmsContent',
+        'sms_enabled' => 'getSmsEnabled',
+        'sms_esp_twilio_uuid' => 'getSmsEspTwilioUuid',
+        'sms_phone_number' => 'getSmsPhoneNumber',
+        'sms_supported' => 'getSmsSupported',
         'store_front_fs_directory_oid' => 'getStoreFrontFsDirectoryOid',
         'store_front_fs_file_oid' => 'getStoreFrontFsFileOid',
         'subject' => 'getSubject',
@@ -286,6 +311,11 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['options'] = $data['options'] ?? null;
         $this->container['path'] = $data['path'] ?? null;
         $this->container['size'] = $data['size'] ?? null;
+        $this->container['sms_content'] = $data['sms_content'] ?? null;
+        $this->container['sms_enabled'] = $data['sms_enabled'] ?? null;
+        $this->container['sms_esp_twilio_uuid'] = $data['sms_esp_twilio_uuid'] ?? null;
+        $this->container['sms_phone_number'] = $data['sms_phone_number'] ?? null;
+        $this->container['sms_supported'] = $data['sms_supported'] ?? null;
         $this->container['store_front_fs_directory_oid'] = $data['store_front_fs_directory_oid'] ?? null;
         $this->container['store_front_fs_file_oid'] = $data['store_front_fs_file_oid'] ?? null;
         $this->container['subject'] = $data['subject'] ?? null;
@@ -650,6 +680,126 @@ class TransactionEmail implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setSize($size)
     {
         $this->container['size'] = $size;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_content
+     *
+     * @return string|null
+     */
+    public function getSmsContent()
+    {
+        return $this->container['sms_content'];
+    }
+
+    /**
+     * Sets sms_content
+     *
+     * @param string|null $sms_content SMS message body.  Supports the same handlebar variables as the email template.
+     *
+     * @return self
+     */
+    public function setSmsContent($sms_content)
+    {
+        $this->container['sms_content'] = $sms_content;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_enabled
+     *
+     * @return bool|null
+     */
+    public function getSmsEnabled()
+    {
+        return $this->container['sms_enabled'];
+    }
+
+    /**
+     * Sets sms_enabled
+     *
+     * @param bool|null $sms_enabled True if an SMS message should be sent for this notification.  Defaults to false.  If omitted on update, the SMS settings are left unchanged.
+     *
+     * @return self
+     */
+    public function setSmsEnabled($sms_enabled)
+    {
+        $this->container['sms_enabled'] = $sms_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_esp_twilio_uuid
+     *
+     * @return string|null
+     */
+    public function getSmsEspTwilioUuid()
+    {
+        return $this->container['sms_esp_twilio_uuid'];
+    }
+
+    /**
+     * Sets sms_esp_twilio_uuid
+     *
+     * @param string|null $sms_esp_twilio_uuid The uuid of the Twilio account used to send the SMS message
+     *
+     * @return self
+     */
+    public function setSmsEspTwilioUuid($sms_esp_twilio_uuid)
+    {
+        $this->container['sms_esp_twilio_uuid'] = $sms_esp_twilio_uuid;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_phone_number
+     *
+     * @return string|null
+     */
+    public function getSmsPhoneNumber()
+    {
+        return $this->container['sms_phone_number'];
+    }
+
+    /**
+     * Sets sms_phone_number
+     *
+     * @param string|null $sms_phone_number The Twilio phone number (E.164 format) the SMS message is sent from
+     *
+     * @return self
+     */
+    public function setSmsPhoneNumber($sms_phone_number)
+    {
+        $this->container['sms_phone_number'] = $sms_phone_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_supported
+     *
+     * @return bool|null
+     */
+    public function getSmsSupported()
+    {
+        return $this->container['sms_supported'];
+    }
+
+    /**
+     * Sets sms_supported
+     *
+     * @param bool|null $sms_supported True if this notification can send SMS messages
+     *
+     * @return self
+     */
+    public function setSmsSupported($sms_supported)
+    {
+        $this->container['sms_supported'] = $sms_supported;
 
         return $this;
     }

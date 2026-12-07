@@ -63,6 +63,7 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         'helperful_no_votes' => 'int',
         'helpful_yes_votes' => 'int',
         'merchant_reply' => 'string',
+        'merchant_reply_dts' => 'string',
         'order_id' => 'string',
         'overall' => 'float',
         'rating_name1' => 'string',
@@ -111,6 +112,7 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         'helperful_no_votes' => 'int32',
         'helpful_yes_votes' => 'int32',
         'merchant_reply' => null,
+        'merchant_reply_dts' => 'dateTime',
         'order_id' => null,
         'overall' => null,
         'rating_name1' => null,
@@ -178,6 +180,7 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         'helperful_no_votes' => 'helperful_no_votes',
         'helpful_yes_votes' => 'helpful_yes_votes',
         'merchant_reply' => 'merchant_reply',
+        'merchant_reply_dts' => 'merchant_reply_dts',
         'order_id' => 'order_id',
         'overall' => 'overall',
         'rating_name1' => 'rating_name1',
@@ -224,6 +227,7 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         'helperful_no_votes' => 'setHelperfulNoVotes',
         'helpful_yes_votes' => 'setHelpfulYesVotes',
         'merchant_reply' => 'setMerchantReply',
+        'merchant_reply_dts' => 'setMerchantReplyDts',
         'order_id' => 'setOrderId',
         'overall' => 'setOverall',
         'rating_name1' => 'setRatingName1',
@@ -270,6 +274,7 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         'helperful_no_votes' => 'getHelperfulNoVotes',
         'helpful_yes_votes' => 'getHelpfulYesVotes',
         'merchant_reply' => 'getMerchantReply',
+        'merchant_reply_dts' => 'getMerchantReplyDts',
         'order_id' => 'getOrderId',
         'overall' => 'getOverall',
         'rating_name1' => 'getRatingName1',
@@ -386,6 +391,7 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['helperful_no_votes'] = $data['helperful_no_votes'] ?? null;
         $this->container['helpful_yes_votes'] = $data['helpful_yes_votes'] ?? null;
         $this->container['merchant_reply'] = $data['merchant_reply'] ?? null;
+        $this->container['merchant_reply_dts'] = $data['merchant_reply_dts'] ?? null;
         $this->container['order_id'] = $data['order_id'] ?? null;
         $this->container['overall'] = $data['overall'] ?? null;
         $this->container['rating_name1'] = $data['rating_name1'] ?? null;
@@ -642,6 +648,30 @@ class ItemReview implements ModelInterface, ArrayAccess, \JsonSerializable
         }
 
         $this->container['merchant_reply'] = $merchant_reply;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_reply_dts
+     *
+     * @return string|null
+     */
+    public function getMerchantReplyDts()
+    {
+        return $this->container['merchant_reply_dts'];
+    }
+
+    /**
+     * Sets merchant_reply_dts
+     *
+     * @param string|null $merchant_reply_dts Date/time the merchant reply was last changed
+     *
+     * @return self
+     */
+    public function setMerchantReplyDts($merchant_reply_dts)
+    {
+        $this->container['merchant_reply_dts'] = $merchant_reply_dts;
 
         return $this;
     }
