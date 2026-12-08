@@ -60,6 +60,7 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'families' => '\ultracart\v2\models\SfvbThemeFontFamily[]',
         'size' => 'string',
+        'style' => 'string',
         'weight' => 'string'
     ];
 
@@ -73,6 +74,7 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'families' => null,
         'size' => null,
+        'style' => null,
         'weight' => null
     ];
 
@@ -105,6 +107,7 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'families' => 'families',
         'size' => 'size',
+        'style' => 'style',
         'weight' => 'weight'
     ];
 
@@ -116,6 +119,7 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'families' => 'setFamilies',
         'size' => 'setSize',
+        'style' => 'setStyle',
         'weight' => 'setWeight'
     ];
 
@@ -127,6 +131,7 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'families' => 'getFamilies',
         'size' => 'getSize',
+        'style' => 'getStyle',
         'weight' => 'getWeight'
     ];
 
@@ -171,6 +176,23 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
         return self::$openAPIModelName;
     }
 
+    public const STYLE_EMPTY = '';
+    public const STYLE_NORMAL = 'normal';
+    public const STYLE_ITALIC = 'italic';
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getStyleAllowableValues()
+    {
+        return [
+            self::STYLE_EMPTY,
+            self::STYLE_NORMAL,
+            self::STYLE_ITALIC,
+        ];
+    }
 
     /**
      * Associative array for storing property values
@@ -189,6 +211,7 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->container['families'] = $data['families'] ?? null;
         $this->container['size'] = $data['size'] ?? null;
+        $this->container['style'] = $data['style'] ?? null;
         $this->container['weight'] = $data['weight'] ?? null;
     }
 
@@ -200,6 +223,15 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getStyleAllowableValues();
+        if (!is_null($this->container['style']) && !in_array($this->container['style'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'style', must be one of '%s'",
+                $this->container['style'],
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -260,6 +292,40 @@ class SfvbThemeFont implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setSize($size)
     {
         $this->container['size'] = $size;
+
+        return $this;
+    }
+
+    /**
+     * Gets style
+     *
+     * @return string|null
+     */
+    public function getStyle()
+    {
+        return $this->container['style'];
+    }
+
+    /**
+     * Sets style
+     *
+     * @param string|null $style CSS font style, normal or italic.  Empty means the theme decides.  Applied wherever the slot's family and weight apply.
+     *
+     * @return self
+     */
+    public function setStyle($style)
+    {
+        $allowedValues = $this->getStyleAllowableValues();
+        if (!is_null($style) && !in_array($style, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'style', must be one of '%s'",
+                    $style,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['style'] = $style;
 
         return $this;
     }
