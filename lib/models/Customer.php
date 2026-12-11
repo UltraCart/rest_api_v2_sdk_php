@@ -114,6 +114,8 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
         'send_signup_notification' => 'bool',
         'shipping' => '\ultracart\v2\models\CustomerShipping[]',
         'signup_dts' => 'string',
+        'signup_storefront_host_name' => 'string',
+        'signup_storefront_oid' => 'int',
         'software_entitlements' => '\ultracart\v2\models\CustomerSoftwareEntitlement[]',
         'suppress_buysafe' => 'bool',
         'tags' => '\ultracart\v2\models\CustomerTag[]',
@@ -191,6 +193,8 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
         'send_signup_notification' => null,
         'shipping' => null,
         'signup_dts' => null,
+        'signup_storefront_host_name' => null,
+        'signup_storefront_oid' => 'int32',
         'software_entitlements' => null,
         'suppress_buysafe' => null,
         'tags' => null,
@@ -287,6 +291,8 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
         'send_signup_notification' => 'send_signup_notification',
         'shipping' => 'shipping',
         'signup_dts' => 'signup_dts',
+        'signup_storefront_host_name' => 'signup_storefront_host_name',
+        'signup_storefront_oid' => 'signup_storefront_oid',
         'software_entitlements' => 'software_entitlements',
         'suppress_buysafe' => 'suppress_buysafe',
         'tags' => 'tags',
@@ -362,6 +368,8 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
         'send_signup_notification' => 'setSendSignupNotification',
         'shipping' => 'setShipping',
         'signup_dts' => 'setSignupDts',
+        'signup_storefront_host_name' => 'setSignupStorefrontHostName',
+        'signup_storefront_oid' => 'setSignupStorefrontOid',
         'software_entitlements' => 'setSoftwareEntitlements',
         'suppress_buysafe' => 'setSuppressBuysafe',
         'tags' => 'setTags',
@@ -437,6 +445,8 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
         'send_signup_notification' => 'getSendSignupNotification',
         'shipping' => 'getShipping',
         'signup_dts' => 'getSignupDts',
+        'signup_storefront_host_name' => 'getSignupStorefrontHostName',
+        'signup_storefront_oid' => 'getSignupStorefrontOid',
         'software_entitlements' => 'getSoftwareEntitlements',
         'suppress_buysafe' => 'getSuppressBuysafe',
         'tags' => 'getTags',
@@ -563,6 +573,8 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['send_signup_notification'] = $data['send_signup_notification'] ?? null;
         $this->container['shipping'] = $data['shipping'] ?? null;
         $this->container['signup_dts'] = $data['signup_dts'] ?? null;
+        $this->container['signup_storefront_host_name'] = $data['signup_storefront_host_name'] ?? null;
+        $this->container['signup_storefront_oid'] = $data['signup_storefront_oid'] ?? null;
         $this->container['software_entitlements'] = $data['software_entitlements'] ?? null;
         $this->container['suppress_buysafe'] = $data['suppress_buysafe'] ?? null;
         $this->container['tags'] = $data['tags'] ?? null;
@@ -2032,6 +2044,54 @@ class Customer implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setSignupDts($signup_dts)
     {
         $this->container['signup_dts'] = $signup_dts;
+
+        return $this;
+    }
+
+    /**
+     * Gets signup_storefront_host_name
+     *
+     * @return string|null
+     */
+    public function getSignupStorefrontHostName()
+    {
+        return $this->container['signup_storefront_host_name'];
+    }
+
+    /**
+     * Sets signup_storefront_host_name
+     *
+     * @param string|null $signup_storefront_host_name StoreFront host name the customer signed up through (wholesale signup)
+     *
+     * @return self
+     */
+    public function setSignupStorefrontHostName($signup_storefront_host_name)
+    {
+        $this->container['signup_storefront_host_name'] = $signup_storefront_host_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets signup_storefront_oid
+     *
+     * @return int|null
+     */
+    public function getSignupStorefrontOid()
+    {
+        return $this->container['signup_storefront_oid'];
+    }
+
+    /**
+     * Sets signup_storefront_oid
+     *
+     * @param int|null $signup_storefront_oid StoreFront oid the customer signed up through (wholesale signup)
+     *
+     * @return self
+     */
+    public function setSignupStorefrontOid($signup_storefront_oid)
+    {
+        $this->container['signup_storefront_oid'] = $signup_storefront_oid;
 
         return $this;
     }

@@ -60,6 +60,8 @@ Name | Type | Description | Notes
 **send_signup_notification** | **bool** | Send signup notification, if true during customer creation, will send a notification. | [optional]
 **shipping** | [**\ultracart\v2\models\CustomerShipping[]**](CustomerShipping.md) | Shipping addresses for this customer | [optional]
 **signup_dts** | **string** | Signup date | [optional]
+**signup_storefront_host_name** | **string** | StoreFront host name the customer signed up through (wholesale signup) | [optional]
+**signup_storefront_oid** | **int** | StoreFront oid the customer signed up through (wholesale signup) | [optional]
 **software_entitlements** | [**\ultracart\v2\models\CustomerSoftwareEntitlement[]**](CustomerSoftwareEntitlement.md) | Software entitlements owned by this customer | [optional]
 **suppress_buysafe** | **bool** | Suppress buySAFE (deprecated) | [optional]
 **tags** | [**\ultracart\v2\models\CustomerTag[]**](CustomerTag.md) | Tags for this customer | [optional]

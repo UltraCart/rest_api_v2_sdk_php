@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.267"
+    "ultracart/rest_api_v2_sdk_php": "4.1.268"
   }
 }
 ```
@@ -2659,6 +2659,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.268 | 12/11/2026 | customer api - expose signup storefront oid and hostname |
 | 4.1.267 | 12/08/2026 | sfvb internal testing |
 | 4.1.266 | 12/07/2026 | review commented dts field |
 | 4.1.265 | 12/04/2026 | sfvb internal testing |
