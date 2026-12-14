@@ -58,6 +58,7 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
       * @var string[]
       */
     protected static $openAPITypes = [
+        'exclude_from_sitemap' => 'bool',
         'hash_sha256' => 'string',
         'note' => 'string',
         'redirect_id' => 'int',
@@ -76,6 +77,7 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
       * @psalm-var array<string, string|null>
       */
     protected static $openAPIFormats = [
+        'exclude_from_sitemap' => null,
         'hash_sha256' => null,
         'note' => null,
         'redirect_id' => 'int32',
@@ -113,6 +115,7 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $attributeMap = [
+        'exclude_from_sitemap' => 'exclude_from_sitemap',
         'hash_sha256' => 'hash_sha256',
         'note' => 'note',
         'redirect_id' => 'redirect_id',
@@ -129,6 +132,7 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $setters = [
+        'exclude_from_sitemap' => 'setExcludeFromSitemap',
         'hash_sha256' => 'setHashSha256',
         'note' => 'setNote',
         'redirect_id' => 'setRedirectId',
@@ -145,6 +149,7 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
      * @var string[]
      */
     protected static $getters = [
+        'exclude_from_sitemap' => 'getExcludeFromSitemap',
         'hash_sha256' => 'getHashSha256',
         'note' => 'getNote',
         'redirect_id' => 'getRedirectId',
@@ -231,6 +236,7 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
      */
     public function __construct(array $data = null)
     {
+        $this->container['exclude_from_sitemap'] = $data['exclude_from_sitemap'] ?? null;
         $this->container['hash_sha256'] = $data['hash_sha256'] ?? null;
         $this->container['note'] = $data['note'] ?? null;
         $this->container['redirect_id'] = $data['redirect_id'] ?? null;
@@ -273,6 +279,30 @@ class SfvbRedirectDeleteRowResult implements ModelInterface, ArrayAccess, \JsonS
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets exclude_from_sitemap
+     *
+     * @return bool|null
+     */
+    public function getExcludeFromSitemap()
+    {
+        return $this->container['exclude_from_sitemap'];
+    }
+
+    /**
+     * Sets exclude_from_sitemap
+     *
+     * @param bool|null $exclude_from_sitemap True when the rule's source is left out of the generated sitemap, for a backup.  Left out means false.
+     *
+     * @return self
+     */
+    public function setExcludeFromSitemap($exclude_from_sitemap)
+    {
+        $this->container['exclude_from_sitemap'] = $exclude_from_sitemap;
+
+        return $this;
+    }
 
     /**
      * Gets hash_sha256

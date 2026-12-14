@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.270"
+    "ultracart/rest_api_v2_sdk_php": "4.1.271"
   }
 }
 ```
@@ -2659,6 +2659,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.271 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.270 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.269 | 12/14/2026 | sfvb cli - support for 302 redirects and locked storefront indicator |
 | 4.1.268 | 12/11/2026 | customer api - expose signup storefront oid and hostname |
