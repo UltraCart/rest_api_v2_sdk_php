@@ -61,6 +61,7 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
         'exclude_from_sitemap' => 'bool',
         'note' => 'string',
         'source' => 'string',
+        'status' => 'string',
         'target' => 'string'
     ];
 
@@ -75,6 +76,7 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
         'exclude_from_sitemap' => null,
         'note' => null,
         'source' => null,
+        'status' => null,
         'target' => null
     ];
 
@@ -108,6 +110,7 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
         'exclude_from_sitemap' => 'exclude_from_sitemap',
         'note' => 'note',
         'source' => 'source',
+        'status' => 'status',
         'target' => 'target'
     ];
 
@@ -120,6 +123,7 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
         'exclude_from_sitemap' => 'setExcludeFromSitemap',
         'note' => 'setNote',
         'source' => 'setSource',
+        'status' => 'setStatus',
         'target' => 'setTarget'
     ];
 
@@ -132,6 +136,7 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
         'exclude_from_sitemap' => 'getExcludeFromSitemap',
         'note' => 'getNote',
         'source' => 'getSource',
+        'status' => 'getStatus',
         'target' => 'getTarget'
     ];
 
@@ -195,6 +200,7 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->container['exclude_from_sitemap'] = $data['exclude_from_sitemap'] ?? null;
         $this->container['note'] = $data['note'] ?? null;
         $this->container['source'] = $data['source'] ?? null;
+        $this->container['status'] = $data['status'] ?? null;
         $this->container['target'] = $data['target'] ?? null;
     }
 
@@ -290,6 +296,30 @@ class SfvbRedirectImportRow implements ModelInterface, ArrayAccess, \JsonSeriali
     public function setSource($source)
     {
         $this->container['source'] = $source;
+
+        return $this;
+    }
+
+    /**
+     * Gets status
+     *
+     * @return string|null
+     */
+    public function getStatus()
+    {
+        return $this->container['status'];
+    }
+
+    /**
+     * Sets status
+     *
+     * @param string|null $status 301 (permanent) or 302 (temporary).  Left out means 301.
+     *
+     * @return self
+     */
+    public function setStatus($status)
+    {
+        $this->container['status'] = $status;
 
         return $this;
     }

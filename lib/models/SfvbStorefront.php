@@ -60,6 +60,7 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'active_theme_oid' => 'int',
         'host_name' => 'string',
+        'locked' => 'bool',
         'storefront_oid' => 'int'
     ];
 
@@ -73,6 +74,7 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPIFormats = [
         'active_theme_oid' => 'int32',
         'host_name' => null,
+        'locked' => null,
         'storefront_oid' => 'int32'
     ];
 
@@ -105,6 +107,7 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $attributeMap = [
         'active_theme_oid' => 'active_theme_oid',
         'host_name' => 'host_name',
+        'locked' => 'locked',
         'storefront_oid' => 'storefront_oid'
     ];
 
@@ -116,6 +119,7 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $setters = [
         'active_theme_oid' => 'setActiveThemeOid',
         'host_name' => 'setHostName',
+        'locked' => 'setLocked',
         'storefront_oid' => 'setStorefrontOid'
     ];
 
@@ -127,6 +131,7 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $getters = [
         'active_theme_oid' => 'getActiveThemeOid',
         'host_name' => 'getHostName',
+        'locked' => 'getLocked',
         'storefront_oid' => 'getStorefrontOid'
     ];
 
@@ -189,6 +194,7 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         $this->container['active_theme_oid'] = $data['active_theme_oid'] ?? null;
         $this->container['host_name'] = $data['host_name'] ?? null;
+        $this->container['locked'] = $data['locked'] ?? null;
         $this->container['storefront_oid'] = $data['storefront_oid'] ?? null;
     }
 
@@ -260,6 +266,30 @@ class SfvbStorefront implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setHostName($host_name)
     {
         $this->container['host_name'] = $host_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets locked
+     *
+     * @return bool|null
+     */
+    public function getLocked()
+    {
+        return $this->container['locked'];
+    }
+
+    /**
+     * Sets locked
+     *
+     * @param bool|null $locked True when the storefront is locked, so the public sees the coming soon page.  Left out means false.  The merchant locks and unlocks it in the admin, on the StoreFront General tab.  The unlock password is never returned.
+     *
+     * @return self
+     */
+    public function setLocked($locked)
+    {
+        $this->container['locked'] = $locked;
 
         return $this;
     }
