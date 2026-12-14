@@ -186,21 +186,6 @@ class SfvbItemTranslationBatchRow implements ModelInterface, ArrayAccess, \JsonS
         return self::$openAPIModelName;
     }
 
-    public const FIELD_TITLE = 'title';
-    public const FIELD_EXTENDED_DESCRIPTION = 'extended_description';
-
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getFieldAllowableValues()
-    {
-        return [
-            self::FIELD_TITLE,
-            self::FIELD_EXTENDED_DESCRIPTION,
-        ];
-    }
 
     /**
      * Associative array for storing property values
@@ -233,15 +218,6 @@ class SfvbItemTranslationBatchRow implements ModelInterface, ArrayAccess, \JsonS
     public function listInvalidProperties()
     {
         $invalidProperties = [];
-
-        $allowedValues = $this->getFieldAllowableValues();
-        if (!is_null($this->container['field']) && !in_array($this->container['field'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value '%s' for 'field', must be one of '%s'",
-                $this->container['field'],
-                implode("', '", $allowedValues)
-            );
-        }
 
         return $invalidProperties;
     }
@@ -295,22 +271,12 @@ class SfvbItemTranslationBatchRow implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets field
      *
-     * @param string|null $field title or extended_description.
+     * @param string|null $field title, extended_description, or the word attribute, a colon and an attribute's name, for a text or HTML item attribute.  An attribute's translation shows only where the template renders it with getAttributeValueI18N or getAttributeI18N.
      *
      * @return self
      */
     public function setField($field)
     {
-        $allowedValues = $this->getFieldAllowableValues();
-        if (!is_null($field) && !in_array($field, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'field', must be one of '%s'",
-                    $field,
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
         $this->container['field'] = $field;
 
         return $this;

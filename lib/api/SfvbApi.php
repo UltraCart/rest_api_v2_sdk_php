@@ -54270,7 +54270,7 @@ class SfvbApi
     /**
      * Operation getSfvbItemTranslations
      *
-     * Read an item&#39;s title and extended description translations
+     * Read an item&#39;s title, extended description and text attribute translations
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  string $merchant_item_id merchant_item_id (optional)
@@ -54290,7 +54290,7 @@ class SfvbApi
     /**
      * Operation getSfvbItemTranslationsWithHttpInfo
      *
-     * Read an item&#39;s title and extended description translations
+     * Read an item&#39;s title, extended description and text attribute translations
      *
      * @param  int $storefront_oid (required)
      * @param  string $merchant_item_id (optional)
@@ -54311,7 +54311,7 @@ class SfvbApi
     /**
      * Operation getSfvbItemTranslationsWithHttpInfoRetry
      *
-     * Read an item&#39;s title and extended description translations
+     * Read an item&#39;s title, extended description and text attribute translations
      *
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
@@ -54550,7 +54550,7 @@ class SfvbApi
     /**
      * Operation getSfvbItemTranslationsAsync
      *
-     * Read an item&#39;s title and extended description translations
+     * Read an item&#39;s title, extended description and text attribute translations
      *
      * @param  int $storefront_oid (required)
      * @param  string $merchant_item_id (optional)
@@ -54573,7 +54573,7 @@ class SfvbApi
     /**
      * Operation getSfvbItemTranslationsAsyncWithHttpInfo
      *
-     * Read an item&#39;s title and extended description translations
+     * Read an item&#39;s title, extended description and text attribute translations
      *
      * @param  int $storefront_oid (required)
      * @param  string $merchant_item_id (optional)
@@ -109587,7 +109587,7 @@ class SfvbApi
     /**
      * Operation putSfvbItemTranslation
      *
-     * Set or remove one hand translation of an item&#39;s title or extended description
+     * Set or remove one hand translation of an item&#39;s title, extended description or text attribute
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  string $if_match hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale. (required)
@@ -109606,7 +109606,7 @@ class SfvbApi
     /**
      * Operation putSfvbItemTranslationWithHttpInfo
      *
-     * Set or remove one hand translation of an item&#39;s title or extended description
+     * Set or remove one hand translation of an item&#39;s title, extended description or text attribute
      *
      * @param  int $storefront_oid (required)
      * @param  string $if_match hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale. (required)
@@ -109626,7 +109626,7 @@ class SfvbApi
     /**
      * Operation putSfvbItemTranslationWithHttpInfoRetry
      *
-     * Set or remove one hand translation of an item&#39;s title or extended description
+     * Set or remove one hand translation of an item&#39;s title, extended description or text attribute
      *
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
@@ -109887,7 +109887,7 @@ class SfvbApi
     /**
      * Operation putSfvbItemTranslationAsync
      *
-     * Set or remove one hand translation of an item&#39;s title or extended description
+     * Set or remove one hand translation of an item&#39;s title, extended description or text attribute
      *
      * @param  int $storefront_oid (required)
      * @param  string $if_match hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale. (required)
@@ -109909,7 +109909,7 @@ class SfvbApi
     /**
      * Operation putSfvbItemTranslationAsyncWithHttpInfo
      *
-     * Set or remove one hand translation of an item&#39;s title or extended description
+     * Set or remove one hand translation of an item&#39;s title, extended description or text attribute
      *
      * @param  int $storefront_oid (required)
      * @param  string $if_match hash_sha256 from the last read of the item&#39;s translations.  Required; 428 when absent, 412 when stale. (required)
