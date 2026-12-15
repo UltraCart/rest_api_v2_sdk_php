@@ -1107,6 +1107,7 @@ docs/Model/SfvbElementsResponse.md
 docs/Model/SfvbEmail.md
 docs/Model/SfvbEmailRenderRequest.md
 docs/Model/SfvbEmailRenderResponse.md
+docs/Model/SfvbEmailRenderSms.md
 docs/Model/SfvbEmailReviewRequest.md
 docs/Model/SfvbEmailUpdateRequest.md
 docs/Model/SfvbErrorDetail.md
@@ -1408,6 +1409,7 @@ docs/Model/SfvbTransactionalEmailResponse.md
 docs/Model/SfvbTransactionalEmailUpdateRequest.md
 docs/Model/SfvbTransactionalEmailsResponse.md
 docs/Model/SfvbTransactionalSender.md
+docs/Model/SfvbTransactionalSms.md
 docs/Model/SfvbUpsellItemLogic.md
 docs/Model/SfvbUpsellItemLogicItem.md
 docs/Model/SfvbUpsellOffer.md
@@ -2632,6 +2634,7 @@ lib/models/SfvbElementsResponse.php
 lib/models/SfvbEmail.php
 lib/models/SfvbEmailRenderRequest.php
 lib/models/SfvbEmailRenderResponse.php
+lib/models/SfvbEmailRenderSms.php
 lib/models/SfvbEmailReviewRequest.php
 lib/models/SfvbEmailUpdateRequest.php
 lib/models/SfvbErrorDetail.php
@@ -2933,6 +2936,7 @@ lib/models/SfvbTransactionalEmailResponse.php
 lib/models/SfvbTransactionalEmailUpdateRequest.php
 lib/models/SfvbTransactionalEmailsResponse.php
 lib/models/SfvbTransactionalSender.php
+lib/models/SfvbTransactionalSms.php
 lib/models/SfvbUpsellItemLogic.php
 lib/models/SfvbUpsellItemLogicItem.php
 lib/models/SfvbUpsellOffer.php

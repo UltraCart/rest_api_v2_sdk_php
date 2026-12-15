@@ -75136,7 +75136,7 @@ class SfvbApi
     /**
      * Operation getSfvbTransactionalEmail
      *
-     * Read a transactional email&#39;s subject, delivery options and sender
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  string $file_name file_name (required)
@@ -75154,7 +75154,7 @@ class SfvbApi
     /**
      * Operation getSfvbTransactionalEmailWithHttpInfo
      *
-     * Read a transactional email&#39;s subject, delivery options and sender
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
      *
      * @param  int $storefront_oid (required)
      * @param  string $file_name (required)
@@ -75173,7 +75173,7 @@ class SfvbApi
     /**
      * Operation getSfvbTransactionalEmailWithHttpInfoRetry
      *
-     * Read a transactional email&#39;s subject, delivery options and sender
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
      *
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
@@ -75387,7 +75387,7 @@ class SfvbApi
     /**
      * Operation getSfvbTransactionalEmailAsync
      *
-     * Read a transactional email&#39;s subject, delivery options and sender
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
      *
      * @param  int $storefront_oid (required)
      * @param  string $file_name (required)
@@ -75408,7 +75408,7 @@ class SfvbApi
     /**
      * Operation getSfvbTransactionalEmailAsyncWithHttpInfo
      *
-     * Read a transactional email&#39;s subject, delivery options and sender
+     * Read a transactional email&#39;s subject, delivery options, sender and text message
      *
      * @param  int $storefront_oid (required)
      * @param  string $file_name (required)
@@ -143504,7 +143504,7 @@ class SfvbApi
     /**
      * Operation updateSfvbTransactionalEmail
      *
-     * Change a transactional email&#39;s subject, delivery options or sender
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  string $file_name file_name (required)
@@ -143525,7 +143525,7 @@ class SfvbApi
     /**
      * Operation updateSfvbTransactionalEmailWithHttpInfo
      *
-     * Change a transactional email&#39;s subject, delivery options or sender
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
      *
      * @param  int $storefront_oid (required)
      * @param  string $file_name (required)
@@ -143547,7 +143547,7 @@ class SfvbApi
     /**
      * Operation updateSfvbTransactionalEmailWithHttpInfoRetry
      *
-     * Change a transactional email&#39;s subject, delivery options or sender
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
      *
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
@@ -143787,7 +143787,7 @@ class SfvbApi
     /**
      * Operation updateSfvbTransactionalEmailAsync
      *
-     * Change a transactional email&#39;s subject, delivery options or sender
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
      *
      * @param  int $storefront_oid (required)
      * @param  string $file_name (required)
@@ -143811,7 +143811,7 @@ class SfvbApi
     /**
      * Operation updateSfvbTransactionalEmailAsyncWithHttpInfo
      *
-     * Change a transactional email&#39;s subject, delivery options or sender
+     * Change a transactional email&#39;s subject, delivery options, sender or text message
      *
      * @param  int $storefront_oid (required)
      * @param  string $file_name (required)

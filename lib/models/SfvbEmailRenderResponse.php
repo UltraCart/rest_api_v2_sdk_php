@@ -63,6 +63,7 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'order_id' => 'string',
         'order_source' => 'string',
         'preview_text' => 'string',
+        'sms' => '\ultracart\v2\models\SfvbEmailRenderSms',
         'subject' => 'string',
         'text' => 'string',
         'validation' => '\ultracart\v2\models\SfvbValidationResponse',
@@ -82,6 +83,7 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'order_id' => null,
         'order_source' => null,
         'preview_text' => null,
+        'sms' => null,
         'subject' => null,
         'text' => null,
         'validation' => null,
@@ -120,6 +122,7 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'order_id' => 'order_id',
         'order_source' => 'order_source',
         'preview_text' => 'preview_text',
+        'sms' => 'sms',
         'subject' => 'subject',
         'text' => 'text',
         'validation' => 'validation',
@@ -137,6 +140,7 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'order_id' => 'setOrderId',
         'order_source' => 'setOrderSource',
         'preview_text' => 'setPreviewText',
+        'sms' => 'setSms',
         'subject' => 'setSubject',
         'text' => 'setText',
         'validation' => 'setValidation',
@@ -154,6 +158,7 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
         'order_id' => 'getOrderId',
         'order_source' => 'getOrderSource',
         'preview_text' => 'getPreviewText',
+        'sms' => 'getSms',
         'subject' => 'getSubject',
         'text' => 'getText',
         'validation' => 'getValidation',
@@ -222,6 +227,7 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
         $this->container['order_id'] = $data['order_id'] ?? null;
         $this->container['order_source'] = $data['order_source'] ?? null;
         $this->container['preview_text'] = $data['preview_text'] ?? null;
+        $this->container['sms'] = $data['sms'] ?? null;
         $this->container['subject'] = $data['subject'] ?? null;
         $this->container['text'] = $data['text'] ?? null;
         $this->container['validation'] = $data['validation'] ?? null;
@@ -368,6 +374,30 @@ class SfvbEmailRenderResponse implements ModelInterface, ArrayAccess, \JsonSeria
     public function setPreviewText($preview_text)
     {
         $this->container['preview_text'] = $preview_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms
+     *
+     * @return \ultracart\v2\models\SfvbEmailRenderSms|null
+     */
+    public function getSms()
+    {
+        return $this->container['sms'];
+    }
+
+    /**
+     * Sets sms
+     *
+     * @param \ultracart\v2\models\SfvbEmailRenderSms|null $sms sms
+     *
+     * @return self
+     */
+    public function setSms($sms)
+    {
+        $this->container['sms'] = $sms;
 
         return $this;
     }

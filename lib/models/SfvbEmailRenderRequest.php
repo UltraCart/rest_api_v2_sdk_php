@@ -61,7 +61,8 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'cart_item_ids' => 'string[]',
         'cjson' => 'string',
         'customer_name' => 'string',
-        'order_id' => 'string'
+        'order_id' => 'string',
+        'sms_content' => 'string'
     ];
 
     /**
@@ -75,7 +76,8 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'cart_item_ids' => null,
         'cjson' => null,
         'customer_name' => null,
-        'order_id' => null
+        'order_id' => null,
+        'sms_content' => null
     ];
 
     /**
@@ -108,7 +110,8 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'cart_item_ids' => 'cart_item_ids',
         'cjson' => 'cjson',
         'customer_name' => 'customer_name',
-        'order_id' => 'order_id'
+        'order_id' => 'order_id',
+        'sms_content' => 'sms_content'
     ];
 
     /**
@@ -120,7 +123,8 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'cart_item_ids' => 'setCartItemIds',
         'cjson' => 'setCjson',
         'customer_name' => 'setCustomerName',
-        'order_id' => 'setOrderId'
+        'order_id' => 'setOrderId',
+        'sms_content' => 'setSmsContent'
     ];
 
     /**
@@ -132,7 +136,8 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
         'cart_item_ids' => 'getCartItemIds',
         'cjson' => 'getCjson',
         'customer_name' => 'getCustomerName',
-        'order_id' => 'getOrderId'
+        'order_id' => 'getOrderId',
+        'sms_content' => 'getSmsContent'
     ];
 
     /**
@@ -196,6 +201,7 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
         $this->container['cjson'] = $data['cjson'] ?? null;
         $this->container['customer_name'] = $data['customer_name'] ?? null;
         $this->container['order_id'] = $data['order_id'] ?? null;
+        $this->container['sms_content'] = $data['sms_content'] ?? null;
     }
 
     /**
@@ -314,6 +320,30 @@ class SfvbEmailRenderRequest implements ModelInterface, ArrayAccess, \JsonSerial
     public function setOrderId($order_id)
     {
         $this->container['order_id'] = $order_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_content
+     *
+     * @return string|null
+     */
+    public function getSmsContent()
+    {
+        return $this->container['sms_content'];
+    }
+
+    /**
+     * Sets sms_content
+     *
+     * @param string|null $sms_content For a transactional email, a draft text message to render instead of the saved one.  Nothing is saved.
+     *
+     * @return self
+     */
+    public function setSmsContent($sms_content)
+    {
+        $this->container['sms_content'] = $sms_content;
 
         return $this;
     }

@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**field** | **string** | subject, option, sending_domain_uuid, sending_user or sending_name. | [optional]
+**field** | **string** | subject, option, sending_domain_uuid, sending_user, sending_name, sms_enabled, sms_phone_number or sms_content. | [optional]
 **from** | **string** | The value before. | [optional]
 **name** | **string** | For an option, its name. | [optional]
 **to** | **string** | The value after. | [optional]

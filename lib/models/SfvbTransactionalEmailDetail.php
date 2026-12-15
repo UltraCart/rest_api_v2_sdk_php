@@ -64,6 +64,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
         'name' => 'string',
         'sender' => '\ultracart\v2\models\SfvbTransactionalSender',
         'sender_shared_with' => 'string[]',
+        'sms' => '\ultracart\v2\models\SfvbTransactionalSms',
         'subject' => 'string'
     ];
 
@@ -81,6 +82,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
         'name' => null,
         'sender' => null,
         'sender_shared_with' => null,
+        'sms' => null,
         'subject' => null
     ];
 
@@ -117,6 +119,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
         'name' => 'name',
         'sender' => 'sender',
         'sender_shared_with' => 'sender_shared_with',
+        'sms' => 'sms',
         'subject' => 'subject'
     ];
 
@@ -132,6 +135,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
         'name' => 'setName',
         'sender' => 'setSender',
         'sender_shared_with' => 'setSenderSharedWith',
+        'sms' => 'setSms',
         'subject' => 'setSubject'
     ];
 
@@ -147,6 +151,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
         'name' => 'getName',
         'sender' => 'getSender',
         'sender_shared_with' => 'getSenderSharedWith',
+        'sms' => 'getSms',
         'subject' => 'getSubject'
     ];
 
@@ -213,6 +218,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
         $this->container['name'] = $data['name'] ?? null;
         $this->container['sender'] = $data['sender'] ?? null;
         $this->container['sender_shared_with'] = $data['sender_shared_with'] ?? null;
+        $this->container['sms'] = $data['sms'] ?? null;
         $this->container['subject'] = $data['subject'] ?? null;
     }
 
@@ -301,7 +307,7 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets hash_sha256
      *
-     * @param string|null $hash_sha256 The hash of the subject, the options and the sender.  Send it as If-Match to change them.
+     * @param string|null $hash_sha256 The hash of the subject, the options, the sender and the text message.  Send it as If-Match to change them.
      *
      * @return self
      */
@@ -380,6 +386,30 @@ class SfvbTransactionalEmailDetail implements ModelInterface, ArrayAccess, \Json
     public function setSenderSharedWith($sender_shared_with)
     {
         $this->container['sender_shared_with'] = $sender_shared_with;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms
+     *
+     * @return \ultracart\v2\models\SfvbTransactionalSms|null
+     */
+    public function getSms()
+    {
+        return $this->container['sms'];
+    }
+
+    /**
+     * Sets sms
+     *
+     * @param \ultracart\v2\models\SfvbTransactionalSms|null $sms sms
+     *
+     * @return self
+     */
+    public function setSms($sms)
+    {
+        $this->container['sms'] = $sms;
 
         return $this;
     }

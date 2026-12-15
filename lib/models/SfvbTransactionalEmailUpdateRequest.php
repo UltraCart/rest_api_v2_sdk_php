@@ -63,6 +63,9 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
         'sending_domain_uuid' => 'string',
         'sending_name' => 'string',
         'sending_user' => 'string',
+        'sms_content' => 'string',
+        'sms_enabled' => 'bool',
+        'sms_phone_number' => 'string',
         'subject' => 'string'
     ];
 
@@ -79,6 +82,9 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
         'sending_domain_uuid' => null,
         'sending_name' => null,
         'sending_user' => null,
+        'sms_content' => null,
+        'sms_enabled' => null,
+        'sms_phone_number' => null,
         'subject' => null
     ];
 
@@ -114,6 +120,9 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
         'sending_domain_uuid' => 'sending_domain_uuid',
         'sending_name' => 'sending_name',
         'sending_user' => 'sending_user',
+        'sms_content' => 'sms_content',
+        'sms_enabled' => 'sms_enabled',
+        'sms_phone_number' => 'sms_phone_number',
         'subject' => 'subject'
     ];
 
@@ -128,6 +137,9 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
         'sending_domain_uuid' => 'setSendingDomainUuid',
         'sending_name' => 'setSendingName',
         'sending_user' => 'setSendingUser',
+        'sms_content' => 'setSmsContent',
+        'sms_enabled' => 'setSmsEnabled',
+        'sms_phone_number' => 'setSmsPhoneNumber',
         'subject' => 'setSubject'
     ];
 
@@ -142,6 +154,9 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
         'sending_domain_uuid' => 'getSendingDomainUuid',
         'sending_name' => 'getSendingName',
         'sending_user' => 'getSendingUser',
+        'sms_content' => 'getSmsContent',
+        'sms_enabled' => 'getSmsEnabled',
+        'sms_phone_number' => 'getSmsPhoneNumber',
         'subject' => 'getSubject'
     ];
 
@@ -207,6 +222,9 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
         $this->container['sending_domain_uuid'] = $data['sending_domain_uuid'] ?? null;
         $this->container['sending_name'] = $data['sending_name'] ?? null;
         $this->container['sending_user'] = $data['sending_user'] ?? null;
+        $this->container['sms_content'] = $data['sms_content'] ?? null;
+        $this->container['sms_enabled'] = $data['sms_enabled'] ?? null;
+        $this->container['sms_phone_number'] = $data['sms_phone_number'] ?? null;
         $this->container['subject'] = $data['subject'] ?? null;
     }
 
@@ -350,6 +368,78 @@ class SfvbTransactionalEmailUpdateRequest implements ModelInterface, ArrayAccess
     public function setSendingUser($sending_user)
     {
         $this->container['sending_user'] = $sending_user;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_content
+     *
+     * @return string|null
+     */
+    public function getSmsContent()
+    {
+        return $this->container['sms_content'];
+    }
+
+    /**
+     * Sets sms_content
+     *
+     * @param string|null $sms_content The text message, using only this notification's tokens.
+     *
+     * @return self
+     */
+    public function setSmsContent($sms_content)
+    {
+        $this->container['sms_content'] = $sms_content;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_enabled
+     *
+     * @return bool|null
+     */
+    public function getSmsEnabled()
+    {
+        return $this->container['sms_enabled'];
+    }
+
+    /**
+     * Sets sms_enabled
+     *
+     * @param bool|null $sms_enabled True to send the text message, false to stop.  Turning it on with no number uses the storefront's SMS number, and with no message saves the stock one.
+     *
+     * @return self
+     */
+    public function setSmsEnabled($sms_enabled)
+    {
+        $this->container['sms_enabled'] = $sms_enabled;
+
+        return $this;
+    }
+
+    /**
+     * Gets sms_phone_number
+     *
+     * @return string|null
+     */
+    public function getSmsPhoneNumber()
+    {
+        return $this->container['sms_phone_number'];
+    }
+
+    /**
+     * Sets sms_phone_number
+     *
+     * @param string|null $sms_phone_number A phone number (E.164) on the account's Twilio account to send the text from.
+     *
+     * @return self
+     */
+    public function setSmsPhoneNumber($sms_phone_number)
+    {
+        $this->container['sms_phone_number'] = $sms_phone_number;
 
         return $this;
     }
