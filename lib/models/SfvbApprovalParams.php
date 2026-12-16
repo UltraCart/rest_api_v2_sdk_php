@@ -71,6 +71,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_count' => 'int',
         'merchant_item_oid' => 'int',
         'new_path' => 'string',
+        'order_ids' => 'string[]',
         'pages_moved' => 'int',
         'path' => 'string',
         'redirect_old_url' => 'string',
@@ -111,6 +112,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_count' => 'int32',
         'merchant_item_oid' => 'int32',
         'new_path' => null,
+        'order_ids' => null,
         'pages_moved' => 'int32',
         'path' => null,
         'redirect_old_url' => null,
@@ -170,6 +172,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_count' => 'item_count',
         'merchant_item_oid' => 'merchant_item_oid',
         'new_path' => 'new_path',
+        'order_ids' => 'order_ids',
         'pages_moved' => 'pages_moved',
         'path' => 'path',
         'redirect_old_url' => 'redirect_old_url',
@@ -208,6 +211,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_count' => 'setItemCount',
         'merchant_item_oid' => 'setMerchantItemOid',
         'new_path' => 'setNewPath',
+        'order_ids' => 'setOrderIds',
         'pages_moved' => 'setPagesMoved',
         'path' => 'setPath',
         'redirect_old_url' => 'setRedirectOldUrl',
@@ -246,6 +250,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'item_count' => 'getItemCount',
         'merchant_item_oid' => 'getMerchantItemOid',
         'new_path' => 'getNewPath',
+        'order_ids' => 'getOrderIds',
         'pages_moved' => 'getPagesMoved',
         'path' => 'getPath',
         'redirect_old_url' => 'getRedirectOldUrl',
@@ -350,6 +355,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['item_count'] = $data['item_count'] ?? null;
         $this->container['merchant_item_oid'] = $data['merchant_item_oid'] ?? null;
         $this->container['new_path'] = $data['new_path'] ?? null;
+        $this->container['order_ids'] = $data['order_ids'] ?? null;
         $this->container['pages_moved'] = $data['pages_moved'] ?? null;
         $this->container['path'] = $data['path'] ?? null;
         $this->container['redirect_old_url'] = $data['redirect_old_url'] ?? null;
@@ -710,6 +716,30 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setNewPath($new_path)
     {
         $this->container['new_path'] = $new_path;
+
+        return $this;
+    }
+
+    /**
+     * Gets order_ids
+     *
+     * @return string[]|null
+     */
+    public function getOrderIds()
+    {
+        return $this->container['order_ids'];
+    }
+
+    /**
+     * Sets order_ids
+     *
+     * @param string[]|null $order_ids For order.pii_read, the orders whose customer details the AI agent may read, up to 25, all placed on the approval's storefront.  The approval covers any number of reads of them for one hour.
+     *
+     * @return self
+     */
+    public function setOrderIds($order_ids)
+    {
+        $this->container['order_ids'] = $order_ids;
 
         return $this;
     }

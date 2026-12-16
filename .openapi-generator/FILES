@@ -1256,6 +1256,12 @@ docs/Model/SfvbNotFoundHit.md
 docs/Model/SfvbNotFoundPage.md
 docs/Model/SfvbNotFoundResponse.md
 docs/Model/SfvbNotFoundSummary.md
+docs/Model/SfvbOrderAnalyticsEvent.md
+docs/Model/SfvbOrderIdentityCheck.md
+docs/Model/SfvbOrderPageView.md
+docs/Model/SfvbOrderPageViewHistoryResponse.md
+docs/Model/SfvbOrderPageViewHistorySummary.md
+docs/Model/SfvbOrderPageViewParam.md
 docs/Model/SfvbPageAttribute.md
 docs/Model/SfvbPageAttributeUpdate.md
 docs/Model/SfvbPageAttributeUpdateRequest.md
@@ -2791,6 +2797,12 @@ lib/models/SfvbNotFoundHit.php
 lib/models/SfvbNotFoundPage.php
 lib/models/SfvbNotFoundResponse.php
 lib/models/SfvbNotFoundSummary.php
+lib/models/SfvbOrderAnalyticsEvent.php
+lib/models/SfvbOrderIdentityCheck.php
+lib/models/SfvbOrderPageView.php
+lib/models/SfvbOrderPageViewHistoryResponse.php
+lib/models/SfvbOrderPageViewHistorySummary.php
+lib/models/SfvbOrderPageViewParam.php
 lib/models/SfvbPageAttribute.php
 lib/models/SfvbPageAttributeUpdate.php
 lib/models/SfvbPageAttributeUpdateRequest.php

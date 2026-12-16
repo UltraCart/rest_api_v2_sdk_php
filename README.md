@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.274"
+    "ultracart/rest_api_v2_sdk_php": "4.1.275"
   }
 }
 ```
@@ -629,6 +629,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**getSfvbNotFoundEntry**](docs/Api/SfvbApi.md#getsfvbnotfoundentry) | **GET** /sfvb/storefronts/{storefront_oid}/not_found/{not_found_id} | Read one 404 path with its recent hits
 *SfvbApi* | [**getSfvbNotFoundPage**](docs/Api/SfvbApi.md#getsfvbnotfoundpage) | **GET** /sfvb/storefronts/{storefront_oid}/not_found_page | What renders the storefront&#39;s 404 page
 *SfvbApi* | [**getSfvbNotFoundSummary**](docs/Api/SfvbApi.md#getsfvbnotfoundsummary) | **GET** /sfvb/storefronts/{storefront_oid}/not_found/summary | The 404 log&#39;s trend
+*SfvbApi* | [**getSfvbOrderPageViewHistory**](docs/Api/SfvbApi.md#getsfvborderpageviewhistory) | **GET** /sfvb/storefronts/{storefront_oid}/orders/{order_id}/page_view_history | Read an order&#39;s page view history and the analytics provider events of its session
 *SfvbApi* | [**getSfvbPage**](docs/Api/SfvbApi.md#getsfvbpage) | **GET** /sfvb/storefronts/{storefront_oid}/pages | Read a page&#39;s attributes and images
 *SfvbApi* | [**getSfvbPageBlogPosts**](docs/Api/SfvbApi.md#getsfvbpageblogposts) | **GET** /sfvb/storefronts/{storefront_oid}/pages/blog_posts | Read the blog posts assigned to a page
 *SfvbApi* | [**getSfvbPageItems**](docs/Api/SfvbApi.md#getsfvbpageitems) | **GET** /sfvb/storefronts/{storefront_oid}/pages/items | Read the items assigned to a page
@@ -2306,6 +2307,12 @@ Class | Method | HTTP request | Description
 - [SfvbNotFoundPage](docs/Model/SfvbNotFoundPage.md)
 - [SfvbNotFoundResponse](docs/Model/SfvbNotFoundResponse.md)
 - [SfvbNotFoundSummary](docs/Model/SfvbNotFoundSummary.md)
+- [SfvbOrderAnalyticsEvent](docs/Model/SfvbOrderAnalyticsEvent.md)
+- [SfvbOrderIdentityCheck](docs/Model/SfvbOrderIdentityCheck.md)
+- [SfvbOrderPageView](docs/Model/SfvbOrderPageView.md)
+- [SfvbOrderPageViewHistoryResponse](docs/Model/SfvbOrderPageViewHistoryResponse.md)
+- [SfvbOrderPageViewHistorySummary](docs/Model/SfvbOrderPageViewHistorySummary.md)
+- [SfvbOrderPageViewParam](docs/Model/SfvbOrderPageViewParam.md)
 - [SfvbPageAttribute](docs/Model/SfvbPageAttribute.md)
 - [SfvbPageAttributeUpdate](docs/Model/SfvbPageAttributeUpdate.md)
 - [SfvbPageAttributeUpdateRequest](docs/Model/SfvbPageAttributeUpdateRequest.md)
@@ -2677,6 +2684,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.275 | 12/16/2026 | sfvb internal testing |
 | 4.1.274 | 12/16/2026 | sfvb internal testing |
 | 4.1.273 | 12/16/2026 | sfvb internal testing |
 | 4.1.272 | 12/15/2026 | storefront cli - transactional sms related methods |
