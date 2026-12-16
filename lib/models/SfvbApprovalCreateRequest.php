@@ -317,6 +317,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public const ACTION_PAGE_MOVE = 'page.move';
     public const ACTION_STOREFRONT_CACHE_FLUSH = 'storefront_cache.flush';
     public const ACTION_CLI_LOCATION = 'cli.location';
+    public const ACTION_CONTENT_TRANSLATION_BATCH = 'content.translation_batch';
 
     /**
      * Gets allowable values of the enum
@@ -362,6 +363,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
             self::ACTION_PAGE_MOVE,
             self::ACTION_STOREFRONT_CACHE_FLUSH,
             self::ACTION_CLI_LOCATION,
+            self::ACTION_CONTENT_TRANSLATION_BATCH,
         ];
     }
 
