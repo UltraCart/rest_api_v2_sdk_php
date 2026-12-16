@@ -50,9 +50,11 @@ Method | HTTP request | Description
 [**disableSfvbUpsellOffer()**](SfvbApi.md#disableSfvbUpsellOffer) | **POST** /sfvb/storefronts/{storefront_oid}/upsell_offers/{upsell_offer_oid}/disable | Disable an upsell offer
 [**disableSfvbUpsellPath()**](SfvbApi.md#disableSfvbUpsellPath) | **POST** /sfvb/storefronts/{storefront_oid}/upsell_paths/{upsell_path_oid}/disable | Disable an upsell path
 [**downloadSfvbFile()**](SfvbApi.md#downloadSfvbFile) | **GET** /sfvb/storefronts/{storefront_oid}/files/download | Read a storefront file&#39;s raw bytes
+[**dryRunSfvbBlogPostTranslationBatch()**](SfvbApi.md#dryRunSfvbBlogPostTranslationBatch) | **POST** /sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch/dry_run | Check hand translations across many blog posts without storing them
 [**dryRunSfvbItemAttributeBatch()**](SfvbApi.md#dryRunSfvbItemAttributeBatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/attributes/batch/dry_run | Check attribute changes across many items without writing them
 [**dryRunSfvbItemDefaultPage()**](SfvbApi.md#dryRunSfvbItemDefaultPage) | **POST** /sfvb/storefronts/{storefront_oid}/items/default_page/dry_run | Check moving items&#39; default (canonical) pages
 [**dryRunSfvbItemTranslationBatch()**](SfvbApi.md#dryRunSfvbItemTranslationBatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run | Check hand translations across many items without storing them
+[**dryRunSfvbPageTranslationBatch()**](SfvbApi.md#dryRunSfvbPageTranslationBatch) | **POST** /sfvb/storefronts/{storefront_oid}/pages/translations/batch/dry_run | Check hand translations across many pages without storing them
 [**dryRunSfvbRedirectDelete()**](SfvbApi.md#dryRunSfvbRedirectDelete) | **POST** /sfvb/storefronts/{storefront_oid}/redirects/delete/dry_run | Check a batch delete of redirect rules without writing it
 [**dryRunSfvbRedirectImport()**](SfvbApi.md#dryRunSfvbRedirectImport) | **POST** /sfvb/storefronts/{storefront_oid}/redirects/import/dry_run | Check a redirect import without writing it
 [**duplicateSfvbLibraryEntry()**](SfvbApi.md#duplicateSfvbLibraryEntry) | **POST** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/duplicate | Copy a library entry into a new private entry
@@ -74,6 +76,7 @@ Method | HTTP request | Description
 [**getSfvbApproval()**](SfvbApi.md#getSfvbApproval) | **GET** /sfvb/approvals/{approval_id} | Read one approval request
 [**getSfvbApprovals()**](SfvbApi.md#getSfvbApprovals) | **GET** /sfvb/approvals | List this sign-in&#39;s approval requests
 [**getSfvbBlogPost()**](SfvbApi.md#getSfvbBlogPost) | **GET** /sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid} | Read a blog post
+[**getSfvbBlogPostTranslations()**](SfvbApi.md#getSfvbBlogPostTranslations) | **GET** /sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations | Read a blog post&#39;s title, body and excerpt translations
 [**getSfvbCampaign()**](SfvbApi.md#getSfvbCampaign) | **GET** /sfvb/storefronts/{storefront_oid}/campaigns/{campaign_uuid} | Get a campaign
 [**getSfvbCjsonUsedElements()**](SfvbApi.md#getSfvbCjsonUsedElements) | **POST** /sfvb/cjson/elements | Element types used by a container
 [**getSfvbCodeLibraryEmail()**](SfvbApi.md#getSfvbCodeLibraryEmail) | **GET** /sfvb/storefronts/{storefront_oid}/code_library/emails/{library_item_oid} | One code library email item, with its body and file list
@@ -140,6 +143,7 @@ Method | HTTP request | Description
 [**getSfvbPageBlogPosts()**](SfvbApi.md#getSfvbPageBlogPosts) | **GET** /sfvb/storefronts/{storefront_oid}/pages/blog_posts | Read the blog posts assigned to a page
 [**getSfvbPageItems()**](SfvbApi.md#getSfvbPageItems) | **GET** /sfvb/storefronts/{storefront_oid}/pages/items | Read the items assigned to a page
 [**getSfvbPageSelectors()**](SfvbApi.md#getSfvbPageSelectors) | **GET** /sfvb/storefronts/{storefront_oid}/pages/selectors | Read a page&#39;s selectors
+[**getSfvbPageTranslations()**](SfvbApi.md#getSfvbPageTranslations) | **GET** /sfvb/storefronts/{storefront_oid}/pages/translations | Read a page&#39;s title, description and text attribute translations
 [**getSfvbPostcardTracking()**](SfvbApi.md#getSfvbPostcardTracking) | **GET** /sfvb/storefronts/{storefront_oid}/postcards/{postcard_uuid}/tracking | Read one page of the cards mailed for a postcard
 [**getSfvbPreviewUrl()**](SfvbApi.md#getSfvbPreviewUrl) | **GET** /sfvb/storefronts/{storefront_oid}/preview_sessions/{preview_session_id}/url | URL that renders a preview session
 [**getSfvbRecording()**](SfvbApi.md#getSfvbRecording) | **GET** /sfvb/storefronts/{storefront_oid}/recordings/{screen_recording_uuid} | Get a screen recording
@@ -229,6 +233,7 @@ Method | HTTP request | Description
 [**moveSfvbUpsellPath()**](SfvbApi.md#moveSfvbUpsellPath) | **POST** /sfvb/storefronts/{storefront_oid}/upsell_paths/{upsell_path_oid}/move | Move an upsell path
 [**proofSfvbSequencePostcard()**](SfvbApi.md#proofSfvbSequencePostcard) | **POST** /sfvb/storefronts/{storefront_oid}/sequences/{sequence_uuid}/steps/{step_uuid}/postcard_proof | Proof a postcard step without mailing it
 [**publishSfvbLibraryEntry()**](SfvbApi.md#publishSfvbLibraryEntry) | **POST** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/publish | Publish a library entry&#39;s draft
+[**putSfvbBlogPostTranslation()**](SfvbApi.md#putSfvbBlogPostTranslation) | **PUT** /sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid}/translations | Set or remove one hand translation of a blog post&#39;s title, body or excerpt
 [**putSfvbContainer()**](SfvbApi.md#putSfvbContainer) | **PUT** /sfvb/storefronts/{storefront_oid}/containers/{owner_type}/{owner_object_id} | Write a container stored outside the file system
 [**putSfvbExperimentVariation()**](SfvbApi.md#putSfvbExperimentVariation) | **PUT** /sfvb/storefronts/{storefront_oid}/experiments/{experiment_oid}/variations/{variation_number} | Pause or resume a variation
 [**putSfvbFileContent()**](SfvbApi.md#putSfvbFileContent) | **PUT** /sfvb/storefronts/{storefront_oid}/files/content | Write a storefront file
@@ -250,6 +255,7 @@ Method | HTTP request | Description
 [**putSfvbPageMultimedia()**](SfvbApi.md#putSfvbPageMultimedia) | **PUT** /sfvb/storefronts/{storefront_oid}/pages/multimedia | Attach an image to a page
 [**putSfvbPageSelectors()**](SfvbApi.md#putSfvbPageSelectors) | **PUT** /sfvb/storefronts/{storefront_oid}/pages/selectors | Replace a page&#39;s selectors
 [**putSfvbPageSettings()**](SfvbApi.md#putSfvbPageSettings) | **PUT** /sfvb/storefronts/{storefront_oid}/pages/settings | Change a page&#39;s settings
+[**putSfvbPageTranslation()**](SfvbApi.md#putSfvbPageTranslation) | **PUT** /sfvb/storefronts/{storefront_oid}/pages/translations | Set or remove one hand translation of a page&#39;s title, description or text attribute
 [**putSfvbPreviewSession()**](SfvbApi.md#putSfvbPreviewSession) | **PUT** /sfvb/storefronts/{storefront_oid}/preview_sessions/{preview_session_id} | Push containers into a preview session
 [**putSfvbPreviewTrackingHtml()**](SfvbApi.md#putSfvbPreviewTrackingHtml) | **PUT** /sfvb/storefronts/{storefront_oid}/preview_sessions/{preview_session_id}/tracking_html | Stage custom tracking HTML in a preview session
 [**putSfvbRecordingSettings()**](SfvbApi.md#putSfvbRecordingSettings) | **PUT** /sfvb/storefronts/{storefront_oid}/recording_settings | Turn the storefront&#39;s screen recording on or off
@@ -287,6 +293,7 @@ Method | HTTP request | Description
 [**unshareSfvbLibraryEntry()**](SfvbApi.md#unshareSfvbLibraryEntry) | **DELETE** /sfvb/storefronts/{storefront_oid}/library/{library_oid}/shares/{merchant_id} | Stop sharing a library entry with an account
 [**updateSfvbAffiliateNetwork()**](SfvbApi.md#updateSfvbAffiliateNetwork) | **PUT** /sfvb/storefronts/{storefront_oid}/tracking/affiliate_networks/{affiliate_network_oid} | Change an affiliate network
 [**updateSfvbBlogPost()**](SfvbApi.md#updateSfvbBlogPost) | **PUT** /sfvb/storefronts/{storefront_oid}/blog_posts/{blog_post_oid} | Change a blog post
+[**updateSfvbBlogPostTranslationBatch()**](SfvbApi.md#updateSfvbBlogPostTranslationBatch) | **POST** /sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch | Store hand translations across many blog posts in one call
 [**updateSfvbCampaign()**](SfvbApi.md#updateSfvbCampaign) | **PUT** /sfvb/storefronts/{storefront_oid}/campaigns/{campaign_uuid} | Change a campaign
 [**updateSfvbCommsCampaignFolder()**](SfvbApi.md#updateSfvbCommsCampaignFolder) | **PUT** /sfvb/storefronts/{storefront_oid}/campaign_folders/{folder_uuid} | Rename a campaign folder
 [**updateSfvbCommsFlowFolder()**](SfvbApi.md#updateSfvbCommsFlowFolder) | **PUT** /sfvb/storefronts/{storefront_oid}/flow_folders/{folder_uuid} | Rename a flow folder
@@ -303,6 +310,7 @@ Method | HTTP request | Description
 [**updateSfvbItemDefaultPage()**](SfvbApi.md#updateSfvbItemDefaultPage) | **POST** /sfvb/storefronts/{storefront_oid}/items/default_page | Move items&#39; default (canonical) pages
 [**updateSfvbItemTranslationBatch()**](SfvbApi.md#updateSfvbItemTranslationBatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/translations/batch | Store hand translations across many items in one call
 [**updateSfvbLibraryEntry()**](SfvbApi.md#updateSfvbLibraryEntry) | **PUT** /sfvb/storefronts/{storefront_oid}/library/{library_oid} | Update a library entry&#39;s draft
+[**updateSfvbPageTranslationBatch()**](SfvbApi.md#updateSfvbPageTranslationBatch) | **POST** /sfvb/storefronts/{storefront_oid}/pages/translations/batch | Store hand translations across many pages in one call
 [**updateSfvbRedirect()**](SfvbApi.md#updateSfvbRedirect) | **PUT** /sfvb/storefronts/{storefront_oid}/redirects/{redirect_id} | Change a redirect rule
 [**updateSfvbSearchFacets()**](SfvbApi.md#updateSfvbSearchFacets) | **PUT** /sfvb/storefronts/{storefront_oid}/search/facets | Change the storefront&#39;s faceted search configuration
 [**updateSfvbSequenceStep()**](SfvbApi.md#updateSfvbSequenceStep) | **PUT** /sfvb/storefronts/{storefront_oid}/sequences/{sequence_uuid}/steps/{step_uuid} | Change one step&#39;s settings or audience filter
@@ -2243,6 +2251,47 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `dryRunSfvbBlogPostTranslationBatch()`
+
+```php
+dryRunSfvbBlogPostTranslationBatch($storefront_oid, $content_translation_batch_request): \ultracart\v2\models\SfvbContentTranslationBatchResponse
+```
+
+Check hand translations across many blog posts without storing them
+
+Checks up to 100 rows on up to 25 blog posts and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **content_translation_batch_request** | [**\ultracart\v2\models\SfvbContentTranslationBatchRequest**](../Model/SfvbContentTranslationBatchRequest.md)| The rows |
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationBatchResponse**](../Model/SfvbContentTranslationBatchResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `dryRunSfvbItemAttributeBatch()`
 
 ```php
@@ -2352,6 +2401,47 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\ultracart\v2\models\SfvbItemTranslationBatchResponse**](../Model/SfvbItemTranslationBatchResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `dryRunSfvbPageTranslationBatch()`
+
+```php
+dryRunSfvbPageTranslationBatch($storefront_oid, $content_translation_batch_request): \ultracart\v2\models\SfvbContentTranslationBatchResponse
+```
+
+Check hand translations across many pages without storing them
+
+Checks up to 100 rows on up to 25 pages and answers each as change, skipped_hand (a hand translation is already there), not_found or invalid, with what shoppers see now and a current_sha256, plus a plan_hash over the change rows.  Stores nothing.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **content_translation_batch_request** | [**\ultracart\v2\models\SfvbContentTranslationBatchRequest**](../Model/SfvbContentTranslationBatchRequest.md)| The rows |
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationBatchResponse**](../Model/SfvbContentTranslationBatchResponse.md)
 
 ### Authorization
 
@@ -3216,6 +3306,48 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\ultracart\v2\models\SfvbBlogPostDetail**](../Model/SfvbBlogPostDetail.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSfvbBlogPostTranslations()`
+
+```php
+getSfvbBlogPostTranslations($storefront_oid, $blog_post_oid, $language): \ultracart\v2\models\SfvbContentTranslationsResponse
+```
+
+Read a blog post's title, body and excerpt translations
+
+For the title, body and excerpt, the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **blog_post_oid** | **int**|  |
+ **language** | **string**|  | [optional]
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationsResponse**](../Model/SfvbContentTranslationsResponse.md)
 
 ### Authorization
 
@@ -5932,6 +6064,48 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\ultracart\v2\models\SfvbPageSelectors**](../Model/SfvbPageSelectors.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `getSfvbPageTranslations()`
+
+```php
+getSfvbPageTranslations($storefront_oid, $path, $language): \ultracart\v2\models\SfvbContentTranslationsResponse
+```
+
+Read a page's title, description and text attribute translations
+
+For the title, the description and each text or HTML page attribute with a value (field is the word attribute, a colon and the attribute's name), the English and, per language enabled on the storefront (or the one asked for), what shoppers see (hand, machine, pending or none), what the admin's translation dialog shows, and whether a hand translation is there, which a batch never overwrites.  hash_sha256 is the If-Match for a change.  A page attribute's translation shows only where the template renders it with getAttributeI18N.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **path** | **string**|  | [optional]
+ **language** | **string**|  | [optional]
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationsResponse**](../Model/SfvbContentTranslationsResponse.md)
 
 ### Authorization
 
@@ -9636,6 +9810,49 @@ Name | Type | Description  | Notes
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `putSfvbBlogPostTranslation()`
+
+```php
+putSfvbBlogPostTranslation($storefront_oid, $blog_post_oid, $if_match, $blog_post_translation_write_request): \ultracart\v2\models\SfvbContentTranslationsResponse
+```
+
+Set or remove one hand translation of a blog post's title, body or excerpt
+
+Stores the text as a hand translation in the given language, the same way the admin's translation dialog saves.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **blog_post_oid** | **int**|  |
+ **if_match** | **string**| hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale. |
+ **blog_post_translation_write_request** | [**\ultracart\v2\models\SfvbContentTranslationWriteRequest**](../Model/SfvbContentTranslationWriteRequest.md)| The translation |
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationsResponse**](../Model/SfvbContentTranslationsResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `putSfvbContainer()`
 
 ```php
@@ -10531,6 +10748,48 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\ultracart\v2\models\SfvbPageResponse**](../Model/SfvbPageResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `putSfvbPageTranslation()`
+
+```php
+putSfvbPageTranslation($storefront_oid, $if_match, $page_translation_write_request): \ultracart\v2\models\SfvbContentTranslationsResponse
+```
+
+Set or remove one hand translation of a page's title, description or text attribute
+
+Stores the text as a hand translation in the given language, the same way the admin's translation dialog saves.  The page is named by path in the body.  An empty text removes the translation so machine translation fills it again.  The language must be enabled on the storefront.  The text gets the HTML safety check.  Shoppers see it at once.  Needs sfvb_publish.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **if_match** | **string**| hash_sha256 from the last read of the translations.  Required; 428 when absent, 412 when stale. |
+ **page_translation_write_request** | [**\ultracart\v2\models\SfvbContentTranslationWriteRequest**](../Model/SfvbContentTranslationWriteRequest.md)| The translation |
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationsResponse**](../Model/SfvbContentTranslationsResponse.md)
 
 ### Authorization
 
@@ -12100,6 +12359,48 @@ Name | Type | Description  | Notes
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
+## `updateSfvbBlogPostTranslationBatch()`
+
+```php
+updateSfvbBlogPostTranslationBatch($storefront_oid, $content_translation_batch_request, $approval_id): \ultracart\v2\models\SfvbContentTranslationBatchResponse
+```
+
+Store hand translations across many blog posts in one call
+
+Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **content_translation_batch_request** | [**\ultracart\v2\models\SfvbContentTranslationBatchRequest**](../Model/SfvbContentTranslationBatchRequest.md)| The dry run&#39;s change rows and plan_hash |
+ **approval_id** | **string**| The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. | [optional]
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationBatchResponse**](../Model/SfvbContentTranslationBatchResponse.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
 ## `updateSfvbCampaign()`
 
 ```php
@@ -12767,6 +13068,48 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\ultracart\v2\models\SfvbLibraryEntry**](../Model/SfvbLibraryEntry.md)
+
+### Authorization
+
+[ultraCartOauth](../../README.md#ultraCartOauth), [ultraCartSimpleApiKey](../../README.md#ultraCartSimpleApiKey)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json; charset=UTF-8`
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `updateSfvbPageTranslationBatch()`
+
+```php
+updateSfvbPageTranslationBatch($storefront_oid, $content_translation_batch_request, $approval_id): \ultracart\v2\models\SfvbContentTranslationBatchResponse
+```
+
+Store hand translations across many pages in one call
+
+Stores exactly the change rows of a dry run, given its plan_hash, each with its current_sha256, the same way the admin's translation dialog saves.  A row whose field gained a hand translation since the dry run is skipped, never overwritten, and one that changed otherwise is skipped as stale.  An apply stops starting new writes after about 40 seconds and answers the rows it did not reach as deferred.  Needs sfvb_publish and the approval of the person who signed in the CLI, an approved content.translation_batch request for exactly these rows in the Approval-Id header.
+
+
+### Example
+
+
+(No example for this operation).
+
+
+### Parameters
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **storefront_oid** | **int**|  |
+ **content_translation_batch_request** | [**\ultracart\v2\models\SfvbContentTranslationBatchRequest**](../Model/SfvbContentTranslationBatchRequest.md)| The dry run&#39;s change rows and plan_hash |
+ **approval_id** | **string**| The approval_id of an approved content.translation_batch request for exactly these rows.  Required.  See POST /sfvb/approvals. | [optional]
+
+### Return type
+
+[**\ultracart\v2\models\SfvbContentTranslationBatchResponse**](../Model/SfvbContentTranslationBatchResponse.md)
 
 ### Authorization
 

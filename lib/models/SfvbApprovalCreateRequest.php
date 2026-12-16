@@ -63,6 +63,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_list_import' => '\ultracart\v2\models\SfvbCommsProviderImportRequest',
         'comms_settings' => '\ultracart\v2\models\SfvbCommsSettingsUpdateRequest',
         'content' => 'string',
+        'content_translation_rows' => '\ultracart\v2\models\SfvbContentTranslationBatchRow[]',
         'delegate_email' => 'string',
         'experiment_start' => '\ultracart\v2\models\SfvbExperimentStartRequest',
         'flow_backfill' => '\ultracart\v2\models\SfvbFlowBackfillRequest',
@@ -97,6 +98,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_list_import' => null,
         'comms_settings' => null,
         'content' => null,
+        'content_translation_rows' => null,
         'delegate_email' => null,
         'experiment_start' => null,
         'flow_backfill' => null,
@@ -150,6 +152,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_list_import' => 'comms_list_import',
         'comms_settings' => 'comms_settings',
         'content' => 'content',
+        'content_translation_rows' => 'content_translation_rows',
         'delegate_email' => 'delegate_email',
         'experiment_start' => 'experiment_start',
         'flow_backfill' => 'flow_backfill',
@@ -182,6 +185,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_list_import' => 'setCommsListImport',
         'comms_settings' => 'setCommsSettings',
         'content' => 'setContent',
+        'content_translation_rows' => 'setContentTranslationRows',
         'delegate_email' => 'setDelegateEmail',
         'experiment_start' => 'setExperimentStart',
         'flow_backfill' => 'setFlowBackfill',
@@ -214,6 +218,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_list_import' => 'getCommsListImport',
         'comms_settings' => 'getCommsSettings',
         'content' => 'getContent',
+        'content_translation_rows' => 'getContentTranslationRows',
         'delegate_email' => 'getDelegateEmail',
         'experiment_start' => 'getExperimentStart',
         'flow_backfill' => 'getFlowBackfill',
@@ -380,6 +385,7 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         $this->container['comms_list_import'] = $data['comms_list_import'] ?? null;
         $this->container['comms_settings'] = $data['comms_settings'] ?? null;
         $this->container['content'] = $data['content'] ?? null;
+        $this->container['content_translation_rows'] = $data['content_translation_rows'] ?? null;
         $this->container['delegate_email'] = $data['delegate_email'] ?? null;
         $this->container['experiment_start'] = $data['experiment_start'] ?? null;
         $this->container['flow_backfill'] = $data['flow_backfill'] ?? null;
@@ -560,6 +566,30 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public function setContent($content)
     {
         $this->container['content'] = $content;
+
+        return $this;
+    }
+
+    /**
+     * Gets content_translation_rows
+     *
+     * @return \ultracart\v2\models\SfvbContentTranslationBatchRow[]|null
+     */
+    public function getContentTranslationRows()
+    {
+        return $this->container['content_translation_rows'];
+    }
+
+    /**
+     * Sets content_translation_rows
+     *
+     * @param \ultracart\v2\models\SfvbContentTranslationBatchRow[]|null $content_translation_rows For content.translation_batch, exactly the rows the batch will send - the dry run's change rows, each with blog_post_oid or path, field, language, text and current_sha256.  UltraCart keeps only their hash.
+     *
+     * @return self
+     */
+    public function setContentTranslationRows($content_translation_rows)
+    {
+        $this->container['content_translation_rows'] = $content_translation_rows;
 
         return $this;
     }
