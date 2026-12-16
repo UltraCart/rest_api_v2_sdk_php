@@ -5917,7 +5917,7 @@ Name | Type | Description  | Notes
 ## `getSfvbOrderPageViewHistory()`
 
 ```php
-getSfvbOrderPageViewHistory($storefront_oid, $order_id): \ultracart\v2\models\SfvbOrderPageViewHistoryResponse
+getSfvbOrderPageViewHistory($storefront_oid, $order_id, $approval_id): \ultracart\v2\models\SfvbOrderPageViewHistoryResponse
 ```
 
 Read an order's page view history and the analytics provider events of its session
@@ -5937,6 +5937,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **storefront_oid** | **int**|  |
  **order_id** | **string**|  |
+ **approval_id** | **string**| The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. | [optional]
 
 ### Return type
 

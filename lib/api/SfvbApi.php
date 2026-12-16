@@ -61310,14 +61310,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  string $order_id order_id (required)
+     * @param  string $approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \ultracart\v2\models\SfvbOrderPageViewHistoryResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse
      */
-    public function getSfvbOrderPageViewHistory($storefront_oid, $order_id)
+    public function getSfvbOrderPageViewHistory($storefront_oid, $order_id, $approval_id = null)
     {
-        list($response) = $this->getSfvbOrderPageViewHistoryWithHttpInfo($storefront_oid, $order_id);
+        list($response) = $this->getSfvbOrderPageViewHistoryWithHttpInfo($storefront_oid, $order_id, $approval_id);
         return $response;
     }
 
@@ -61328,14 +61329,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  string $order_id (required)
+     * @param  string $approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbOrderPageViewHistoryResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSfvbOrderPageViewHistoryWithHttpInfo($storefront_oid, $order_id)
+    public function getSfvbOrderPageViewHistoryWithHttpInfo($storefront_oid, $order_id, $approval_id = null)
     {
-        return $this->getSfvbOrderPageViewHistoryWithHttpInfoRetry(true ,   $storefront_oid,   $order_id);
+        return $this->getSfvbOrderPageViewHistoryWithHttpInfoRetry(true ,   $storefront_oid,   $order_id,   $approval_id);
     }
 
 
@@ -61348,15 +61350,16 @@ class SfvbApi
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
      * @param  string $order_id (required)
+     * @param  string $approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbOrderPageViewHistoryResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getSfvbOrderPageViewHistoryWithHttpInfoRetry($retry , $storefront_oid, $order_id)
+    public function getSfvbOrderPageViewHistoryWithHttpInfoRetry($retry , $storefront_oid, $order_id, $approval_id = null)
     {
         $returnType = '\ultracart\v2\models\SfvbOrderPageViewHistoryResponse';
-        $request = $this->getSfvbOrderPageViewHistoryRequest($storefront_oid, $order_id);
+        $request = $this->getSfvbOrderPageViewHistoryRequest($storefront_oid, $order_id, $approval_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -61375,7 +61378,7 @@ class SfvbApi
 
                     if ($statusCode == 429 && $retry && $retryAfter > 0 && $retryAfter <= $this->config->getMaxRetrySeconds()) {
                         sleep($retryAfter);
-                        return $this->getSfvbOrderPageViewHistoryWithHttpInfoRetry(false ,   $storefront_oid,   $order_id);
+                        return $this->getSfvbOrderPageViewHistoryWithHttpInfoRetry(false ,   $storefront_oid,   $order_id,   $approval_id);
                     }
                 }
 
@@ -61607,13 +61610,14 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  string $order_id (required)
+     * @param  string $approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSfvbOrderPageViewHistoryAsync($storefront_oid, $order_id)
+    public function getSfvbOrderPageViewHistoryAsync($storefront_oid, $order_id, $approval_id = null)
     {
-        return $this->getSfvbOrderPageViewHistoryAsyncWithHttpInfo($storefront_oid, $order_id)
+        return $this->getSfvbOrderPageViewHistoryAsyncWithHttpInfo($storefront_oid, $order_id, $approval_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -61628,14 +61632,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  string $order_id (required)
+     * @param  string $approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getSfvbOrderPageViewHistoryAsyncWithHttpInfo($storefront_oid, $order_id)
+    public function getSfvbOrderPageViewHistoryAsyncWithHttpInfo($storefront_oid, $order_id, $approval_id = null)
     {
         $returnType = '\ultracart\v2\models\SfvbOrderPageViewHistoryResponse';
-        $request = $this->getSfvbOrderPageViewHistoryRequest($storefront_oid, $order_id);
+        $request = $this->getSfvbOrderPageViewHistoryRequest($storefront_oid, $order_id, $approval_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -61678,11 +61683,12 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  string $order_id (required)
+     * @param  string $approval_id The approval_id of an approved order.pii_read request naming this order, to include customer details.  Optional; without it nothing that may identify the shopper is returned.  See POST /sfvb/approvals. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function getSfvbOrderPageViewHistoryRequest($storefront_oid, $order_id)
+    public function getSfvbOrderPageViewHistoryRequest($storefront_oid, $order_id, $approval_id = null)
     {
         // verify the required parameter 'storefront_oid' is set
         if ($storefront_oid === null || (is_array($storefront_oid) && count($storefront_oid) === 0)) {
@@ -61705,6 +61711,10 @@ class SfvbApi
         $multipart = false;
 
 
+        // header params
+        if ($approval_id !== null) {
+            $headerParams['Approval-Id'] = ObjectSerializer::toHeaderValue($approval_id);
+        }
 
         // path params
         if ($storefront_oid !== null) {
