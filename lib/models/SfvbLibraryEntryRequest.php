@@ -60,6 +60,8 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPITypes = [
         'cjson' => 'string',
         'description' => 'string',
+        'external_key' => 'string',
+        'labels' => 'string[]',
         'name' => 'string',
         'parameters' => '\ultracart\v2\models\SfvbLibraryParameter[]',
         'screenshot' => '\ultracart\v2\models\SfvbLibraryScreenshotRequest',
@@ -77,6 +79,8 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $openAPIFormats = [
         'cjson' => null,
         'description' => null,
+        'external_key' => null,
+        'labels' => null,
         'name' => null,
         'parameters' => null,
         'screenshot' => null,
@@ -113,6 +117,8 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $attributeMap = [
         'cjson' => 'cjson',
         'description' => 'description',
+        'external_key' => 'external_key',
+        'labels' => 'labels',
         'name' => 'name',
         'parameters' => 'parameters',
         'screenshot' => 'screenshot',
@@ -128,6 +134,8 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $setters = [
         'cjson' => 'setCjson',
         'description' => 'setDescription',
+        'external_key' => 'setExternalKey',
+        'labels' => 'setLabels',
         'name' => 'setName',
         'parameters' => 'setParameters',
         'screenshot' => 'setScreenshot',
@@ -143,6 +151,8 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     protected static $getters = [
         'cjson' => 'getCjson',
         'description' => 'getDescription',
+        'external_key' => 'getExternalKey',
+        'labels' => 'getLabels',
         'name' => 'getName',
         'parameters' => 'getParameters',
         'screenshot' => 'getScreenshot',
@@ -209,6 +219,8 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $this->container['cjson'] = $data['cjson'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
+        $this->container['external_key'] = $data['external_key'] ?? null;
+        $this->container['labels'] = $data['labels'] ?? null;
         $this->container['name'] = $data['name'] ?? null;
         $this->container['parameters'] = $data['parameters'] ?? null;
         $this->container['screenshot'] = $data['screenshot'] ?? null;
@@ -284,6 +296,54 @@ class SfvbLibraryEntryRequest implements ModelInterface, ArrayAccess, \JsonSeria
     public function setDescription($description)
     {
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets external_key
+     *
+     * @return string|null
+     */
+    public function getExternalKey()
+    {
+        return $this->container['external_key'];
+    }
+
+    /**
+     * Sets external_key
+     *
+     * @param string|null $external_key Your own key for this entry in another system, such as a Figma component id.  At most 200 characters and unique among the entries you own.  Only your own account sees it.  On an update, leave this out to keep the stored key and send an empty string to clear it.
+     *
+     * @return self
+     */
+    public function setExternalKey($external_key)
+    {
+        $this->container['external_key'] = $external_key;
+
+        return $this;
+    }
+
+    /**
+     * Gets labels
+     *
+     * @return string[]|null
+     */
+    public function getLabels()
+    {
+        return $this->container['labels'];
+    }
+
+    /**
+     * Sets labels
+     *
+     * @param string[]|null $labels Your own labels, such as a project or funnel name.  At most 10, each at most 50 characters.  Only your own account sees them, and publishing never includes them.  On an update, leave this out to keep the stored labels and send an empty list to clear them.
+     *
+     * @return self
+     */
+    public function setLabels($labels)
+    {
+        $this->container['labels'] = $labels;
 
         return $this;
     }

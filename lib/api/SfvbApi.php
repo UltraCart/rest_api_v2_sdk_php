@@ -7744,14 +7744,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbLibraryEntryRequest $library_entry The entry (required)
+     * @param  bool $dry_run dry_run (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \ultracart\v2\models\SfvbLibraryEntry|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse
      */
-    public function createSfvbLibraryEntry($storefront_oid, $library_entry)
+    public function createSfvbLibraryEntry($storefront_oid, $library_entry, $dry_run = null)
     {
-        list($response) = $this->createSfvbLibraryEntryWithHttpInfo($storefront_oid, $library_entry);
+        list($response) = $this->createSfvbLibraryEntryWithHttpInfo($storefront_oid, $library_entry, $dry_run);
         return $response;
     }
 
@@ -7762,14 +7763,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbLibraryEntryRequest $library_entry The entry (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbLibraryEntry|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSfvbLibraryEntryWithHttpInfo($storefront_oid, $library_entry)
+    public function createSfvbLibraryEntryWithHttpInfo($storefront_oid, $library_entry, $dry_run = null)
     {
-        return $this->createSfvbLibraryEntryWithHttpInfoRetry(true ,   $storefront_oid,   $library_entry);
+        return $this->createSfvbLibraryEntryWithHttpInfoRetry(true ,   $storefront_oid,   $library_entry,   $dry_run);
     }
 
 
@@ -7782,15 +7784,16 @@ class SfvbApi
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbLibraryEntryRequest $library_entry The entry (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbLibraryEntry|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createSfvbLibraryEntryWithHttpInfoRetry($retry , $storefront_oid, $library_entry)
+    public function createSfvbLibraryEntryWithHttpInfoRetry($retry , $storefront_oid, $library_entry, $dry_run = null)
     {
         $returnType = '\ultracart\v2\models\SfvbLibraryEntry';
-        $request = $this->createSfvbLibraryEntryRequest($storefront_oid, $library_entry);
+        $request = $this->createSfvbLibraryEntryRequest($storefront_oid, $library_entry, $dry_run);
 
         try {
             $options = $this->createHttpClientOption();
@@ -7809,7 +7812,7 @@ class SfvbApi
 
                     if ($statusCode == 429 && $retry && $retryAfter > 0 && $retryAfter <= $this->config->getMaxRetrySeconds()) {
                         sleep($retryAfter);
-                        return $this->createSfvbLibraryEntryWithHttpInfoRetry(false ,   $storefront_oid,   $library_entry);
+                        return $this->createSfvbLibraryEntryWithHttpInfoRetry(false ,   $storefront_oid,   $library_entry,   $dry_run);
                     }
                 }
 
@@ -8041,13 +8044,14 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbLibraryEntryRequest $library_entry The entry (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSfvbLibraryEntryAsync($storefront_oid, $library_entry)
+    public function createSfvbLibraryEntryAsync($storefront_oid, $library_entry, $dry_run = null)
     {
-        return $this->createSfvbLibraryEntryAsyncWithHttpInfo($storefront_oid, $library_entry)
+        return $this->createSfvbLibraryEntryAsyncWithHttpInfo($storefront_oid, $library_entry, $dry_run)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -8062,14 +8066,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbLibraryEntryRequest $library_entry The entry (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createSfvbLibraryEntryAsyncWithHttpInfo($storefront_oid, $library_entry)
+    public function createSfvbLibraryEntryAsyncWithHttpInfo($storefront_oid, $library_entry, $dry_run = null)
     {
         $returnType = '\ultracart\v2\models\SfvbLibraryEntry';
-        $request = $this->createSfvbLibraryEntryRequest($storefront_oid, $library_entry);
+        $request = $this->createSfvbLibraryEntryRequest($storefront_oid, $library_entry, $dry_run);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -8112,11 +8117,12 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbLibraryEntryRequest $library_entry The entry (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function createSfvbLibraryEntryRequest($storefront_oid, $library_entry)
+    public function createSfvbLibraryEntryRequest($storefront_oid, $library_entry, $dry_run = null)
     {
         // verify the required parameter 'storefront_oid' is set
         if ($storefront_oid === null || (is_array($storefront_oid) && count($storefront_oid) === 0)) {
@@ -8138,6 +8144,15 @@ class SfvbApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            '', // style
+            false, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -88949,14 +88964,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbPageCreateRequest $page_create_request The page to create (required)
+     * @param  bool $dry_run dry_run (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \ultracart\v2\models\SfvbPageResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse
      */
-    public function insertSfvbPage($storefront_oid, $page_create_request)
+    public function insertSfvbPage($storefront_oid, $page_create_request, $dry_run = null)
     {
-        list($response) = $this->insertSfvbPageWithHttpInfo($storefront_oid, $page_create_request);
+        list($response) = $this->insertSfvbPageWithHttpInfo($storefront_oid, $page_create_request, $dry_run);
         return $response;
     }
 
@@ -88967,14 +88983,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbPageCreateRequest $page_create_request The page to create (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbPageResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function insertSfvbPageWithHttpInfo($storefront_oid, $page_create_request)
+    public function insertSfvbPageWithHttpInfo($storefront_oid, $page_create_request, $dry_run = null)
     {
-        return $this->insertSfvbPageWithHttpInfoRetry(true ,   $storefront_oid,   $page_create_request);
+        return $this->insertSfvbPageWithHttpInfoRetry(true ,   $storefront_oid,   $page_create_request,   $dry_run);
     }
 
 
@@ -88987,15 +89004,16 @@ class SfvbApi
      * @param boolean $retry should this method retry the call if a rate limit is triggered (required)
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbPageCreateRequest $page_create_request The page to create (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbPageResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function insertSfvbPageWithHttpInfoRetry($retry , $storefront_oid, $page_create_request)
+    public function insertSfvbPageWithHttpInfoRetry($retry , $storefront_oid, $page_create_request, $dry_run = null)
     {
         $returnType = '\ultracart\v2\models\SfvbPageResponse';
-        $request = $this->insertSfvbPageRequest($storefront_oid, $page_create_request);
+        $request = $this->insertSfvbPageRequest($storefront_oid, $page_create_request, $dry_run);
 
         try {
             $options = $this->createHttpClientOption();
@@ -89014,7 +89032,7 @@ class SfvbApi
 
                     if ($statusCode == 429 && $retry && $retryAfter > 0 && $retryAfter <= $this->config->getMaxRetrySeconds()) {
                         sleep($retryAfter);
-                        return $this->insertSfvbPageWithHttpInfoRetry(false ,   $storefront_oid,   $page_create_request);
+                        return $this->insertSfvbPageWithHttpInfoRetry(false ,   $storefront_oid,   $page_create_request,   $dry_run);
                     }
                 }
 
@@ -89223,13 +89241,14 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbPageCreateRequest $page_create_request The page to create (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function insertSfvbPageAsync($storefront_oid, $page_create_request)
+    public function insertSfvbPageAsync($storefront_oid, $page_create_request, $dry_run = null)
     {
-        return $this->insertSfvbPageAsyncWithHttpInfo($storefront_oid, $page_create_request)
+        return $this->insertSfvbPageAsyncWithHttpInfo($storefront_oid, $page_create_request, $dry_run)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -89244,14 +89263,15 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbPageCreateRequest $page_create_request The page to create (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function insertSfvbPageAsyncWithHttpInfo($storefront_oid, $page_create_request)
+    public function insertSfvbPageAsyncWithHttpInfo($storefront_oid, $page_create_request, $dry_run = null)
     {
         $returnType = '\ultracart\v2\models\SfvbPageResponse';
-        $request = $this->insertSfvbPageRequest($storefront_oid, $page_create_request);
+        $request = $this->insertSfvbPageRequest($storefront_oid, $page_create_request, $dry_run);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -89294,11 +89314,12 @@ class SfvbApi
      *
      * @param  int $storefront_oid (required)
      * @param  \ultracart\v2\models\SfvbPageCreateRequest $page_create_request The page to create (required)
+     * @param  bool $dry_run (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function insertSfvbPageRequest($storefront_oid, $page_create_request)
+    public function insertSfvbPageRequest($storefront_oid, $page_create_request, $dry_run = null)
     {
         // verify the required parameter 'storefront_oid' is set
         if ($storefront_oid === null || (is_array($storefront_oid) && count($storefront_oid) === 0)) {
@@ -89320,6 +89341,15 @@ class SfvbApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            '', // style
+            false, // explode
+            false // required
+        ) ?? []);
 
 
         // path params
@@ -127497,14 +127527,16 @@ class SfvbApi
      * @param  string $search search (optional)
      * @param  int $page_number page_number (optional)
      * @param  int $results_per_page results_per_page (optional)
+     * @param  string $label Only entries with this label, ignoring case (optional)
+     * @param  string $external_key Only the entry with exactly this external key (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \ultracart\v2\models\SfvbLibraryResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse
      */
-    public function searchSfvbLibrary($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null)
+    public function searchSfvbLibrary($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null, $label = null, $external_key = null)
     {
-        list($response) = $this->searchSfvbLibraryWithHttpInfo($storefront_oid, $segment, $search, $page_number, $results_per_page);
+        list($response) = $this->searchSfvbLibraryWithHttpInfo($storefront_oid, $segment, $search, $page_number, $results_per_page, $label, $external_key);
         return $response;
     }
 
@@ -127518,14 +127550,16 @@ class SfvbApi
      * @param  string $search (optional)
      * @param  int $page_number (optional)
      * @param  int $results_per_page (optional)
+     * @param  string $label Only entries with this label, ignoring case (optional)
+     * @param  string $external_key Only the entry with exactly this external key (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbLibraryResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function searchSfvbLibraryWithHttpInfo($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null)
+    public function searchSfvbLibraryWithHttpInfo($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null, $label = null, $external_key = null)
     {
-        return $this->searchSfvbLibraryWithHttpInfoRetry(true ,   $storefront_oid,   $segment,   $search,   $page_number,   $results_per_page);
+        return $this->searchSfvbLibraryWithHttpInfoRetry(true ,   $storefront_oid,   $segment,   $search,   $page_number,   $results_per_page,   $label,   $external_key);
     }
 
 
@@ -127541,15 +127575,17 @@ class SfvbApi
      * @param  string $search (optional)
      * @param  int $page_number (optional)
      * @param  int $results_per_page (optional)
+     * @param  string $label Only entries with this label, ignoring case (optional)
+     * @param  string $external_key Only the entry with exactly this external key (optional)
      *
      * @throws \ultracart\v2\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \ultracart\v2\models\SfvbLibraryResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse|\ultracart\v2\models\ErrorResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function searchSfvbLibraryWithHttpInfoRetry($retry , $storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null)
+    public function searchSfvbLibraryWithHttpInfoRetry($retry , $storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null, $label = null, $external_key = null)
     {
         $returnType = '\ultracart\v2\models\SfvbLibraryResponse';
-        $request = $this->searchSfvbLibraryRequest($storefront_oid, $segment, $search, $page_number, $results_per_page);
+        $request = $this->searchSfvbLibraryRequest($storefront_oid, $segment, $search, $page_number, $results_per_page, $label, $external_key);
 
         try {
             $options = $this->createHttpClientOption();
@@ -127568,7 +127604,7 @@ class SfvbApi
 
                     if ($statusCode == 429 && $retry && $retryAfter > 0 && $retryAfter <= $this->config->getMaxRetrySeconds()) {
                         sleep($retryAfter);
-                        return $this->searchSfvbLibraryWithHttpInfoRetry(false ,   $storefront_oid,   $segment,   $search,   $page_number,   $results_per_page);
+                        return $this->searchSfvbLibraryWithHttpInfoRetry(false ,   $storefront_oid,   $segment,   $search,   $page_number,   $results_per_page,   $label,   $external_key);
                     }
                 }
 
@@ -127803,13 +127839,15 @@ class SfvbApi
      * @param  string $search (optional)
      * @param  int $page_number (optional)
      * @param  int $results_per_page (optional)
+     * @param  string $label Only entries with this label, ignoring case (optional)
+     * @param  string $external_key Only the entry with exactly this external key (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function searchSfvbLibraryAsync($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null)
+    public function searchSfvbLibraryAsync($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null, $label = null, $external_key = null)
     {
-        return $this->searchSfvbLibraryAsyncWithHttpInfo($storefront_oid, $segment, $search, $page_number, $results_per_page)
+        return $this->searchSfvbLibraryAsyncWithHttpInfo($storefront_oid, $segment, $search, $page_number, $results_per_page, $label, $external_key)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -127827,14 +127865,16 @@ class SfvbApi
      * @param  string $search (optional)
      * @param  int $page_number (optional)
      * @param  int $results_per_page (optional)
+     * @param  string $label Only entries with this label, ignoring case (optional)
+     * @param  string $external_key Only the entry with exactly this external key (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function searchSfvbLibraryAsyncWithHttpInfo($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null)
+    public function searchSfvbLibraryAsyncWithHttpInfo($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null, $label = null, $external_key = null)
     {
         $returnType = '\ultracart\v2\models\SfvbLibraryResponse';
-        $request = $this->searchSfvbLibraryRequest($storefront_oid, $segment, $search, $page_number, $results_per_page);
+        $request = $this->searchSfvbLibraryRequest($storefront_oid, $segment, $search, $page_number, $results_per_page, $label, $external_key);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -127880,11 +127920,13 @@ class SfvbApi
      * @param  string $search (optional)
      * @param  int $page_number (optional)
      * @param  int $results_per_page (optional)
+     * @param  string $label Only entries with this label, ignoring case (optional)
+     * @param  string $external_key Only the entry with exactly this external key (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function searchSfvbLibraryRequest($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null)
+    public function searchSfvbLibraryRequest($storefront_oid, $segment = null, $search = null, $page_number = null, $results_per_page = null, $label = null, $external_key = null)
     {
         // verify the required parameter 'storefront_oid' is set
         if ($storefront_oid === null || (is_array($storefront_oid) && count($storefront_oid) === 0)) {
@@ -127932,6 +127974,24 @@ class SfvbApi
             $results_per_page,
             'results_per_page', // param base name
             'integer', // openApiType
+            '', // style
+            false, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $label,
+            'label', // param base name
+            'string', // openApiType
+            '', // style
+            false, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $external_key,
+            'external_key', // param base name
+            'string', // openApiType
             '', // style
             false, // explode
             false // required

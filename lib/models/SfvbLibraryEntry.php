@@ -62,7 +62,10 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'cjson' => 'string',
         'content_manifest' => '\ultracart\v2\models\SfvbLibraryContentManifest',
         'description' => 'string',
+        'dry_run' => 'bool',
+        'external_key' => 'string',
         'hash_sha256' => 'string',
+        'labels' => 'string[]',
         'last_modified_dts' => 'string',
         'library_oid' => 'int',
         'name' => 'string',
@@ -97,7 +100,10 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'cjson' => null,
         'content_manifest' => null,
         'description' => null,
+        'dry_run' => null,
+        'external_key' => null,
         'hash_sha256' => null,
+        'labels' => null,
         'last_modified_dts' => 'dateTime',
         'library_oid' => 'int32',
         'name' => null,
@@ -151,7 +157,10 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'cjson' => 'cjson',
         'content_manifest' => 'content_manifest',
         'description' => 'description',
+        'dry_run' => 'dry_run',
+        'external_key' => 'external_key',
         'hash_sha256' => 'hash_sha256',
+        'labels' => 'labels',
         'last_modified_dts' => 'last_modified_dts',
         'library_oid' => 'library_oid',
         'name' => 'name',
@@ -184,7 +193,10 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'cjson' => 'setCjson',
         'content_manifest' => 'setContentManifest',
         'description' => 'setDescription',
+        'dry_run' => 'setDryRun',
+        'external_key' => 'setExternalKey',
         'hash_sha256' => 'setHashSha256',
+        'labels' => 'setLabels',
         'last_modified_dts' => 'setLastModifiedDts',
         'library_oid' => 'setLibraryOid',
         'name' => 'setName',
@@ -217,7 +229,10 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         'cjson' => 'getCjson',
         'content_manifest' => 'getContentManifest',
         'description' => 'getDescription',
+        'dry_run' => 'getDryRun',
+        'external_key' => 'getExternalKey',
         'hash_sha256' => 'getHashSha256',
+        'labels' => 'getLabels',
         'last_modified_dts' => 'getLastModifiedDts',
         'library_oid' => 'getLibraryOid',
         'name' => 'getName',
@@ -318,7 +333,10 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['cjson'] = $data['cjson'] ?? null;
         $this->container['content_manifest'] = $data['content_manifest'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
+        $this->container['dry_run'] = $data['dry_run'] ?? null;
+        $this->container['external_key'] = $data['external_key'] ?? null;
         $this->container['hash_sha256'] = $data['hash_sha256'] ?? null;
+        $this->container['labels'] = $data['labels'] ?? null;
         $this->container['last_modified_dts'] = $data['last_modified_dts'] ?? null;
         $this->container['library_oid'] = $data['library_oid'] ?? null;
         $this->container['name'] = $data['name'] ?? null;
@@ -471,6 +489,54 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     /**
+     * Gets dry_run
+     *
+     * @return bool|null
+     */
+    public function getDryRun()
+    {
+        return $this->container['dry_run'];
+    }
+
+    /**
+     * Sets dry_run
+     *
+     * @param bool|null $dry_run True when this was a dry run.  Nothing was saved and library_oid is 0.
+     *
+     * @return self
+     */
+    public function setDryRun($dry_run)
+    {
+        $this->container['dry_run'] = $dry_run;
+
+        return $this;
+    }
+
+    /**
+     * Gets external_key
+     *
+     * @return string|null
+     */
+    public function getExternalKey()
+    {
+        return $this->container['external_key'];
+    }
+
+    /**
+     * Sets external_key
+     *
+     * @param string|null $external_key The owner's key for this entry in another system.  Present only for users on the owner's merchant account.
+     *
+     * @return self
+     */
+    public function setExternalKey($external_key)
+    {
+        $this->container['external_key'] = $external_key;
+
+        return $this;
+    }
+
+    /**
      * Gets hash_sha256
      *
      * @return string|null
@@ -490,6 +556,30 @@ class SfvbLibraryEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setHashSha256($hash_sha256)
     {
         $this->container['hash_sha256'] = $hash_sha256;
+
+        return $this;
+    }
+
+    /**
+     * Gets labels
+     *
+     * @return string[]|null
+     */
+    public function getLabels()
+    {
+        return $this->container['labels'];
+    }
+
+    /**
+     * Sets labels
+     *
+     * @param string[]|null $labels The owner's own labels.  Present only for users on the owner's merchant account.
+     *
+     * @return self
+     */
+    public function setLabels($labels)
+    {
+        $this->container['labels'] = $labels;
 
         return $this;
     }

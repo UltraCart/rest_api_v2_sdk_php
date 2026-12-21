@@ -1001,12 +1001,12 @@ Name | Type | Description  | Notes
 ## `createSfvbLibraryEntry()`
 
 ```php
-createSfvbLibraryEntry($storefront_oid, $library_entry): \ultracart\v2\models\SfvbLibraryEntry
+createSfvbLibraryEntry($storefront_oid, $library_entry, $dry_run): \ultracart\v2\models\SfvbLibraryEntry
 ```
 
 Save a fragment to the library
 
-Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.
+Creates a private draft owned by the calling user.  The fragment is one widget and its children, and it must validate.  Images it references on this storefront are copied into the entry before this returns, so it installs anywhere with its images.  The fragment is scanned; card skimming or obfuscation signals are refused outright.  Nothing other merchants or shoppers see changes, so sfvb_write is enough.  Publish it to share it.  An optional screenshot takes a staged PNG key, exactly as the library screenshot endpoint does; a refused screenshot refuses the whole create.  dry_run runs every check and returns the entry that would be saved with a 200, without saving or copying anything.
 
 
 ### Example
@@ -1021,6 +1021,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **storefront_oid** | **int**|  |
  **library_entry** | [**\ultracart\v2\models\SfvbLibraryEntryRequest**](../Model/SfvbLibraryEntryRequest.md)| The entry |
+ **dry_run** | **bool**|  | [optional]
 
 ### Return type
 
@@ -8421,12 +8422,12 @@ This endpoint does not need any parameter.
 ## `insertSfvbPage()`
 
 ```php
-insertSfvbPage($storefront_oid, $page_create_request): \ultracart\v2\models\SfvbPageResponse
+insertSfvbPage($storefront_oid, $page_create_request, $dry_run): \ultracart\v2\models\SfvbPageResponse
 ```
 
 Create a page
 
-Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.
+Creates the page and its folder, the way the store admin's add page does.  The parent page must already exist, and the last part of the path may only contain letters, digits, hyphens and underscores - it is refused, not cleaned.  A path that already has a page is refused with a 409 and the code sfvb.page_exists.  Without a group_template the page inherits its parent's templates, or catalog_group.vm directly under the root.  Set attributes and images afterwards with the page attribute and image endpoints, and push the body to the page folder.  Always needs sfvb_publish, because the page is live as soon as it exists.  Deleting, moving and renaming pages stay in the store admin.  dry_run runs every check and returns the page that would be created with a 200, without creating it.
 
 
 ### Example
@@ -8441,6 +8442,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **storefront_oid** | **int**|  |
  **page_create_request** | [**\ultracart\v2\models\SfvbPageCreateRequest**](../Model/SfvbPageCreateRequest.md)| The page to create |
+ **dry_run** | **bool**|  | [optional]
 
 ### Return type
 
@@ -11811,12 +11813,12 @@ Name | Type | Description  | Notes
 ## `searchSfvbLibrary()`
 
 ```php
-searchSfvbLibrary($storefront_oid, $segment, $search, $page_number, $results_per_page): \ultracart\v2\models\SfvbLibraryResponse
+searchSfvbLibrary($storefront_oid, $segment, $search, $page_number, $results_per_page, $label, $external_key): \ultracart\v2\models\SfvbLibraryResponse
 ```
 
 Search the element library
 
-Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  Results follow the same rules as reading one entry, so others see published revisions only.
+Known-good CJSON fragments a human already built out of real elements.  This is what a lint warning about a monolithic html element should point at - a warning that names a fragment solving the same problem is an instruction, where a warning on its own is only criticism.  Results are terse; fetch a single entry for its CJSON.  Narrow with a query parameter named after a facet, such as facet_purpose, whose value is the facet name, a colon and one of its options.  Besides element type and author, the facets include purpose, section, industry and style from library/taxonomy, and the search text matches those tags too.  label and external_key narrow to entries on your own merchant account carrying that label or key.  Results follow the same rules as reading one entry, so others see published revisions only.
 
 
 ### Example
@@ -11834,6 +11836,8 @@ Name | Type | Description  | Notes
  **search** | **string**|  | [optional]
  **page_number** | **int**|  | [optional]
  **results_per_page** | **int**|  | [optional]
+ **label** | **string**| Only entries with this label, ignoring case | [optional]
+ **external_key** | **string**| Only the entry with exactly this external key | [optional]
 
 ### Return type
 

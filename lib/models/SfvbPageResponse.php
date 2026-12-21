@@ -62,6 +62,7 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'blog_post_template' => 'string',
         'catalog_group_oid' => 'int',
         'description' => 'string',
+        'dry_run' => 'bool',
         'exclude_from_sitemap' => 'bool',
         'group_template' => 'string',
         'item_template' => 'string',
@@ -92,6 +93,7 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'blog_post_template' => null,
         'catalog_group_oid' => 'int32',
         'description' => null,
+        'dry_run' => null,
         'exclude_from_sitemap' => null,
         'group_template' => null,
         'item_template' => null,
@@ -141,6 +143,7 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'blog_post_template' => 'blog_post_template',
         'catalog_group_oid' => 'catalog_group_oid',
         'description' => 'description',
+        'dry_run' => 'dry_run',
         'exclude_from_sitemap' => 'exclude_from_sitemap',
         'group_template' => 'group_template',
         'item_template' => 'item_template',
@@ -169,6 +172,7 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'blog_post_template' => 'setBlogPostTemplate',
         'catalog_group_oid' => 'setCatalogGroupOid',
         'description' => 'setDescription',
+        'dry_run' => 'setDryRun',
         'exclude_from_sitemap' => 'setExcludeFromSitemap',
         'group_template' => 'setGroupTemplate',
         'item_template' => 'setItemTemplate',
@@ -197,6 +201,7 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'blog_post_template' => 'getBlogPostTemplate',
         'catalog_group_oid' => 'getCatalogGroupOid',
         'description' => 'getDescription',
+        'dry_run' => 'getDryRun',
         'exclude_from_sitemap' => 'getExcludeFromSitemap',
         'group_template' => 'getGroupTemplate',
         'item_template' => 'getItemTemplate',
@@ -276,6 +281,7 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->container['blog_post_template'] = $data['blog_post_template'] ?? null;
         $this->container['catalog_group_oid'] = $data['catalog_group_oid'] ?? null;
         $this->container['description'] = $data['description'] ?? null;
+        $this->container['dry_run'] = $data['dry_run'] ?? null;
         $this->container['exclude_from_sitemap'] = $data['exclude_from_sitemap'] ?? null;
         $this->container['group_template'] = $data['group_template'] ?? null;
         $this->container['item_template'] = $data['item_template'] ?? null;
@@ -410,6 +416,30 @@ class SfvbPageResponse implements ModelInterface, ArrayAccess, \JsonSerializable
     public function setDescription($description)
     {
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets dry_run
+     *
+     * @return bool|null
+     */
+    public function getDryRun()
+    {
+        return $this->container['dry_run'];
+    }
+
+    /**
+     * Sets dry_run
+     *
+     * @param bool|null $dry_run True when this was a dry run of a page create.  Nothing was created and catalog_group_oid is 0.
+     *
+     * @return self
+     */
+    public function setDryRun($dry_run)
+    {
+        $this->container['dry_run'] = $dry_run;
 
         return $this;
     }
