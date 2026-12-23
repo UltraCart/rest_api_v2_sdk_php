@@ -66,8 +66,11 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
         'hash_sha256' => 'string',
         'lookback_days' => 'int',
         'mode' => 'string',
+        'navigation_sources' => 'string[]',
         'originator_percent' => 'float',
+        'paid_mediums' => 'string[]',
         'platforms' => '\ultracart\v2\models\SfvbSmartAttributionPlatform[]',
+        'recognized_sources' => '\ultracart\v2\models\SfvbSmartAttributionRecognizedSource[]',
         'storefront_oid' => 'int'
     ];
 
@@ -87,8 +90,11 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
         'hash_sha256' => null,
         'lookback_days' => 'int32',
         'mode' => null,
+        'navigation_sources' => null,
         'originator_percent' => null,
+        'paid_mediums' => null,
         'platforms' => null,
+        'recognized_sources' => null,
         'storefront_oid' => 'int32'
     ];
 
@@ -127,8 +133,11 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
         'hash_sha256' => 'hash_sha256',
         'lookback_days' => 'lookback_days',
         'mode' => 'mode',
+        'navigation_sources' => 'navigation_sources',
         'originator_percent' => 'originator_percent',
+        'paid_mediums' => 'paid_mediums',
         'platforms' => 'platforms',
+        'recognized_sources' => 'recognized_sources',
         'storefront_oid' => 'storefront_oid'
     ];
 
@@ -146,8 +155,11 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
         'hash_sha256' => 'setHashSha256',
         'lookback_days' => 'setLookbackDays',
         'mode' => 'setMode',
+        'navigation_sources' => 'setNavigationSources',
         'originator_percent' => 'setOriginatorPercent',
+        'paid_mediums' => 'setPaidMediums',
         'platforms' => 'setPlatforms',
+        'recognized_sources' => 'setRecognizedSources',
         'storefront_oid' => 'setStorefrontOid'
     ];
 
@@ -165,8 +177,11 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
         'hash_sha256' => 'getHashSha256',
         'lookback_days' => 'getLookbackDays',
         'mode' => 'getMode',
+        'navigation_sources' => 'getNavigationSources',
         'originator_percent' => 'getOriginatorPercent',
+        'paid_mediums' => 'getPaidMediums',
         'platforms' => 'getPlatforms',
+        'recognized_sources' => 'getRecognizedSources',
         'storefront_oid' => 'getStorefrontOid'
     ];
 
@@ -235,8 +250,11 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
         $this->container['hash_sha256'] = $data['hash_sha256'] ?? null;
         $this->container['lookback_days'] = $data['lookback_days'] ?? null;
         $this->container['mode'] = $data['mode'] ?? null;
+        $this->container['navigation_sources'] = $data['navigation_sources'] ?? null;
         $this->container['originator_percent'] = $data['originator_percent'] ?? null;
+        $this->container['paid_mediums'] = $data['paid_mediums'] ?? null;
         $this->container['platforms'] = $data['platforms'] ?? null;
+        $this->container['recognized_sources'] = $data['recognized_sources'] ?? null;
         $this->container['storefront_oid'] = $data['storefront_oid'] ?? null;
     }
 
@@ -457,6 +475,30 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets navigation_sources
+     *
+     * @return string[]|null
+     */
+    public function getNavigationSources()
+    {
+        return $this->container['navigation_sources'];
+    }
+
+    /**
+     * Sets navigation_sources
+     *
+     * @param string[]|null $navigation_sources utm_source values treated as navigation within the storefront's own site, which take no credit.
+     *
+     * @return self
+     */
+    public function setNavigationSources($navigation_sources)
+    {
+        $this->container['navigation_sources'] = $navigation_sources;
+
+        return $this;
+    }
+
+    /**
      * Gets originator_percent
      *
      * @return float|null
@@ -481,6 +523,30 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
     }
 
     /**
+     * Gets paid_mediums
+     *
+     * @return string[]|null
+     */
+    public function getPaidMediums()
+    {
+        return $this->container['paid_mediums'];
+    }
+
+    /**
+     * Sets paid_mediums
+     *
+     * @param string[]|null $paid_mediums The utm_medium values that count as paid for a recognized source with needs_paid_medium.
+     *
+     * @return self
+     */
+    public function setPaidMediums($paid_mediums)
+    {
+        $this->container['paid_mediums'] = $paid_mediums;
+
+        return $this;
+    }
+
+    /**
      * Gets platforms
      *
      * @return \ultracart\v2\models\SfvbSmartAttributionPlatform[]|null
@@ -500,6 +566,30 @@ class SfvbSmartAttribution implements ModelInterface, ArrayAccess, \JsonSerializ
     public function setPlatforms($platforms)
     {
         $this->container['platforms'] = $platforms;
+
+        return $this;
+    }
+
+    /**
+     * Gets recognized_sources
+     *
+     * @return \ultracart\v2\models\SfvbSmartAttributionRecognizedSource[]|null
+     */
+    public function getRecognizedSources()
+    {
+        return $this->container['recognized_sources'];
+    }
+
+    /**
+     * Sets recognized_sources
+     *
+     * @param \ultracart\v2\models\SfvbSmartAttributionRecognizedSource[]|null $recognized_sources Every click Smart Attribution recognizes on its own, in the order it checks them.  Click identifiers come first, then sources that need a paid medium, then the rest.  A click none of them match is credited by a platform's utm_sources, or counts as organic.
+     *
+     * @return self
+     */
+    public function setRecognizedSources($recognized_sources)
+    {
+        $this->container['recognized_sources'] = $recognized_sources;
 
         return $this;
     }

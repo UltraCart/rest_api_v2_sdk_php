@@ -1363,6 +1363,7 @@ docs/Model/SfvbSitemapFile.md
 docs/Model/SfvbSitemapsResponse.md
 docs/Model/SfvbSmartAttribution.md
 docs/Model/SfvbSmartAttributionPlatform.md
+docs/Model/SfvbSmartAttributionRecognizedSource.md
 docs/Model/SfvbSmartAttributionRequest.md
 docs/Model/SfvbStepCounts.md
 docs/Model/SfvbStepDispatchLog.md
@@ -2904,6 +2905,7 @@ lib/models/SfvbSitemapFile.php
 lib/models/SfvbSitemapsResponse.php
 lib/models/SfvbSmartAttribution.php
 lib/models/SfvbSmartAttributionPlatform.php
+lib/models/SfvbSmartAttributionRecognizedSource.php
 lib/models/SfvbSmartAttributionRequest.php
 lib/models/SfvbStepCounts.php
 lib/models/SfvbStepDispatchLog.php

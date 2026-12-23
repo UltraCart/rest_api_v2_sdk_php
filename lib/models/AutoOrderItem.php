@@ -923,7 +923,7 @@ class AutoOrderItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets no_order_after_dts
      *
-     * @param string|null $no_order_after_dts Date/time after which no additional rebills of this item should occur
+     * @param string|null $no_order_after_dts Date/time after which no additional rebills of this item should occur.  A future value means the item is scheduled to end; a value now or in the past means it has ended (calculated_next_shipment_dts is then null).  On update this field is always written from the request, so send the current value back to keep it, or null to withdraw a scheduled cancellation (fires auto_order_item_reactivate).
      *
      * @return self
      */
@@ -1187,7 +1187,7 @@ class AutoOrderItem implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets remaining_repeat_count
      *
-     * @param int|null $remaining_repeat_count The number of rebills remaining before this item is complete
+     * @param int|null $remaining_repeat_count Legacy field.  Rebills no longer stop when this reaches zero.  To end an item after a number of rebills, set no_order_after_dts to a time after the last rebill you want (see future_schedules).
      *
      * @return self
      */

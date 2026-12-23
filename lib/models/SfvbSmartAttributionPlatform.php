@@ -66,7 +66,8 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
         'non_participant_percent' => 'float',
         'originator_percent' => 'float',
         'platform_type' => 'string',
-        'platform_type_override' => 'bool'
+        'platform_type_override' => 'bool',
+        'utm_sources' => 'string'
     ];
 
     /**
@@ -85,7 +86,8 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
         'non_participant_percent' => null,
         'originator_percent' => null,
         'platform_type' => null,
-        'platform_type_override' => null
+        'platform_type_override' => null,
+        'utm_sources' => null
     ];
 
     /**
@@ -123,7 +125,8 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
         'non_participant_percent' => 'non_participant_percent',
         'originator_percent' => 'originator_percent',
         'platform_type' => 'platform_type',
-        'platform_type_override' => 'platform_type_override'
+        'platform_type_override' => 'platform_type_override',
+        'utm_sources' => 'utm_sources'
     ];
 
     /**
@@ -140,7 +143,8 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
         'non_participant_percent' => 'setNonParticipantPercent',
         'originator_percent' => 'setOriginatorPercent',
         'platform_type' => 'setPlatformType',
-        'platform_type_override' => 'setPlatformTypeOverride'
+        'platform_type_override' => 'setPlatformTypeOverride',
+        'utm_sources' => 'setUtmSources'
     ];
 
     /**
@@ -157,7 +161,8 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
         'non_participant_percent' => 'getNonParticipantPercent',
         'originator_percent' => 'getOriginatorPercent',
         'platform_type' => 'getPlatformType',
-        'platform_type_override' => 'getPlatformTypeOverride'
+        'platform_type_override' => 'getPlatformTypeOverride',
+        'utm_sources' => 'getUtmSources'
     ];
 
     /**
@@ -226,6 +231,7 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
         $this->container['originator_percent'] = $data['originator_percent'] ?? null;
         $this->container['platform_type'] = $data['platform_type'] ?? null;
         $this->container['platform_type_override'] = $data['platform_type_override'] ?? null;
+        $this->container['utm_sources'] = $data['utm_sources'] ?? null;
     }
 
     /**
@@ -361,7 +367,7 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
     /**
      * Sets integration_name
      *
-     * @param string|null $integration_name The platform, as Smart Attribution names it, up to 50 characters.
+     * @param string|null $integration_name The platform, as Smart Attribution names it, up to 50 characters.  A name of your own, with no integration_id, makes a custom platform, credited through its utm_sources.
      *
      * @return self
      */
@@ -464,6 +470,30 @@ class SfvbSmartAttributionPlatform implements ModelInterface, ArrayAccess, \Json
     public function setPlatformTypeOverride($platform_type_override)
     {
         $this->container['platform_type_override'] = $platform_type_override;
+
+        return $this;
+    }
+
+    /**
+     * Gets utm_sources
+     *
+     * @return string|null
+     */
+    public function getUtmSources()
+    {
+        return $this->container['utm_sources'];
+    }
+
+    /**
+     * Sets utm_sources
+     *
+     * @param string|null $utm_sources Comma separated utm_source values, or utm_source/utm_medium pairs, credited to this platform when nothing in recognized_sources matches the click.  Each part is 1 to 64 characters of a-z, 0-9 and . _ ~ + -; at most 50 entries on a platform and 200 on the storefront.  Not allowed on affiliate network pixel or excluded platforms.  On a write, left out keeps what is stored for the same platform; an empty string clears it.
+     *
+     * @return self
+     */
+    public function setUtmSources($utm_sources)
+    {
+        $this->container['utm_sources'] = $utm_sources;
 
         return $this;
     }

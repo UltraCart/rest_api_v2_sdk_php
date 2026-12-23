@@ -585,7 +585,7 @@ class ItemAutoOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets auto_order_downgrade_items
      *
-     * @param string[]|null $auto_order_downgrade_items List of downgrade items presented to customer service representatives
+     * @param string[]|null $auto_order_downgrade_items List of downgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
      *
      * @return self
      */
@@ -753,7 +753,7 @@ class ItemAutoOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets auto_order_upgrade_items
      *
-     * @param string[]|null $auto_order_upgrade_items List of upgrade items presented to customer service representatives
+     * @param string[]|null $auto_order_upgrade_items List of upgrade items presented to customer service representatives, and to customers in My Account when the merchant allows customers to change subscription items
      *
      * @return self
      */
