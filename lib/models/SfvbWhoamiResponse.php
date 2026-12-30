@@ -61,10 +61,12 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'acting_as_user' => 'bool',
         'application_name' => 'string',
         'authentication_type' => 'string',
+        'can_edit_coupons' => 'bool',
         'can_edit_items' => 'bool',
         'can_publish' => 'bool',
         'can_publish_public' => 'bool',
         'can_read' => 'bool',
+        'can_read_coupons' => 'bool',
         'can_read_items' => 'bool',
         'can_write' => 'bool',
         'cli_access' => '\ultracart\v2\models\SfvbCliAccess',
@@ -90,10 +92,12 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'acting_as_user' => null,
         'application_name' => null,
         'authentication_type' => null,
+        'can_edit_coupons' => null,
         'can_edit_items' => null,
         'can_publish' => null,
         'can_publish_public' => null,
         'can_read' => null,
+        'can_read_coupons' => null,
         'can_read_items' => null,
         'can_write' => null,
         'cli_access' => null,
@@ -138,10 +142,12 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'acting_as_user' => 'acting_as_user',
         'application_name' => 'application_name',
         'authentication_type' => 'authentication_type',
+        'can_edit_coupons' => 'can_edit_coupons',
         'can_edit_items' => 'can_edit_items',
         'can_publish' => 'can_publish',
         'can_publish_public' => 'can_publish_public',
         'can_read' => 'can_read',
+        'can_read_coupons' => 'can_read_coupons',
         'can_read_items' => 'can_read_items',
         'can_write' => 'can_write',
         'cli_access' => 'cli_access',
@@ -165,10 +171,12 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'acting_as_user' => 'setActingAsUser',
         'application_name' => 'setApplicationName',
         'authentication_type' => 'setAuthenticationType',
+        'can_edit_coupons' => 'setCanEditCoupons',
         'can_edit_items' => 'setCanEditItems',
         'can_publish' => 'setCanPublish',
         'can_publish_public' => 'setCanPublishPublic',
         'can_read' => 'setCanRead',
+        'can_read_coupons' => 'setCanReadCoupons',
         'can_read_items' => 'setCanReadItems',
         'can_write' => 'setCanWrite',
         'cli_access' => 'setCliAccess',
@@ -192,10 +200,12 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         'acting_as_user' => 'getActingAsUser',
         'application_name' => 'getApplicationName',
         'authentication_type' => 'getAuthenticationType',
+        'can_edit_coupons' => 'getCanEditCoupons',
         'can_edit_items' => 'getCanEditItems',
         'can_publish' => 'getCanPublish',
         'can_publish_public' => 'getCanPublishPublic',
         'can_read' => 'getCanRead',
+        'can_read_coupons' => 'getCanReadCoupons',
         'can_read_items' => 'getCanReadItems',
         'can_write' => 'getCanWrite',
         'cli_access' => 'getCliAccess',
@@ -270,10 +280,12 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['acting_as_user'] = $data['acting_as_user'] ?? null;
         $this->container['application_name'] = $data['application_name'] ?? null;
         $this->container['authentication_type'] = $data['authentication_type'] ?? null;
+        $this->container['can_edit_coupons'] = $data['can_edit_coupons'] ?? null;
         $this->container['can_edit_items'] = $data['can_edit_items'] ?? null;
         $this->container['can_publish'] = $data['can_publish'] ?? null;
         $this->container['can_publish_public'] = $data['can_publish_public'] ?? null;
         $this->container['can_read'] = $data['can_read'] ?? null;
+        $this->container['can_read_coupons'] = $data['can_read_coupons'] ?? null;
         $this->container['can_read_items'] = $data['can_read_items'] ?? null;
         $this->container['can_write'] = $data['can_write'] ?? null;
         $this->container['cli_access'] = $data['cli_access'] ?? null;
@@ -385,6 +397,30 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets can_edit_coupons
+     *
+     * @return bool|null
+     */
+    public function getCanEditCoupons()
+    {
+        return $this->container['can_edit_coupons'];
+    }
+
+    /**
+     * Sets can_edit_coupons
+     *
+     * @param bool|null $can_edit_coupons True when this token may change coupons, each change with an approval.  Needs can_write, and the UltraCart user behind the token must hold Edit Users or Manage Marketing.  A token with no user is judged on its scopes alone.
+     *
+     * @return self
+     */
+    public function setCanEditCoupons($can_edit_coupons)
+    {
+        $this->container['can_edit_coupons'] = $can_edit_coupons;
+
+        return $this;
+    }
+
+    /**
      * Gets can_edit_items
      *
      * @return bool|null
@@ -476,6 +512,30 @@ class SfvbWhoamiResponse implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setCanRead($can_read)
     {
         $this->container['can_read'] = $can_read;
+
+        return $this;
+    }
+
+    /**
+     * Gets can_read_coupons
+     *
+     * @return bool|null
+     */
+    public function getCanReadCoupons()
+    {
+        return $this->container['can_read_coupons'];
+    }
+
+    /**
+     * Sets can_read_coupons
+     *
+     * @param bool|null $can_read_coupons True when this token may read coupons.  Needs can_read, and the UltraCart user behind the token must hold Edit Users or Manage Marketing, as the coupon pages require.  A token with no user is judged on its scopes alone.
+     *
+     * @return self
+     */
+    public function setCanReadCoupons($can_read_coupons)
+    {
+        $this->container['can_read_coupons'] = $can_read_coupons;
 
         return $this;
     }

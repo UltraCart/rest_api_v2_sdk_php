@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.279"
+    "ultracart/rest_api_v2_sdk_php": "4.1.280"
   }
 }
 ```
@@ -521,6 +521,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**deleteSfvbCommsFolder**](docs/Api/SfvbApi.md#deletesfvbcommsfolder) | **DELETE** /sfvb/storefronts/{storefront_oid}/list_segment_folders/{folder_uuid} | Delete a list and segment folder
 *SfvbApi* | [**deleteSfvbCommsSendingDomain**](docs/Api/SfvbApi.md#deletesfvbcommssendingdomain) | **DELETE** /sfvb/comms/sending_domains/{domain} | Remove a sending domain
 *SfvbApi* | [**deleteSfvbCommsTwilioAccount**](docs/Api/SfvbApi.md#deletesfvbcommstwilioaccount) | **DELETE** /sfvb/comms/twilio_account | Remove the Twilio account
+*SfvbApi* | [**deleteSfvbCoupon**](docs/Api/SfvbApi.md#deletesfvbcoupon) | **DELETE** /sfvb/coupons/{coupon_oid} | Delete a coupon
 *SfvbApi* | [**deleteSfvbFile**](docs/Api/SfvbApi.md#deletesfvbfile) | **DELETE** /sfvb/storefronts/{storefront_oid}/files | Delete a storefront file
 *SfvbApi* | [**deleteSfvbItemAttribute**](docs/Api/SfvbApi.md#deletesfvbitemattribute) | **DELETE** /sfvb/storefronts/{storefront_oid}/items/attributes | Delete an attribute from an item
 *SfvbApi* | [**deleteSfvbItemMultimedia**](docs/Api/SfvbApi.md#deletesfvbitemmultimedia) | **DELETE** /sfvb/storefronts/{storefront_oid}/items/multimedia | Detach an image from an item
@@ -541,6 +542,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**disableSfvbUpsellPath**](docs/Api/SfvbApi.md#disablesfvbupsellpath) | **POST** /sfvb/storefronts/{storefront_oid}/upsell_paths/{upsell_path_oid}/disable | Disable an upsell path
 *SfvbApi* | [**downloadSfvbFile**](docs/Api/SfvbApi.md#downloadsfvbfile) | **GET** /sfvb/storefronts/{storefront_oid}/files/download | Read a storefront file&#39;s raw bytes
 *SfvbApi* | [**dryRunSfvbBlogPostTranslationBatch**](docs/Api/SfvbApi.md#dryrunsfvbblogposttranslationbatch) | **POST** /sfvb/storefronts/{storefront_oid}/blog_posts/translations/batch/dry_run | Check hand translations across many blog posts without storing them
+*SfvbApi* | [**dryRunSfvbCouponItemBatch**](docs/Api/SfvbApi.md#dryrunsfvbcouponitembatch) | **POST** /sfvb/coupons/item_batch/dry_run | Check item changes across coupons without writing them
 *SfvbApi* | [**dryRunSfvbItemAttributeBatch**](docs/Api/SfvbApi.md#dryrunsfvbitemattributebatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/attributes/batch/dry_run | Check attribute changes across many items without writing them
 *SfvbApi* | [**dryRunSfvbItemDefaultPage**](docs/Api/SfvbApi.md#dryrunsfvbitemdefaultpage) | **POST** /sfvb/storefronts/{storefront_oid}/items/default_page/dry_run | Check moving items&#39; default (canonical) pages
 *SfvbApi* | [**dryRunSfvbItemTranslationBatch**](docs/Api/SfvbApi.md#dryrunsfvbitemtranslationbatch) | **POST** /sfvb/storefronts/{storefront_oid}/items/translations/batch/dry_run | Check hand translations across many items without storing them
@@ -595,6 +597,10 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**getSfvbCommsUnreferenced**](docs/Api/SfvbApi.md#getsfvbcommsunreferenced) | **GET** /sfvb/storefronts/{storefront_oid}/comms/unreferenced | List the emails and postcards on a storefront that no step names
 *SfvbApi* | [**getSfvbContainer**](docs/Api/SfvbApi.md#getsfvbcontainer) | **GET** /sfvb/storefronts/{storefront_oid}/containers/{owner_type}/{owner_object_id} | Read a container stored outside the file system
 *SfvbApi* | [**getSfvbContainerVersion**](docs/Api/SfvbApi.md#getsfvbcontainerversion) | **GET** /sfvb/storefronts/{storefront_oid}/container_versions/{container_history_oid} | Read the CJSON stored in one container history entry
+*SfvbApi* | [**getSfvbCoupon**](docs/Api/SfvbApi.md#getsfvbcoupon) | **GET** /sfvb/coupons/{coupon_oid} | Read a coupon
+*SfvbApi* | [**getSfvbCouponByCode**](docs/Api/SfvbApi.md#getsfvbcouponbycode) | **GET** /sfvb/coupons/by_code/{merchant_code} | Read a coupon by its code
+*SfvbApi* | [**getSfvbCouponHistory**](docs/Api/SfvbApi.md#getsfvbcouponhistory) | **GET** /sfvb/coupons/{coupon_oid}/history | Read a coupon&#39;s changes
+*SfvbApi* | [**getSfvbCoupons**](docs/Api/SfvbApi.md#getsfvbcoupons) | **GET** /sfvb/coupons | List coupons
 *SfvbApi* | [**getSfvbDocsGap**](docs/Api/SfvbApi.md#getsfvbdocsgap) | **GET** /sfvb/docs/gaps/{report_id} | Get a documentation-gap report&#39;s status
 *SfvbApi* | [**getSfvbElement**](docs/Api/SfvbApi.md#getsfvbelement) | **GET** /sfvb/elements/{element_type} | Configuration schema and field card for one element type
 *SfvbApi* | [**getSfvbEmail**](docs/Api/SfvbApi.md#getsfvbemail) | **GET** /sfvb/storefronts/{storefront_oid}/emails/{email_uuid} | Get a flow or campaign email&#39;s subject and preview text
@@ -686,6 +692,7 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**insertSfvbCommsSegment**](docs/Api/SfvbApi.md#insertsfvbcommssegment) | **POST** /sfvb/storefronts/{storefront_oid}/segments | Create a segment
 *SfvbApi* | [**insertSfvbCommsSendingDomain**](docs/Api/SfvbApi.md#insertsfvbcommssendingdomain) | **POST** /sfvb/comms/sending_domains | Add a sending domain
 *SfvbApi* | [**insertSfvbCommsTwilioAccount**](docs/Api/SfvbApi.md#insertsfvbcommstwilioaccount) | **POST** /sfvb/comms/twilio_account | Connect the Twilio account
+*SfvbApi* | [**insertSfvbCoupon**](docs/Api/SfvbApi.md#insertsfvbcoupon) | **POST** /sfvb/coupons | Create a coupon
 *SfvbApi* | [**insertSfvbDocsGap**](docs/Api/SfvbApi.md#insertsfvbdocsgap) | **POST** /sfvb/docs/gaps | Send UltraCart a documentation-gap report
 *SfvbApi* | [**insertSfvbItemChild**](docs/Api/SfvbApi.md#insertsfvbitemchild) | **POST** /sfvb/storefronts/{storefront_oid}/items/children | Create a child item for a parent&#39;s variations
 *SfvbApi* | [**insertSfvbLocation**](docs/Api/SfvbApi.md#insertsfvblocation) | **POST** /sfvb/location | Add the caller&#39;s address to this StoreFront CLI sign-in
@@ -794,6 +801,8 @@ Class | Method | HTTP request | Description
 *SfvbApi* | [**updateSfvbCommsSendingDomain**](docs/Api/SfvbApi.md#updatesfvbcommssendingdomain) | **PUT** /sfvb/comms/sending_domains/{domain} | Update a sending domain
 *SfvbApi* | [**updateSfvbCommsSettings**](docs/Api/SfvbApi.md#updatesfvbcommssettings) | **PUT** /sfvb/storefronts/{storefront_oid}/comms/settings | Change a storefront&#39;s communications settings
 *SfvbApi* | [**updateSfvbCommsTwilioAccount**](docs/Api/SfvbApi.md#updatesfvbcommstwilioaccount) | **PUT** /sfvb/comms/twilio_account | Update the Twilio account
+*SfvbApi* | [**updateSfvbCoupon**](docs/Api/SfvbApi.md#updatesfvbcoupon) | **PUT** /sfvb/coupons/{coupon_oid} | Change a coupon
+*SfvbApi* | [**updateSfvbCouponItemBatch**](docs/Api/SfvbApi.md#updatesfvbcouponitembatch) | **POST** /sfvb/coupons/item_batch | Change items across coupons in one call
 *SfvbApi* | [**updateSfvbEmail**](docs/Api/SfvbApi.md#updatesfvbemail) | **PUT** /sfvb/storefronts/{storefront_oid}/emails/{email_uuid} | Change a flow or campaign email&#39;s subject or preview text
 *SfvbApi* | [**updateSfvbFlow**](docs/Api/SfvbApi.md#updatesfvbflow) | **PUT** /sfvb/storefronts/{storefront_oid}/flows/{flow_uuid} | Change a flow
 *SfvbApi* | [**updateSfvbFlowStatus**](docs/Api/SfvbApi.md#updatesfvbflowstatus) | **PUT** /sfvb/storefronts/{storefront_oid}/flows/{flow_uuid}/status | Turn a flow on or off
@@ -2157,6 +2166,19 @@ Class | Method | HTTP request | Description
 - [SfvbContentTranslationField](docs/Model/SfvbContentTranslationField.md)
 - [SfvbContentTranslationWriteRequest](docs/Model/SfvbContentTranslationWriteRequest.md)
 - [SfvbContentTranslationsResponse](docs/Model/SfvbContentTranslationsResponse.md)
+- [SfvbCoupon](docs/Model/SfvbCoupon.md)
+- [SfvbCouponHistoryEntry](docs/Model/SfvbCouponHistoryEntry.md)
+- [SfvbCouponHistoryResponse](docs/Model/SfvbCouponHistoryResponse.md)
+- [SfvbCouponItemBatchCouponResult](docs/Model/SfvbCouponItemBatchCouponResult.md)
+- [SfvbCouponItemBatchOperation](docs/Model/SfvbCouponItemBatchOperation.md)
+- [SfvbCouponItemBatchRequest](docs/Model/SfvbCouponItemBatchRequest.md)
+- [SfvbCouponItemBatchResponse](docs/Model/SfvbCouponItemBatchResponse.md)
+- [SfvbCouponItemBatchRow](docs/Model/SfvbCouponItemBatchRow.md)
+- [SfvbCouponItemCheck](docs/Model/SfvbCouponItemCheck.md)
+- [SfvbCouponItemGroup](docs/Model/SfvbCouponItemGroup.md)
+- [SfvbCouponResponse](docs/Model/SfvbCouponResponse.md)
+- [SfvbCouponWrite](docs/Model/SfvbCouponWrite.md)
+- [SfvbCouponsResponse](docs/Model/SfvbCouponsResponse.md)
 - [SfvbDocsGap](docs/Model/SfvbDocsGap.md)
 - [SfvbDocsGapReport](docs/Model/SfvbDocsGapReport.md)
 - [SfvbDocsGapReportGap](docs/Model/SfvbDocsGapReportGap.md)
@@ -2685,6 +2707,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.280 | 12/30/2026 | sfvb internal testing |
 | 4.1.279 | 12/30/2026 | sfvb internal testing |
 | 4.1.278 | 12/23/2026 | sfvb internal testing |
 | 4.1.277 | 12/21/2026 | sfvb internal testing |

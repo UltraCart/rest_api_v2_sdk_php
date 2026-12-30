@@ -64,6 +64,8 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_settings' => '\ultracart\v2\models\SfvbCommsSettingsUpdateRequest',
         'content' => 'string',
         'content_translation_rows' => '\ultracart\v2\models\SfvbContentTranslationBatchRow[]',
+        'coupon_item_batch' => '\ultracart\v2\models\SfvbCouponItemBatchRequest',
+        'coupon_write' => '\ultracart\v2\models\SfvbCouponWrite',
         'delegate_email' => 'string',
         'experiment_start' => '\ultracart\v2\models\SfvbExperimentStartRequest',
         'flow_backfill' => '\ultracart\v2\models\SfvbFlowBackfillRequest',
@@ -99,6 +101,8 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_settings' => null,
         'content' => null,
         'content_translation_rows' => null,
+        'coupon_item_batch' => null,
+        'coupon_write' => null,
         'delegate_email' => null,
         'experiment_start' => null,
         'flow_backfill' => null,
@@ -153,6 +157,8 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_settings' => 'comms_settings',
         'content' => 'content',
         'content_translation_rows' => 'content_translation_rows',
+        'coupon_item_batch' => 'coupon_item_batch',
+        'coupon_write' => 'coupon_write',
         'delegate_email' => 'delegate_email',
         'experiment_start' => 'experiment_start',
         'flow_backfill' => 'flow_backfill',
@@ -186,6 +192,8 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_settings' => 'setCommsSettings',
         'content' => 'setContent',
         'content_translation_rows' => 'setContentTranslationRows',
+        'coupon_item_batch' => 'setCouponItemBatch',
+        'coupon_write' => 'setCouponWrite',
         'delegate_email' => 'setDelegateEmail',
         'experiment_start' => 'setExperimentStart',
         'flow_backfill' => 'setFlowBackfill',
@@ -219,6 +227,8 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         'comms_settings' => 'getCommsSettings',
         'content' => 'getContent',
         'content_translation_rows' => 'getContentTranslationRows',
+        'coupon_item_batch' => 'getCouponItemBatch',
+        'coupon_write' => 'getCouponWrite',
         'delegate_email' => 'getDelegateEmail',
         'experiment_start' => 'getExperimentStart',
         'flow_backfill' => 'getFlowBackfill',
@@ -319,6 +329,10 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public const ACTION_CLI_LOCATION = 'cli.location';
     public const ACTION_CONTENT_TRANSLATION_BATCH = 'content.translation_batch';
     public const ACTION_ORDER_PII_READ = 'order.pii_read';
+    public const ACTION_COUPON_CREATE = 'coupon.create';
+    public const ACTION_COUPON_UPDATE = 'coupon.update';
+    public const ACTION_COUPON_DELETE = 'coupon.delete';
+    public const ACTION_COUPON_ITEM_BATCH = 'coupon.item_batch';
 
     /**
      * Gets allowable values of the enum
@@ -366,6 +380,10 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
             self::ACTION_CLI_LOCATION,
             self::ACTION_CONTENT_TRANSLATION_BATCH,
             self::ACTION_ORDER_PII_READ,
+            self::ACTION_COUPON_CREATE,
+            self::ACTION_COUPON_UPDATE,
+            self::ACTION_COUPON_DELETE,
+            self::ACTION_COUPON_ITEM_BATCH,
         ];
     }
 
@@ -390,6 +408,8 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
         $this->container['comms_settings'] = $data['comms_settings'] ?? null;
         $this->container['content'] = $data['content'] ?? null;
         $this->container['content_translation_rows'] = $data['content_translation_rows'] ?? null;
+        $this->container['coupon_item_batch'] = $data['coupon_item_batch'] ?? null;
+        $this->container['coupon_write'] = $data['coupon_write'] ?? null;
         $this->container['delegate_email'] = $data['delegate_email'] ?? null;
         $this->container['experiment_start'] = $data['experiment_start'] ?? null;
         $this->container['flow_backfill'] = $data['flow_backfill'] ?? null;
@@ -594,6 +614,54 @@ class SfvbApprovalCreateRequest implements ModelInterface, ArrayAccess, \JsonSer
     public function setContentTranslationRows($content_translation_rows)
     {
         $this->container['content_translation_rows'] = $content_translation_rows;
+
+        return $this;
+    }
+
+    /**
+     * Gets coupon_item_batch
+     *
+     * @return \ultracart\v2\models\SfvbCouponItemBatchRequest|null
+     */
+    public function getCouponItemBatch()
+    {
+        return $this->container['coupon_item_batch'];
+    }
+
+    /**
+     * Sets coupon_item_batch
+     *
+     * @param \ultracart\v2\models\SfvbCouponItemBatchRequest|null $coupon_item_batch coupon_item_batch
+     *
+     * @return self
+     */
+    public function setCouponItemBatch($coupon_item_batch)
+    {
+        $this->container['coupon_item_batch'] = $coupon_item_batch;
+
+        return $this;
+    }
+
+    /**
+     * Gets coupon_write
+     *
+     * @return \ultracart\v2\models\SfvbCouponWrite|null
+     */
+    public function getCouponWrite()
+    {
+        return $this->container['coupon_write'];
+    }
+
+    /**
+     * Sets coupon_write
+     *
+     * @param \ultracart\v2\models\SfvbCouponWrite|null $coupon_write coupon_write
+     *
+     * @return self
+     */
+    public function setCouponWrite($coupon_write)
+    {
+        $this->container['coupon_write'] = $coupon_write;
 
         return $this;
     }

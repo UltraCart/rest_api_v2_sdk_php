@@ -64,11 +64,14 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'blog_post_oid' => 'int',
         'branch_step_uuid' => 'string',
         'content_sha256' => 'string',
+        'coupon_count' => 'int',
+        'coupon_oid' => 'int',
         'domain' => 'string',
         'esp_twilio_uuid' => 'string',
         'experiment_oid' => 'int',
         'ip' => 'string',
         'item_count' => 'int',
+        'merchant_code_prefix' => 'string',
         'merchant_item_oid' => 'int',
         'new_path' => 'string',
         'order_ids' => 'string[]',
@@ -105,11 +108,14 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'blog_post_oid' => 'int32',
         'branch_step_uuid' => null,
         'content_sha256' => null,
+        'coupon_count' => 'int32',
+        'coupon_oid' => 'int32',
         'domain' => null,
         'esp_twilio_uuid' => null,
         'experiment_oid' => 'int32',
         'ip' => null,
         'item_count' => 'int32',
+        'merchant_code_prefix' => null,
         'merchant_item_oid' => 'int32',
         'new_path' => null,
         'order_ids' => null,
@@ -165,11 +171,14 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'blog_post_oid' => 'blog_post_oid',
         'branch_step_uuid' => 'branch_step_uuid',
         'content_sha256' => 'content_sha256',
+        'coupon_count' => 'coupon_count',
+        'coupon_oid' => 'coupon_oid',
         'domain' => 'domain',
         'esp_twilio_uuid' => 'esp_twilio_uuid',
         'experiment_oid' => 'experiment_oid',
         'ip' => 'ip',
         'item_count' => 'item_count',
+        'merchant_code_prefix' => 'merchant_code_prefix',
         'merchant_item_oid' => 'merchant_item_oid',
         'new_path' => 'new_path',
         'order_ids' => 'order_ids',
@@ -204,11 +213,14 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'blog_post_oid' => 'setBlogPostOid',
         'branch_step_uuid' => 'setBranchStepUuid',
         'content_sha256' => 'setContentSha256',
+        'coupon_count' => 'setCouponCount',
+        'coupon_oid' => 'setCouponOid',
         'domain' => 'setDomain',
         'esp_twilio_uuid' => 'setEspTwilioUuid',
         'experiment_oid' => 'setExperimentOid',
         'ip' => 'setIp',
         'item_count' => 'setItemCount',
+        'merchant_code_prefix' => 'setMerchantCodePrefix',
         'merchant_item_oid' => 'setMerchantItemOid',
         'new_path' => 'setNewPath',
         'order_ids' => 'setOrderIds',
@@ -243,11 +255,14 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         'blog_post_oid' => 'getBlogPostOid',
         'branch_step_uuid' => 'getBranchStepUuid',
         'content_sha256' => 'getContentSha256',
+        'coupon_count' => 'getCouponCount',
+        'coupon_oid' => 'getCouponOid',
         'domain' => 'getDomain',
         'esp_twilio_uuid' => 'getEspTwilioUuid',
         'experiment_oid' => 'getExperimentOid',
         'ip' => 'getIp',
         'item_count' => 'getItemCount',
+        'merchant_code_prefix' => 'getMerchantCodePrefix',
         'merchant_item_oid' => 'getMerchantItemOid',
         'new_path' => 'getNewPath',
         'order_ids' => 'getOrderIds',
@@ -348,11 +363,14 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
         $this->container['blog_post_oid'] = $data['blog_post_oid'] ?? null;
         $this->container['branch_step_uuid'] = $data['branch_step_uuid'] ?? null;
         $this->container['content_sha256'] = $data['content_sha256'] ?? null;
+        $this->container['coupon_count'] = $data['coupon_count'] ?? null;
+        $this->container['coupon_oid'] = $data['coupon_oid'] ?? null;
         $this->container['domain'] = $data['domain'] ?? null;
         $this->container['esp_twilio_uuid'] = $data['esp_twilio_uuid'] ?? null;
         $this->container['experiment_oid'] = $data['experiment_oid'] ?? null;
         $this->container['ip'] = $data['ip'] ?? null;
         $this->container['item_count'] = $data['item_count'] ?? null;
+        $this->container['merchant_code_prefix'] = $data['merchant_code_prefix'] ?? null;
         $this->container['merchant_item_oid'] = $data['merchant_item_oid'] ?? null;
         $this->container['new_path'] = $data['new_path'] ?? null;
         $this->container['order_ids'] = $data['order_ids'] ?? null;
@@ -553,6 +571,54 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
     }
 
     /**
+     * Gets coupon_count
+     *
+     * @return int|null
+     */
+    public function getCouponCount()
+    {
+        return $this->container['coupon_count'];
+    }
+
+    /**
+     * Sets coupon_count
+     *
+     * @param int|null $coupon_count For coupon.item_batch, how many coupons the batch would change when it was requested.  Set by the server.
+     *
+     * @return self
+     */
+    public function setCouponCount($coupon_count)
+    {
+        $this->container['coupon_count'] = $coupon_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets coupon_oid
+     *
+     * @return int|null
+     */
+    public function getCouponOid()
+    {
+        return $this->container['coupon_oid'];
+    }
+
+    /**
+     * Sets coupon_oid
+     *
+     * @param int|null $coupon_oid For coupon.update and coupon.delete, the coupon.
+     *
+     * @return self
+     */
+    public function setCouponOid($coupon_oid)
+    {
+        $this->container['coupon_oid'] = $coupon_oid;
+
+        return $this;
+    }
+
+    /**
      * Gets domain
      *
      * @return string|null
@@ -668,6 +734,30 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
     public function setItemCount($item_count)
     {
         $this->container['item_count'] = $item_count;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_code_prefix
+     *
+     * @return string|null
+     */
+    public function getMerchantCodePrefix()
+    {
+        return $this->container['merchant_code_prefix'];
+    }
+
+    /**
+     * Sets merchant_code_prefix
+     *
+     * @param string|null $merchant_code_prefix For coupon.item_batch, the code prefix of the coupons it changes.  Set by the server.
+     *
+     * @return self
+     */
+    public function setMerchantCodePrefix($merchant_code_prefix)
+    {
+        $this->container['merchant_code_prefix'] = $merchant_code_prefix;
 
         return $this;
     }
@@ -829,7 +919,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets request_sha256
      *
-     * @param string|null $request_sha256 For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store.  Set by the server.  The gated call must send the same.
+     * @param string|null $request_sha256 For experiment.start of a url experiment, the hash of the checked experiment approved, for item.pricing, tracking_provider.change and affiliate_network.change the hash of the change, and for smart_attribution.change the hash of the configuration the change would store, and for coupon.create and coupon.update the hash of the coupon sent.  Set by the server.  The gated call must send the same.
      *
      * @return self
      */
@@ -853,7 +943,7 @@ class SfvbApprovalParams implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets rows_sha256
      *
-     * @param string|null $rows_sha256 For redirect.delete_batch and item.attribute_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
+     * @param string|null $rows_sha256 For redirect.delete_batch, item.attribute_batch and coupon.item_batch, the plan_hash of the exact rows approved.  Set by the server.  The batch must send rows with this hash.
      *
      * @return self
      */
