@@ -19,7 +19,7 @@ To install the bindings via [Composer](https://getcomposer.org/), add the follow
 ```json
 {
   "require": {
-    "ultracart/rest_api_v2_sdk_php": "4.1.278"
+    "ultracart/rest_api_v2_sdk_php": "4.1.279"
   }
 }
 ```
@@ -2685,6 +2685,7 @@ Not every change is committed to every SDK.
 
 | Version | Date | Comments |
 | --: | :-: | --- |
+| 4.1.279 | 12/30/2026 | sfvb internal testing |
 | 4.1.278 | 12/23/2026 | sfvb internal testing |
 | 4.1.277 | 12/21/2026 | sfvb internal testing |
 | 4.1.276 | 12/16/2026 | sfvb internal testing |
